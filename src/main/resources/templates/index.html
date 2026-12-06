@@ -3,21 +3,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Emprega Maré – Oportunidades de emprego</title>
+    <title>Emprega Maré – Oportunidades de emprego perto de você</title>
+    <meta name="description" content="Encontre vagas de emprego na Maré, em outros bairros do Rio, na Zona Oeste e na Baixada Fluminense. Gratuito para candidatos e empresas.">
+
+    <link rel="icon" type="image/svg+xml" th:href="@{/icons/logo.svg}">
+
+    <!-- Fonte Atkinson Hyperlegible: criada para facilitar a leitura de pessoas com baixa visao -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<header>
-    <h1>Emprega Maré</h1>
-    <p>Oportunidades de emprego perto de você.</p>
-</header>
 
-<main>
-    <h2>Bem-vindo!</h2>
-    <p>O site está em construção. Em breve, você poderá encontrar vagas aqui.</p>
+<header th:replace="~{fragments/header :: cabecalho}"></header>
+
+<main id="conteudo" tabindex="-1">
+
+    <!-- 1. Destaque com a busca -->
+    <section class="destaque fundo-escuro" aria-labelledby="titulo-principal">
+        <div class="container">
+            <h1 id="titulo-principal">Encontre trabalho perto de você</h1>
+            <p class="destaque__texto">Vagas na Maré, em outros bairros do Rio, na Zona Oeste e na Baixada Fluminense. Grátis e sem precisar de cadastro.</p>
+
+            <form class="busca" th:action="@{/vagas}" method="get" role="search" aria-label="Buscar vagas">
+                <div class="campo">
+                    <label for="busca-cargo">Qual trabalho você procura?</label>
+                    <span class="campo__dica" id="dica-cargo">Exemplo: atendente, vendedor, auxiliar de limpeza</span>
+                    <input type="search" id="busca-cargo" name="q" aria-describedby="dica-cargo" autocomplete="off">
+                </div>
+
+                <div class="campo">
+                    <label for="busca-regiao">Onde?</label>
+                    <span class="campo__dica" id="dica-regiao">Escolha a região que você prefere</span>
+                    <select id="busca-regiao" name="regiao" aria-describedby="dica-regiao">
+                        <option value="">Qualquer lugar</option>
+                        <option value="MARE">Maré</option>
+                        <option value="PROXIMO_MARE">Bairros próximos à Maré</option>
+                        <option value="RIO">Outros bairros do Rio</option>
+                        <option value="ZONA_OESTE">Zona Oeste</option>
+                        <option value="BAIXADA">Baixada Fluminense</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="botao botao--destaque">Buscar vagas</button>
+            </form>
+
+            <p class="destaque__ajuda">
+                Não sabe o nome do cargo?
+                <a th:href="@{/vagas/encontrar}">Responda 4 perguntas e veja vagas para você</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- 2. Como funciona -->
+    <section class="secao" aria-labelledby="titulo-como-funciona">
+        <div class="container">
+            <h2 id="titulo-como-funciona" class="secao__titulo">Como funciona</h2>
+            <ol class="passos" role="list">
+                <li>
+                    <div>
+                        <h3>Procure uma vaga</h3>
+                        <p>Busque pelo nome do trabalho, pela região ou pela área.</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>Veja os detalhes</h3>
+                        <p>Confira o salário, os requisitos e onde é o trabalho.</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>Candidate-se na empresa</h3>
+                        <p>Você será levado ao site ou ao contato oficial da empresa.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 3. Areas profissionais -->
+    <section class="secao secao--clara" aria-labelledby="titulo-areas">
+        <div class="container">
+            <h2 id="titulo-areas" class="secao__titulo">Procure por área</h2>
+            <p class="secao__subtitulo">Escolha o tipo de trabalho que combina com você.</p>
+            <ul class="categorias" role="list">
+                <li><a class="categoria" th:href="@{/vagas(area='COMERCIO')}"><span class="categoria__icone" aria-hidden="true">🛍️</span>Comércio e vendas</a></li>
+                <li><a class="categoria" th:href="@{/vagas(area='ALIMENTACAO')}"><span class="categoria__icone" aria-hidden="true">🍽️</span>Alimentação</a></li>
+                <li><a class="categoria" th:href="@{/vagas(area='LIMPEZA')}"><span class="categoria__icone" aria-hidden="true">🧹</span>Limpeza e conservação</a></li>
+                <li><a class="categoria" th:href="@{/vagas(area='ATENDIMENTO')}"><span class="categoria__icone" aria-hidden="true">🎧</span>Atendimento ao público</a></li>
+                <li><a class="categoria" th:href="@{/vagas(area='ADMINISTRATIVO')}"><span class="categoria__icone" aria-hidden="true">🗂️</span>Administrativo</a></li>
+                <li><a class="categoria" th:href="@{/vagas(area='CONSTRUCAO')}"><span class="categoria__icone" aria-hidden="true">🔧</span>Construção e manutenção</a></li>
+                <li><a class="categoria" th:href="@{/vagas(area='LOGISTICA')}"><span class="categoria__icone" aria-hidden="true">📦</span>Logística e entregas</a></li>
+                <li><a class="categoria" th:href="@{/vagas(area='SAUDE')}"><span class="categoria__icone" aria-hidden="true">🩺</span>Saúde e cuidados</a></li>
+                <li><a class="categoria" th:href="@{/vagas(area='BELEZA')}"><span class="categoria__icone" aria-hidden="true">✂️</span>Beleza e estética</a></li>
+                <li><a class="categoria" th:href="@{/vagas(area='EDUCACAO')}"><span class="categoria__icone" aria-hidden="true">📚</span>Educação</a></li>
+                <li><a class="categoria" th:href="@{/vagas(area='TECNOLOGIA')}"><span class="categoria__icone" aria-hidden="true">💻</span>Tecnologia</a></li>
+                <li><a class="categoria" th:href="@{/vagas}"><span class="categoria__icone" aria-hidden="true">🔎</span>Ver todas as vagas</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 4. Vagas recentes (no Dia 3 serao carregadas do banco de dados) -->
+    <section class="secao" aria-labelledby="titulo-recentes">
+        <div class="container">
+            <h2 id="titulo-recentes" class="secao__titulo">Vagas recentes</h2>
+            <div class="aviso">
+                <p><strong>Ainda não há vagas publicadas.</strong></p>
+                <p>As primeiras oportunidades vão aparecer aqui em breve.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Chamada para empresas -->
+    <section class="secao" aria-labelledby="titulo-empresas">
+        <div class="container">
+            <div class="chamada-empresa">
+                <div>
+                    <h2 id="titulo-empresas" class="secao__titulo">Tem uma vaga para divulgar?</h2>
+                    <p>Empresas, comércios e recrutadores podem divulgar oportunidades <strong>de graça</strong>. Cada anúncio é conferido pela nossa equipe antes de ser publicado.</p>
+                </div>
+                <a class="botao botao--destaque" th:href="@{/empresa/divulgar}">Divulgar vaga grátis</a>
+            </div>
+        </div>
+    </section>
+
 </main>
 
-<footer>
-    <p>Emprega Maré – projeto social. Uso gratuito.</p>
-</footer>
+<footer th:replace="~{fragments/footer :: rodape}"></footer>
+
 </body>
 </html>

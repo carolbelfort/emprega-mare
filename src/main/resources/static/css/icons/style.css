@@ -1,0 +1,593 @@
+/* =========================================================
+   EMPREGA MARE - Estilos principais
+   ========================================================= */
+
+/* ---------- 1. Identidade visual (variaveis) ----------
+   Todas as cores ficam aqui. Para mudar uma cor no site
+   inteiro, basta mudar nesta lista. */
+:root {
+  --cor-primaria: #0B4F6C;         /* Azul Mare */
+  --cor-primaria-escura: #083A50;  /* Azul Profundo (hover) */
+  --cor-primaria-clara: #E6F2F7;   /* Azul Espuma (fundos) */
+  --cor-destaque: #C2410C;         /* Laranja Sol (acoes principais) */
+  --cor-destaque-escura: #9A3412;  /* Laranja Sol escuro (hover) */
+  --cor-sol: #FFB703;              /* Amarelo Sol (foco em fundo escuro) */
+  --cor-areia: #FFF4E5;            /* Areia (fundo quente) */
+  --cor-texto: #1D2731;            /* Texto principal */
+  --cor-texto-suave: #4A5763;      /* Texto secundario */
+  --cor-fundo: #F6F9FB;            /* Fundo da pagina */
+  --cor-branco: #FFFFFF;
+  --cor-borda-campo: #5B6B78;      /* Borda de campos de formulario */
+  --cor-borda-suave: #D5DEE5;      /* Bordas decorativas */
+  --cor-erro: #B42318;
+  --cor-sucesso: #067647;
+
+  --fonte: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --raio: 12px;
+  --sombra: 0 2px 8px rgba(29, 39, 49, 0.08);
+  --largura-maxima: 72rem;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* 112.5% = 18px quando o navegador usa o tamanho padrao.
+     Usar % respeita quem aumentou a fonte no navegador. */
+  font-size: 112.5%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  margin: 0 0 0.5em;
+}
+
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.2rem; }
+
+p {
+  margin: 0 0 1em;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Links sublinhados: nao dependem so da cor para serem reconhecidos */
+a {
+  color: var(--cor-primaria);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--cor-primaria-escura);
+}
+
+/* ---------- 3. Foco visivel (navegacao por teclado) ---------- */
+:focus-visible {
+  outline: 3px solid var(--cor-texto);
+  outline-offset: 3px;
+}
+
+/* Em fundos escuros, o contorno de foco fica amarelo */
+.fundo-escuro :focus-visible,
+.rodape :focus-visible {
+  outline-color: var(--cor-sol);
+}
+
+/* Dentro da caixa branca de busca, volta a ser escuro */
+.fundo-escuro .busca :focus-visible {
+  outline-color: var(--cor-texto);
+}
+
+/* O <main> recebe foco pelo link "Pular para o conteudo",
+   mas nao e um elemento interativo, entao nao precisa de contorno */
+main:focus {
+  outline: none;
+}
+
+/* ---------- 4. Utilitarios ---------- */
+.container {
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Esconde visualmente, mas o leitor de tela continua lendo */
+.somente-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Link "Pular para o conteudo principal": aparece so ao receber foco */
+.pular-conteudo {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--cor-texto);
+  color: var(--cor-branco);
+  font-weight: 700;
+  border-radius: 0 0 8px 8px;
+}
+
+.pular-conteudo:focus {
+  top: 0;
+  color: var(--cor-branco);
+}
+
+/* ---------- 5. Cabecalho ---------- */
+.cabecalho {
+  background: var(--cor-branco);
+  border-bottom: 4px solid var(--cor-primaria);
+}
+
+.cabecalho__conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  color: var(--cor-primaria);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo svg {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  color: var(--cor-primaria);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: var(--cor-primaria-clara);
+}
+
+.menu a.menu__destaque {
+  background: var(--cor-destaque);
+  color: var(--cor-branco);
+}
+
+.menu a.menu__destaque:hover {
+  background: var(--cor-destaque-escura);
+}
+
+/* ---------- 6. Botoes ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;           /* area de toque confortavel */
+  padding: 0.7rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao--primario {
+  background: var(--cor-primaria);
+  color: var(--cor-branco);
+}
+
+.botao--primario:hover {
+  background: var(--cor-primaria-escura);
+  color: var(--cor-branco);
+}
+
+.botao--destaque {
+  background: var(--cor-destaque);
+  color: var(--cor-branco);
+}
+
+.botao--destaque:hover {
+  background: var(--cor-destaque-escura);
+  color: var(--cor-branco);
+}
+
+.botao--contorno {
+  background: var(--cor-branco);
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.botao--contorno:hover {
+  background: var(--cor-primaria-clara);
+}
+
+/* ---------- 7. Formularios ---------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo label {
+  font-weight: 700;
+}
+
+.campo__dica {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--cor-borda-campo);
+  border-radius: 8px;
+  background: var(--cor-branco);
+  color: inherit;
+  font: inherit;
+}
+
+/* Campos de uma linha com a mesma altura (input e select) */
+input:not([type="checkbox"]):not([type="radio"]),
+select {
+  height: 3rem;
+}
+
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+/* ---------- 8. Area de destaque (topo da pagina inicial) ---------- */
+.destaque {
+  padding: 2.5rem 0 3rem;
+  background: var(--cor-primaria);
+  color: var(--cor-branco);
+}
+
+.destaque__texto {
+  max-width: 40rem;
+  margin-bottom: 1.5rem;
+  color: var(--cor-primaria-clara);
+  font-size: 1.15rem;
+}
+
+.destaque__ajuda {
+  margin: 1.25rem 0 0;
+}
+
+.destaque__ajuda a {
+  color: var(--cor-branco);
+  font-weight: 700;
+}
+
+.busca {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--cor-branco);
+  color: var(--cor-texto);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+/* ---------- 9. Secoes ---------- */
+.secao {
+  padding: 2.5rem 0;
+}
+
+.secao--clara {
+  background: var(--cor-primaria-clara);
+}
+
+.secao__titulo {
+  color: var(--cor-primaria);
+}
+
+.secao__subtitulo {
+  margin-top: -0.25rem;
+  margin-bottom: 1.25rem;
+  color: var(--cor-texto-suave);
+}
+
+/* Como funciona: 3 passos numerados */
+.passos {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+.passos li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.25rem;
+  background: var(--cor-branco);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  counter-increment: passo;
+}
+
+.passos li::before {
+  content: counter(passo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  color: var(--cor-branco);
+  font-weight: 700;
+}
+
+.passos h3 {
+  margin-bottom: 0.25rem;
+}
+
+.passos p {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+/* Categorias (areas profissionais) */
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categoria {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 64px;
+  padding: 0.75rem 1rem;
+  background: var(--cor-branco);
+  border: 2px solid var(--cor-borda-suave);
+  border-radius: var(--raio);
+  color: var(--cor-texto);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.categoria:hover {
+  background: var(--cor-primaria-clara);
+  border-color: var(--cor-primaria);
+  color: var(--cor-texto);
+}
+
+.categoria__icone {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* Aviso (ex.: "ainda nao ha vagas") */
+.aviso {
+  padding: 1.5rem;
+  background: var(--cor-branco);
+  border: 2px dashed var(--cor-borda-campo);
+  border-radius: var(--raio);
+  text-align: center;
+}
+
+.aviso p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 10. Cartao de vaga ---------- */
+.vagas-lista {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vaga-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1.25rem;
+  background: var(--cor-branco);
+  border: 2px solid var(--cor-borda-suave);
+  border-left: 6px solid var(--cor-primaria);
+  border-radius: var(--raio);
+}
+
+.vaga-card__titulo {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.vaga-card__empresa {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+.vaga-card__acoes {
+  margin-top: auto;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.75rem;
+  background: var(--cor-primaria-clara);
+  border-radius: 999px;
+  color: var(--cor-primaria-escura);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.etiqueta--exemplo {
+  background: var(--cor-areia);
+  color: var(--cor-destaque-escura);
+}
+
+/* ---------- 11. Chamada para empresas ---------- */
+.chamada-empresa {
+  display: grid;
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+  background: var(--cor-areia);
+  border-radius: var(--raio);
+}
+
+.chamada-empresa p {
+  margin: 0;
+}
+
+/* ---------- 12. Rodape ---------- */
+.rodape {
+  padding: 2rem 0;
+  background: var(--cor-texto);
+  color: var(--cor-branco);
+}
+
+.rodape a {
+  color: var(--cor-branco);
+}
+
+.rodape p:last-child {
+  margin-bottom: 0;
+}
+
+.rodape__marca {
+  font-size: 1.1rem;
+}
+
+/* ---------- 13. Telas maiores (tablet e computador) ----------
+   O CSS acima vale para celulares (mobile first).
+   Aqui ajustamos o que muda em telas mais largas. */
+@media (min-width: 48rem) {
+  h1 { font-size: 2.4rem; }
+
+  .menu a {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+  }
+  h2 { font-size: 1.75rem; }
+
+  .destaque {
+    padding: 3.5rem 0 4rem;
+  }
+
+  .busca {
+    grid-template-columns: 2fr 1.3fr auto;
+    align-items: end;
+    padding: 1.5rem;
+  }
+
+  /* Botao da busca com a mesma altura dos campos */
+  .busca .botao {
+    height: 3rem;
+  }
+
+  .passos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .vagas-lista {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chamada-empresa {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 2rem 2.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .vagas-lista {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- 14. Menos movimento ----------
+   Para quem configurou o sistema para reduzir animacoes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

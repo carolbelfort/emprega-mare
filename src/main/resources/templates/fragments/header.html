@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Cabecalho reutilizado em todas as paginas -->
+<header th:fragment="cabecalho" class="cabecalho">
+
+    <!-- Primeiro item da pagina: permite pular direto ao conteudo -->
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo principal</a>
+
+    <div class="container cabecalho__conteudo">
+        <a class="logo" th:href="@{/}" aria-label="Emprega Maré, página inicial">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <rect width="48" height="48" rx="12" fill="#0B4F6C"/>
+                <circle cx="24" cy="21" r="8" fill="#FFB703"/>
+                <path d="M0 29 q6 -5 12 0 t12 0 t12 0 t12 0 V33 H0 Z" fill="#0B4F6C"/>
+                <path d="M5 29 q4.75 -4.5 9.5 0 t9.5 0 t9.5 0 t9.5 0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                <path d="M5 37 q4.75 -4.5 9.5 0 t9.5 0 t9.5 0 t9.5 0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+            </svg>
+            <span>Emprega Maré</span>
+        </a>
+
+        <nav class="menu" aria-label="Menu principal">
+            <ul role="list">
+                <li><a th:href="@{/vagas}">Ver vagas</a></li>
+                <li><a class="menu__destaque" th:href="@{/empresa/divulgar}">Divulgar vaga grátis</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+</body>
+</html>
