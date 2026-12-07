@@ -10,10 +10,17 @@
     <div class="barra-acessibilidade">
         <div class="container">
             <ul class="barra-acessibilidade__atalhos" role="list">
+            <ul class="barra-acessibilidade__atalhos" role="list">
                 <li><a href="#conteudo" accesskey="1">Ir para o conteúdo <span class="tecla" aria-hidden="true">1</span></a></li>
                 <li><a href="#menu-principal" accesskey="2">Ir para o menu <span class="tecla" aria-hidden="true">2</span></a></li>
                 <li><a href="#rodape" accesskey="4">Ir para o rodapé <span class="tecla" aria-hidden="true">4</span></a></li>
             </ul>
+
+                <!-- Liga/desliga o alto contraste (js/acessibilidade.js).
+                     Comeca escondido: so aparece se o JavaScript funcionar. -->
+                <button type="button" id="botao-contraste" class="botao-contraste" aria-pressed="false" hidden>
+                    <span aria-hidden="true">◐</span> Alto contraste
+                </button>
         </div>
     </div>
 

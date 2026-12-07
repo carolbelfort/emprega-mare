@@ -898,10 +898,10 @@ main {
   outline: none;
 }
 
-/* No celular a barra fica escondida e so aparece
-   quando recebe foco pelo teclado (como o antigo "Pular para o conteudo") */
+/* No celular os atalhos ficam escondidos e so aparecem
+   quando recebem foco pelo teclado (o botao de contraste continua visivel) */
 @media (max-width: 47.99rem) {
-  .barra-acessibilidade:not(:focus-within) {
+  .barra-acessibilidade__atalhos:not(:focus-within) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -909,4 +909,89 @@ main {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
   }
+}
+
+
+/* ---------- 20. Alto contraste ----------
+   Ativado pelo botao da barra (classe "alto-contraste" na tag <html>).
+   Fundo preto, texto branco e links amarelos: contraste de 19:1 a 21:1. */
+.barra-acessibilidade__conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.botao-contraste {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  margin-left: auto;
+  margin-right: -0.5rem;
+  padding: 0 0.5rem;
+  background: transparent;
+  border: 0;
+  color: var(--cor-branco);
+  font: inherit;
+  cursor: pointer;
+}
+
+.botao-contraste:hover {
+  text-decoration: underline;
+}
+
+/* Sem isso, o "display" acima venceria o atributo hidden */
+.botao-contraste[hidden] {
+  display: none;
+}
+
+html.alto-contraste,
+html.alto-contraste *,
+html.alto-contraste *::before,
+html.alto-contraste *::after {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+html.alto-contraste a,
+html.alto-contraste a *,
+html.alto-contraste button,
+html.alto-contraste button * {
+  color: #FFFF00 !important;
+}
+
+html.alto-contraste a {
+  text-decoration: underline !important;
+}
+
+html.alto-contraste .botao,
+html.alto-contraste button {
+  border: 2px solid #FFFF00 !important;
+}
+
+html.alto-contraste input,
+html.alto-contraste select,
+html.alto-contraste textarea {
+  border: 2px solid #FFFFFF !important;
+}
+
+/* Caixas que antes se destacavam pela cor de fundo ganham borda */
+html.alto-contraste .busca,
+html.alto-contraste .passos li,
+html.alto-contraste .categoria,
+html.alto-contraste .chamada-empresa,
+html.alto-contraste .aviso--info {
+  border: 2px solid #FFFFFF !important;
+}
+
+html.alto-contraste .opcao input {
+  accent-color: #FFFF00;
+}
+
+html.alto-contraste :focus-visible {
+  outline-color: #FFFF00 !important;
 }
