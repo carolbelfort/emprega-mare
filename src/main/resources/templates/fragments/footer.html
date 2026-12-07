@@ -4,10 +4,22 @@
 
 <!-- Rodape reutilizado em todas as paginas -->
 <footer th:fragment="rodape" class="rodape">
-    <div class="container">
-        <p class="rodape__marca"><strong>Emprega Maré</strong> – projeto social de divulgação de oportunidades de emprego.</p>
-        <p>O Emprega Maré não faz contratações e não recebe currículos. A candidatura é feita diretamente no site ou no contato de cada empresa.</p>
-        <p>Uso gratuito para quem procura emprego e para quem divulga vagas.</p>
+    <div class="container rodape__conteudo">
+        <div>
+            <p class="rodape__marca"><strong>Emprega Maré</strong> – projeto social de divulgação de oportunidades de emprego.</p>
+            <p>O Emprega Maré não faz contratações e não recebe currículos. A candidatura é feita diretamente no site ou no contato de cada empresa.</p>
+            <p>Uso gratuito para quem procura emprego e para quem divulga vagas.</p>
+            <p><a href="https://whatsapp.com/channel/0029VbDitxWAu3aQOtnpQG0m">Canal do Emprega Maré no WhatsApp</a></p>
+        </div>
+
+        <div class="rodape__apoio">
+            <p>Apoio:</p>
+            <img th:src="@{/images/apoio-florescer-caldeira.png}" alt="Instituto Florescer Caldeira" width="146" height="88">
+            <ul class="rodape__apoio-links" role="list">
+                <li><a href="https://institutoflorescercaldeira.org.br/">Site do instituto</a></li>
+                <li><a href="https://www.instagram.com/institutoflorescercaldeira/">Instagram do instituto</a></li>
+            </ul>
+        </div>
     </div>
 </footer>
 

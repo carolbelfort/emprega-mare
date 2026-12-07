@@ -6,9 +6,9 @@
    Todas as cores ficam aqui. Para mudar uma cor no site
    inteiro, basta mudar nesta lista. */
 :root {
-  --cor-primaria: #0B4F6C;         /* Azul Mare */
-  --cor-primaria-escura: #083A50;  /* Azul Profundo (hover) */
-  --cor-primaria-clara: #E6F2F7;   /* Azul Espuma (fundos) */
+   --cor-primaria: #00459D;         /* Azul Mare (o mesmo azul da logo) */
+   --cor-primaria-escura: #003478;  /* Azul Profundo (hover) */
+   --cor-primaria-clara: #E8F0FA;   /* Azul Espuma (fundos) */
   --cor-destaque: #C2410C;         /* Laranja Sol (acoes principais) */
   --cor-destaque-escura: #9A3412;  /* Laranja Sol escuro (hover) */
   --cor-sol: #FFB703;              /* Amarelo Sol (foco em fundo escuro) */
@@ -167,9 +167,9 @@ main:focus {
   text-decoration: none;
 }
 
-.logo svg {
-  width: 44px;
-  height: 44px;
+.logo img {
+  width: 3.5rem;
+  height: 3.5rem;
   flex-shrink: 0;
 }
 
@@ -763,4 +763,96 @@ body {
 
 main {
   flex: 1;
+}
+
+
+/* ---------- 18. Canal do WhatsApp e apoio no rodape ---------- */
+.chamada-whatsapp {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.chamada-whatsapp__nota {
+  color: var(--cor-texto-suave);
+  font-size: 0.95rem;
+}
+
+/* Verde escuro do WhatsApp: contraste 7,6:1 com o texto branco */
+.botao--whatsapp {
+  background: #075E54;
+  color: var(--cor-branco);
+}
+
+.botao--whatsapp:hover {
+  background: #054A42;
+  color: var(--cor-branco);
+}
+
+/* No celular o QR Code fica escondido (a pessoa ja esta no celular) */
+.chamada-whatsapp__qr {
+  display: none;
+  margin: 0;
+  max-width: 14rem;
+  text-align: center;
+}
+
+.chamada-whatsapp__qr img {
+  display: block;
+  width: 11rem;
+  height: 11rem;
+  margin: 0 auto 0.75rem;
+  padding: 0.5rem;
+  background: var(--cor-branco);
+  border-radius: var(--raio);
+}
+
+.chamada-whatsapp__qr figcaption {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.rodape__conteudo {
+  display: grid;
+  gap: 2rem;
+}
+
+.rodape__apoio p {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.rodape__apoio img {
+  display: block;
+  width: 146px;
+  height: auto;
+}
+
+
+.rodape__apoio-links {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Links com 48px de altura: faceis de tocar no celular */
+.rodape__apoio-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+@media (min-width: 48rem) {
+  .chamada-whatsapp {
+    grid-template-columns: 1fr auto;
+  }
+
+  .chamada-whatsapp__qr {
+    display: block;
+  }
+
+  .rodape__conteudo {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
 }
