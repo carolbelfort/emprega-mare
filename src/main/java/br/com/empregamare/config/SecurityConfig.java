@@ -18,6 +18,7 @@ public class SecurityConfig {
                                 "/",
                                 "/vagas/**",
                                 "/empresa/**",
+                                "/acessibilidade",
                                 "/css/**",
                                 "/js/**",
                                 "/images/**",

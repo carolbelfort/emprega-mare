@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: cabeca('Acessibilidade – Emprega Maré')}"></head>
+<body>
+
+<header th:replace="~{fragments/header :: cabecalho}"></header>
+
+<main id="conteudo" tabindex="-1">
+
+    <!-- 1. Titulo -->
+    <section class="destaque destaque--compacto fundo-escuro" aria-labelledby="titulo-acessibilidade">
+        <div class="container texto-legivel">
+            <h1 id="titulo-acessibilidade">Acessibilidade</h1>
+            <p class="destaque__texto">O Emprega Maré foi feito para que todas as pessoas consigam usar o site: pessoas com deficiência, pessoas idosas e quem usa só o celular.</p>
+        </div>
+    </section>
+
+    <!-- 2. Recursos -->
+    <div class="secao">
+        <div class="container texto-legivel pagina-texto">
+
+            <!-- Teclas de atalho -->
+            <section aria-labelledby="titulo-atalhos">
+                <h2 id="titulo-atalhos">Teclas de atalho</h2>
+                <p>No computador, você pode pular direto para as partes principais de qualquer página do site:</p>
+
+                <table class="tabela">
+                    <caption>Atalhos no Chrome e no Edge (Windows)</caption>
+                    <thead>
+                    <tr>
+                        <th scope="col">Atalho</th>
+                        <th scope="col">Para onde vai</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><kbd>Alt</kbd> + <kbd>1</kbd></td>
+                        <td>Conteúdo principal da página</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>Alt</kbd> + <kbd>2</kbd></td>
+                        <td>Menu</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>Alt</kbd> + <kbd>4</kbd></td>
+                        <td>Rodapé (fim da página)</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <p>A combinação de teclas muda de acordo com o navegador:</p>
+
+                <table class="tabela">
+                    <caption>Combinação de teclas em cada navegador</caption>
+                    <thead>
+                    <tr>
+                        <th scope="col">Navegador</th>
+                        <th scope="col">Combinação</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <th scope="row">Chrome ou Edge, no Windows</th>
+                        <td><kbd>Alt</kbd> + número</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Firefox, no Windows</th>
+                        <td><kbd>Alt</kbd> + <kbd>Shift</kbd> + número</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Chrome, Edge, Firefox ou Safari, no Mac</th>
+                        <td><kbd>Control</kbd> + <kbd>Option</kbd> + número</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="aviso aviso--info">
+                    <p class="aviso__titulo">Dicas</p>
+                    <ul>
+                        <li>Use os números da <strong>fileira de cima</strong> do teclado, e não os do teclado numérico do lado direito.</li>
+                        <li>Se o atalho não funcionar, clique uma vez em qualquer parte da página e tente de novo.</li>
+                        <li>Os atalhos também aparecem na barra azul-escura no topo de todas as páginas.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Alto contraste -->
+            <section aria-labelledby="titulo-contraste">
+                <h2 id="titulo-contraste">Alto contraste</h2>
+                <p>O botão <strong>Alto contraste</strong>, no canto direito da barra do topo, deixa o site com fundo preto, letras brancas e links amarelos. Isso ajuda quem tem baixa visão ou se incomoda com muitas cores.</p>
+                <p>Para voltar às cores normais, é só clicar no botão de novo.</p>
+                <p>O site lembra a sua escolha <strong>neste aparelho e neste navegador</strong>, mesmo quando você muda de página ou volta outro dia. Essa escolha fica guardada só no seu navegador e não é enviada para nós.</p>
+            </section>
+
+            <!-- Teclado -->
+            <section aria-labelledby="titulo-teclado">
+                <h2 id="titulo-teclado">Usar o site só com o teclado</h2>
+                <p>Todas as partes do site funcionam sem mouse. A parte selecionada aparece sempre com um contorno em volta.</p>
+
+                <table class="tabela">
+                    <caption>Teclas para navegar</caption>
+                    <thead>
+                    <tr>
+                        <th scope="col">Tecla</th>
+                        <th scope="col">O que faz</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><kbd>Tab</kbd></td>
+                        <td>Vai para o próximo link, botão ou campo</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>Shift</kbd> + <kbd>Tab</kbd></td>
+                        <td>Volta para o item anterior</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>Enter</kbd></td>
+                        <td>Abre um link ou aperta um botão</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>Espaço</kbd></td>
+                        <td>Aperta um botão ou marca uma opção</td>
+                    </tr>
+                    <tr>
+                        <td>Setas</td>
+                        <td>Escolhem uma opção numa lista</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Tamanho do texto -->
+            <section aria-labelledby="titulo-texto">
+                <h2 id="titulo-texto">Aumentar ou diminuir o texto</h2>
+                <ul>
+                    <li><strong>No computador:</strong> <kbd>Ctrl</kbd> + <kbd>+</kbd> aumenta, <kbd>Ctrl</kbd> + <kbd>-</kbd> diminui e <kbd>Ctrl</kbd> + <kbd>0</kbd> volta ao normal. No Mac, use <kbd>Command</kbd> no lugar de <kbd>Ctrl</kbd>.</li>
+                    <li><strong>No celular:</strong> afaste dois dedos na tela para aumentar.</li>
+                </ul>
+            </section>
+
+            <!-- Leitores de tela -->
+            <section aria-labelledby="titulo-leitores">
+                <h2 id="titulo-leitores">Leitores de tela</h2>
+                <p>Leitores de tela são programas que leem em voz alta o que aparece na tela. Alguns gratuitos são o <strong>NVDA</strong> (computador com Windows), o <strong>TalkBack</strong> (celular Android) e o <strong>VoiceOver</strong> (iPhone e Mac).</p>
+                <p>Para funcionar bem com eles, o site tem:</p>
+                <ul>
+                    <li>títulos em ordem em todas as páginas;</li>
+                    <li>descrição nas imagens que trazem informação;</li>
+                    <li>nome em todos os campos dos formulários;</li>
+                    <li>o idioma da página marcado como português.</li>
+                </ul>
+            </section>
+
+            <!-- Outros cuidados -->
+            <section aria-labelledby="titulo-outros">
+                <h2 id="titulo-outros">Outros cuidados</h2>
+                <ul>
+                    <li><strong>Linguagem simples:</strong> frases curtas e palavras do dia a dia.</li>
+                    <li><strong>Botões grandes:</strong> fáceis de tocar no celular.</li>
+                    <li><strong>Cores com bom contraste:</strong> o texto pode ser lido com facilidade, mesmo sem o alto contraste ligado.</li>
+                    <li><strong>Letra fácil de ler:</strong> usamos a fonte Atkinson Hyperlegible, criada para pessoas com baixa visão.</li>
+                </ul>
+            </section>
+
+            <!-- Normas -->
+            <section aria-labelledby="titulo-normas">
+                <h2 id="titulo-normas">Normas que seguimos</h2>
+                <p>O site segue as recomendações do <strong>eMAG</strong> (Modelo de Acessibilidade em Governo Eletrônico), das <strong>WCAG 2.2</strong> (nível AA) e da <strong>Lei Brasileira de Inclusão</strong> (Lei nº 13.146/2015).</p>
+            </section>
+
+            <p class="pagina-texto__data">Página atualizada em dezembro de 2026.</p>
+        </div>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: rodape}"></footer>
+
+</body>
+</html>

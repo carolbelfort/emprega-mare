@@ -928,8 +928,6 @@ main {
   align-items: center;
   gap: 0.4rem;
   min-height: 48px;
-  margin-left: auto;
-  margin-right: -0.5rem;
   padding: 0 0.5rem;
   background: transparent;
   border: 0;
@@ -994,4 +992,104 @@ html.alto-contraste .opcao input {
 
 html.alto-contraste :focus-visible {
   outline-color: #FFFF00 !important;
+}
+
+
+/* ---------- 21. Pagina de acessibilidade ----------
+   Link na barra do topo, textos longos, tabelas e teclas (<kbd>). */
+.barra-acessibilidade__extras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  margin-left: auto;
+  margin-right: -0.5rem;
+}
+
+/* Linhas de texto mais curtas sao mais faceis de ler */
+.texto-legivel {
+  max-width: 48rem;
+}
+
+.pagina-texto section + section {
+  margin-top: 2.5rem;
+}
+
+.pagina-texto h2 {
+  color: var(--cor-primaria);
+}
+
+.pagina-texto ul {
+  padding-left: 1.25rem;
+}
+
+.pagina-texto li + li {
+  margin-top: 0.5rem;
+}
+
+.pagina-texto .aviso {
+  margin-top: 1.5rem;
+}
+
+.pagina-texto .aviso__titulo {
+  font-weight: 700;
+}
+
+.pagina-texto__data {
+  margin-top: 2.5rem;
+  color: var(--cor-texto-suave);
+}
+
+.tabela {
+  width: 100%;
+  margin: 1rem 0 1.5rem;
+  border-collapse: collapse;
+  background: var(--cor-branco);
+}
+
+.tabela caption {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.tabela th,
+.tabela td {
+  padding: 0.75rem;
+  border: 1px solid var(--cor-borda-suave);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela thead th {
+  background: var(--cor-primaria-clara);
+}
+
+/* Combinacoes de teclas (primeira coluna) nao quebram no meio */
+.tabela td:first-child {
+  white-space: nowrap;
+}
+
+/* No celular, menos espaco interno para a tabela caber na tela */
+@media (max-width: 47.99rem) {
+  .tabela th,
+  .tabela td {
+    padding: 0.5rem;
+  }
+}
+
+/* Desenho de tecla do teclado */
+kbd {
+  display: inline-block;
+  min-width: 1.6rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--cor-borda-campo);
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  background: var(--cor-fundo);
+  font-family: inherit;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
 }

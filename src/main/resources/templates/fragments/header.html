@@ -16,11 +16,16 @@
                 <li><a href="#rodape" accesskey="4">Ir para o rodapé <span class="tecla" aria-hidden="true">4</span></a></li>
             </ul>
 
-                <!-- Liga/desliga o alto contraste (js/acessibilidade.js).
-                     Comeca escondido: so aparece se o JavaScript funcionar. -->
-                <button type="button" id="botao-contraste" class="botao-contraste" aria-pressed="false" hidden>
-                    <span aria-hidden="true">◐</span> Alto contraste
-                </button>
+                <!-- Lado direito: pagina de acessibilidade e alto contraste -->
+                <div class="barra-acessibilidade__extras">
+                    <a th:href="@{/acessibilidade}">Acessibilidade</a>
+
+                    <!-- Liga/desliga o alto contraste (js/acessibilidade.js).
+                         Comeca escondido: so aparece se o JavaScript funcionar. -->
+                    <button type="button" id="botao-contraste" class="botao-contraste" aria-pressed="false" hidden>
+                        <span aria-hidden="true">◐</span> Alto contraste
+                    </button>
+                </div>
         </div>
     </div>
 
