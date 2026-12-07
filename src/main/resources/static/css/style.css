@@ -122,24 +122,6 @@ main:focus {
   border: 0;
 }
 
-/* Link "Pular para o conteudo principal": aparece so ao receber foco */
-.pular-conteudo {
-  position: absolute;
-  left: 1rem;
-  top: -100px;
-  z-index: 100;
-  padding: 0.75rem 1rem;
-  background: var(--cor-texto);
-  color: var(--cor-branco);
-  font-weight: 700;
-  border-radius: 0 0 8px 8px;
-}
-
-.pular-conteudo:focus {
-  top: 0;
-  color: var(--cor-branco);
-}
-
 /* ---------- 5. Cabecalho ---------- */
 .cabecalho {
   background: var(--cor-branco);
@@ -854,5 +836,77 @@ main {
   .rodape__conteudo {
     grid-template-columns: 1fr auto;
     align-items: start;
+  }
+}
+
+
+/* ---------- 19. Barra de acessibilidade (padrao eMAG) ----------
+   Atalhos de teclado no topo de todas as paginas. */
+.barra-acessibilidade {
+  background: var(--cor-primaria-escura);
+  color: var(--cor-branco);
+  font-size: 0.85rem;
+}
+
+.barra-acessibilidade__atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0 -0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.barra-acessibilidade a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  padding: 0 0.5rem;
+  color: var(--cor-branco);
+  text-decoration: none;
+}
+
+.barra-acessibilidade a:hover {
+  text-decoration: underline;
+}
+
+/* Contorno de foco amarelo, porque o fundo da barra e escuro */
+.barra-acessibilidade :focus-visible {
+  outline-color: var(--cor-sol);
+  outline-offset: -3px;
+}
+
+/* O numero do atalho, desenhado como uma tecla */
+.tecla {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.3rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* O menu e o rodape recebem foco pelos atalhos,
+   mas nao sao interativos: nao precisam de contorno */
+#menu-principal:focus,
+#rodape:focus {
+  outline: none;
+}
+
+/* No celular a barra fica escondida e so aparece
+   quando recebe foco pelo teclado (como o antigo "Pular para o conteudo") */
+@media (max-width: 47.99rem) {
+  .barra-acessibilidade:not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
   }
 }

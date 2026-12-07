@@ -5,8 +5,17 @@
 <!-- Cabecalho reutilizado em todas as paginas -->
 <header th:fragment="cabecalho" class="cabecalho">
 
-    <!-- Primeiro item da pagina: permite pular direto ao conteudo -->
-    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo principal</a>
+    <!-- Barra de acessibilidade (padrao eMAG): atalhos de teclado.
+         Alt+1 = conteudo, Alt+2 = menu, Alt+4 = rodape -->
+    <div class="barra-acessibilidade">
+        <div class="container">
+            <ul class="barra-acessibilidade__atalhos" role="list">
+                <li><a href="#conteudo" accesskey="1">Ir para o conteúdo <span class="tecla" aria-hidden="true">1</span></a></li>
+                <li><a href="#menu-principal" accesskey="2">Ir para o menu <span class="tecla" aria-hidden="true">2</span></a></li>
+                <li><a href="#rodape" accesskey="4">Ir para o rodapé <span class="tecla" aria-hidden="true">4</span></a></li>
+            </ul>
+        </div>
+    </div>
 
     <div class="container cabecalho__conteudo">
         <a class="logo" th:href="@{/}" aria-label="Emprega Maré, página inicial">
@@ -14,7 +23,7 @@
             <span>Emprega Maré</span>
         </a>
 
-        <nav class="menu" aria-label="Menu principal">
+        <nav id="menu-principal" class="menu" aria-label="Menu principal" tabindex="-1">
             <ul role="list">
                 <li><a th:href="@{/vagas}">Ver vagas</a></li>
                 <li><a class="menu__destaque" th:href="@{/empresa/divulgar}">Divulgar vaga grátis</a></li>
