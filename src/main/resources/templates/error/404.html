@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: cabeca('Página não encontrada – Emprega Maré')}"></head>
+<body>
+
+<header th:replace="~{fragments/header :: cabecalho}"></header>
+
+<main id="conteudo" tabindex="-1">
+    <section class="secao" aria-labelledby="titulo-erro">
+        <div class="container formulario">
+            <p><span class="etiqueta">Erro 404</span></p>
+            <h1 id="titulo-erro" class="secao__titulo">Página não encontrada</h1>
+            <p>O endereço pode estar errado, ou esta página ainda não existe.</p>
+
+            <div class="busca__acoes">
+                <a class="botao botao--destaque" th:href="@{/vagas}">Ver vagas</a>
+                <a class="botao botao--contorno" th:href="@{/}">Ir para a página inicial</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/footer :: rodape}"></footer>
+
+</body>
+</html>

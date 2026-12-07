@@ -750,3 +750,17 @@ textarea {
     align-items: end;
   }
 }
+
+
+/* ---------- 17. Rodape sempre no fim da tela ----------
+   Em paginas curtas (ex.: erro 404), o rodape fica no fim
+   da janela, sem sobrar espaco vazio embaixo dele. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
