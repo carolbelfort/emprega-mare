@@ -619,3 +619,134 @@ textarea {
     grid-column: 1 / -1;
   }
 }
+
+
+/* ---------- 16. Formulario de divulgacao ----------
+   Blocos (fieldset), opcoes grandes (radio e checkbox)
+   e campos lado a lado no computador. */
+.formulario {
+  max-width: 48rem;
+}
+
+.formulario form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.formulario__nota {
+  margin: 1.5rem 0;
+}
+
+.aviso--info {
+  text-align: left;
+  border-style: solid;
+  border-color: var(--cor-borda-suave);
+  background: var(--cor-areia);
+}
+
+.aviso__titulo {
+  font-size: 1.2rem;
+}
+
+.aviso--info ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.aviso--info li + li {
+  margin-top: 0.5rem;
+}
+
+/* Cada bloco do formulario e um cartao branco */
+.bloco {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1.25rem;
+  background: var(--cor-branco);
+  border: 2px solid var(--cor-borda-suave);
+  border-radius: var(--raio);
+}
+
+/* "float" coloca o titulo do bloco dentro do cartao */
+.bloco > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  color: var(--cor-primaria);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Grupo de opcoes (ex.: "Precisa de experiencia?") */
+.grupo-opcoes {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo-opcoes > legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.opcoes {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Opcao grande e facil de tocar: a caixa toda e clicavel */
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.6rem 0.9rem;
+  background: var(--cor-branco);
+  border: 2px solid var(--cor-borda-campo);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.opcao input {
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0;
+  accent-color: var(--cor-primaria);
+}
+
+/* Destaca a opcao marcada */
+.opcao:has(input:checked) {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria-clara);
+}
+
+.opcao--declaracao {
+  align-items: flex-start;
+}
+
+.opcao--declaracao input {
+  margin-top: 0.15rem;
+}
+
+.linha-dupla {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.botao--grande {
+  justify-self: start;
+  padding: 0.9rem 2rem;
+  font-size: 1.1rem;
+}
+
+@media (min-width: 48rem) {
+  .linha-dupla {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+}
