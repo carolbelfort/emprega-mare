@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: cabeca(${vaga.titulo + ' – Emprega Maré'})}"></head>
+<body>
+
+<header th:replace="~{fragments/header :: cabecalho}"></header>
+
+<main id="conteudo" tabindex="-1">
+
+    <!-- 1. Titulo da vaga -->
+    <section class="destaque destaque--compacto fundo-escuro" aria-labelledby="titulo-vaga">
+        <div class="container">
+            <p class="voltar"><a th:href="@{/vagas}"><span aria-hidden="true">←</span> Voltar para as vagas</a></p>
+
+            <p class="etiqueta etiqueta--exemplo" th:if="${vaga.ficticia}">Vaga fictícia (demonstração)</p>
+            <h1 id="titulo-vaga" th:text="${vaga.titulo}">Atendente de loja</h1>
+            <p class="destaque__texto" th:text="${vaga.nomeEmpresa}">Nome da empresa</p>
+        </div>
+    </section>
+
+    <div class="secao">
+        <div class="container">
+
+            <!-- Aviso de vaga encerrada (o link pode ter sido compartilhado antes) -->
+            <div class="aviso aviso--info detalhe__encerrada" th:if="${encerrada}">
+                <p class="aviso__titulo">Esta vaga foi encerrada</p>
+                <p>A empresa não está mais recebendo candidaturas. <a th:href="@{/vagas}">Veja as vagas abertas</a>.</p>
+            </div>
+
+            <div class="detalhe">
+
+                <!-- 2. Resumo (no computador fica na coluna da direita) -->
+                <section class="resumo" aria-labelledby="titulo-resumo">
+                    <h2 id="titulo-resumo">Resumo</h2>
+                    <dl>
+                        <dt>Local</dt>
+                        <dd th:text="${vaga.bairro + ' (' + vaga.regiao.descricao + ')'}">Nova Holanda (Maré)</dd>
+
+                        <dt>Modalidade</dt>
+                        <dd th:text="${vaga.modalidade.descricao}">Presencial</dd>
+
+                        <dt>Contratação</dt>
+                        <dd th:text="${vaga.tipoContratacao.descricao}">Carteira assinada (CLT)</dd>
+
+                        <dt>Salário</dt>
+                        <dd th:text="${#strings.isEmpty(vaga.salario)} ? 'Não informado' : ${vaga.salario}">R$ 1.600</dd>
+
+                        <dt>Escolaridade</dt>
+                        <dd th:text="${vaga.escolaridade.descricao}">Ensino médio</dd>
+
+                        <dt>Experiência</dt>
+                        <dd th:text="${vaga.experiencia.descricao}">Não exige experiência</dd>
+
+                        <dt>Área</dt>
+                        <dd th:text="${vaga.areaProfissional.descricao}">Comércio e vendas</dd>
+
+                        <th:block th:if="${vaga.dataPublicacao != null}">
+                            <dt>Publicada em</dt>
+                            <dd th:text="${#temporals.format(vaga.dataPublicacao, 'dd/MM/yyyy')}">07/12/2026</dd>
+                        </th:block>
+                    </dl>
+                </section>
+
+                <!-- 3. Descricao e requisitos -->
+                <div class="detalhe__principal">
+                    <section aria-labelledby="titulo-descricao">
+                        <h2 id="titulo-descricao">O que a pessoa vai fazer</h2>
+                        <p class="texto-livre" th:text="${vaga.descricao}">Descrição da vaga.</p>
+                    </section>
+
+                    <section aria-labelledby="titulo-requisitos" th:if="${!#strings.isEmpty(vaga.requisitos)}">
+                        <h2 id="titulo-requisitos">Requisitos</h2>
+                        <p class="texto-livre" th:text="${vaga.requisitos}">Requisitos.</p>
+                    </section>
+                </div>
+
+                <!-- 4. Candidatura (no computador fica no alto da coluna da direita) -->
+                <section class="candidatura" aria-labelledby="titulo-candidatura" th:unless="${encerrada}">
+                    <h2 id="titulo-candidatura">Como se candidatar</h2>
+                    <p>A candidatura é feita <strong>direto com a empresa</strong>. O Emprega Maré não recebe currículos.</p>
+                    <p class="candidatura__ficticia" th:if="${vaga.ficticia}">Esta vaga é fictícia: o botão leva a uma página de exemplo, e não a uma empresa real.</p>
+                    <a class="botao botao--destaque candidatura__botao" th:href="${vaga.linkCandidatura}" rel="nofollow">
+                        Candidatar-se<span class="somente-leitor"> à vaga <span th:text="${vaga.titulo}">Atendente de loja</span></span>
+                    </a>
+                    <p class="candidatura__nota">Você vai sair do Emprega Maré e abrir o site ou o contato da empresa.</p>
+                </section>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: rodape}"></footer>
+
+</body>
+</html>

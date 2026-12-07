@@ -1108,3 +1108,120 @@ kbd {
   align-self: flex-start;
   margin: 0;
 }
+
+
+/* ---------- 23. Pagina de detalhe da vaga ---------- */
+.voltar {
+  margin: -0.5rem 0 1rem;
+}
+
+.voltar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  color: var(--cor-branco);
+  font-weight: 700;
+}
+
+.voltar a:hover {
+  color: var(--cor-primaria-clara);
+}
+
+.destaque .etiqueta {
+  margin-bottom: 0.75rem;
+}
+
+.detalhe {
+  display: grid;
+  gap: 2rem;
+}
+
+.detalhe__principal section + section {
+  margin-top: 2rem;
+}
+
+.detalhe h2 {
+  color: var(--cor-primaria);
+  font-size: 1.35rem;
+}
+
+/* Mantem as quebras de linha que a empresa digitou */
+.texto-livre {
+  white-space: pre-line;
+}
+
+.resumo,
+.candidatura {
+  padding: 1.25rem;
+  background: var(--cor-branco);
+  border: 2px solid var(--cor-borda-suave);
+  border-radius: var(--raio);
+}
+
+.resumo dl {
+  margin: 0;
+}
+
+.resumo dt {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.resumo dd {
+  margin: 0 0 0.9rem;
+}
+
+.resumo dd:last-child {
+  margin-bottom: 0;
+}
+
+.candidatura {
+  border-color: var(--cor-destaque);
+}
+
+.candidatura__ficticia {
+  padding: 0.75rem;
+  background: var(--cor-areia);
+  border-radius: 8px;
+  color: var(--cor-destaque-escura);
+  font-weight: 700;
+}
+
+.candidatura__botao {
+  width: 100%;
+  font-size: 1.1rem;
+}
+
+.candidatura__nota {
+  margin: 0.75rem 0 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.secao__mais {
+  margin: 1.5rem 0 0;
+}
+
+.detalhe__encerrada {
+  margin-bottom: 2rem;
+}
+
+/* Computador: texto a esquerda; botao de candidatura e resumo a direita.
+   No celular a ordem e a do HTML: resumo, descricao e candidatura. */
+@media (min-width: 64rem) {
+  .detalhe {
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+      "principal candidatura"
+      "principal resumo";
+    align-items: start;
+    column-gap: 3rem;
+    row-gap: 1.5rem;
+  }
+
+  .detalhe__principal { grid-area: principal; }
+  .candidatura        { grid-area: candidatura; }
+  .resumo             { grid-area: resumo; }
+}

@@ -13,4 +13,8 @@ public interface VagaRepository extends JpaRepository<Vaga, Long> {
     // O Spring le o nome do metodo e monta a consulta:
     // SELECT * FROM vaga WHERE status = ?
     List<Vaga> findByStatus(StatusVaga status);
+
+    // "Top3" = so as 3 primeiras; "OrderByDataPublicacaoDesc" = das mais novas para as mais antigas
+    // SELECT * FROM vaga WHERE status = ? ORDER BY data_publicacao DESC LIMIT 3
+    List<Vaga> findTop3ByStatusOrderByDataPublicacaoDesc(StatusVaga status);
 }

@@ -3,13 +3,17 @@ package br.com.empregamare.controller;
 import br.com.empregamare.entity.Vaga;
 import br.com.empregamare.enums.AreaProfissional;
 import br.com.empregamare.enums.Regiao;
+import br.com.empregamare.enums.StatusVaga;
 import br.com.empregamare.service.VagaService;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -51,5 +55,23 @@ public class VagaController {
 
         // Procura o arquivo templates/vagas/lista.html
         return "vagas/lista";
+    }
+
+    // Pagina de uma vaga: /vagas/1, /vagas/2...
+    // {id:\d+} = so aceita numeros. Assim /vagas/encontrar (Dia 5) nao cai aqui.
+    @GetMapping("/{id:\\d+}")
+    public String detalhe(@PathVariable("id") Long id, Model model) {
+
+        // Se a vaga nao existir (ou nao for publica), mostra a pagina 404
+        Vaga vaga = vagaService.buscarVisivelPorId(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        model.addAttribute("vaga", vaga);
+
+        // true = vaga encerrada: a pagina mostra um aviso e esconde o botao de candidatura
+        model.addAttribute("encerrada", vaga.getStatus() == StatusVaga.ENCERRADA);
+
+        // Procura o arquivo templates/vagas/detalhe.html
+        return "vagas/detalhe";
     }
 }

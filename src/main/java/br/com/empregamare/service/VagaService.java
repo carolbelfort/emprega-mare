@@ -12,6 +12,7 @@ import java.text.Normalizer;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 
 // Regras de negocio das vagas.
 // O controller pede, o service decide e o repository busca no banco.
@@ -43,7 +44,23 @@ public class VagaService {
                                 Comparator.nullsLast(Comparator.reverseOrder())))
                 .toList();
     }
+    // Uma vaga que o publico pode abrir pelo link (/vagas/5).
+    // PUBLICADA: aparece normalmente.
+    // ENCERRADA: continua abrindo, com aviso, porque o link pode ter sido
+    //            compartilhado no WhatsApp antes de a vaga fechar.
+    // PENDENTE ou REJEITADA: "vazio" (a pagina mostra 404).
+    @Transactional(readOnly = true)
+    public Optional<Vaga> buscarVisivelPorId(Long id) {
+        return vagaRepository.findById(id)
+                .filter(vaga -> vaga.getStatus() == StatusVaga.PUBLICADA
+                        || vaga.getStatus() == StatusVaga.ENCERRADA);
+    }
 
+    // As 3 vagas publicadas mais novas (pagina inicial)
+    @Transactional(readOnly = true)
+    public List<Vaga> buscarRecentes() {
+        return vagaRepository.findTop3ByStatusOrderByDataPublicacaoDesc(StatusVaga.PUBLICADA);
+    }
     // Procura a palavra no cargo, na empresa e na descricao
     private boolean contemTermo(Vaga vaga, String termoNormalizado) {
         return normalizar(vaga.getTitulo()).contains(termoNormalizado)

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Cartao de uma vaga, reutilizado na pagina inicial e na lista de vagas.
+     Recebe a vaga como parametro. -->
+<article th:fragment="cartao(vaga)" class="vaga-card">
+    <p class="etiqueta etiqueta--exemplo vaga-card__aviso" th:if="${vaga.ficticia}">Vaga fictícia (demonstração)</p>
+
+    <h3 class="vaga-card__titulo" th:text="${vaga.titulo}">Atendente de loja</h3>
+    <p class="vaga-card__empresa" th:text="${vaga.nomeEmpresa}">Nome da empresa</p>
+
+    <ul class="etiquetas" aria-label="Resumo da vaga">
+        <li class="etiqueta"><span aria-hidden="true">📍</span> <span th:text="${vaga.bairro}">Bairro</span></li>
+        <li class="etiqueta"><span aria-hidden="true">🏢</span> <span th:text="${vaga.modalidade.descricao}">Presencial</span></li>
+        <li class="etiqueta"><span aria-hidden="true">📄</span> <span th:text="${vaga.tipoContratacao.descricao}">CLT</span></li>
+        <li class="etiqueta" th:if="${!#strings.isEmpty(vaga.salario)}"><span aria-hidden="true">💰</span> <span th:text="${vaga.salario}">Salário</span></li>
+    </ul>
+
+    <div class="vaga-card__acoes">
+        <a class="botao botao--primario" th:href="@{/vagas/{id}(id=${vaga.id})}">
+            Ver detalhes<span class="somente-leitor"> da vaga <span th:text="${vaga.titulo}">Atendente de loja</span></span>
+        </a>
+    </div>
+</article>
+
+</body>
+</html>

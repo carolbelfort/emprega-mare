@@ -92,11 +92,22 @@
         </div>
     </section>
 
-    <!-- 4. Vagas recentes (no Dia 3 serao carregadas do banco de dados) -->
+    <!-- 4. Vagas recentes (as 3 publicadas mais novas) -->
     <section class="secao" aria-labelledby="titulo-recentes">
         <div class="container">
             <h2 id="titulo-recentes" class="secao__titulo">Vagas recentes</h2>
-            <div class="aviso">
+
+            <ul class="vagas-lista" th:unless="${#lists.isEmpty(recentes)}">
+                <li th:each="vaga : ${recentes}">
+                    <article th:replace="~{fragments/vaga-card :: cartao(${vaga})}"></article>
+                </li>
+            </ul>
+
+            <p class="secao__mais" th:unless="${#lists.isEmpty(recentes)}">
+                <a class="botao botao--contorno" th:href="@{/vagas}">Ver todas as vagas</a>
+            </p>
+
+            <div class="aviso" th:if="${#lists.isEmpty(recentes)}">
                 <p><strong>Ainda não há vagas publicadas.</strong></p>
                 <p>As primeiras oportunidades vão aparecer aqui em breve.</p>
             </div>
