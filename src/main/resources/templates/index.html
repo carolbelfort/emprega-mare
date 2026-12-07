@@ -1,20 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Emprega Maré – Oportunidades de emprego perto de você</title>
-    <meta name="description" content="Encontre vagas de emprego na Maré, em outros bairros do Rio, na Zona Oeste e na Baixada Fluminense. Gratuito para candidatos e empresas.">
-
-    <link rel="icon" type="image/svg+xml" th:href="@{/icons/logo.svg}">
-
-    <!-- Fonte Atkinson Hyperlegible: criada para facilitar a leitura de pessoas com baixa visao -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
+<head th:replace="~{fragments/head :: cabeca('Emprega Maré – Oportunidades de emprego perto de você')}"></head>
 <body>
 
 <header th:replace="~{fragments/header :: cabecalho}"></header>

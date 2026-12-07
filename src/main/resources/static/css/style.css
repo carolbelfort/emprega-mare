@@ -591,3 +591,31 @@ textarea {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ---------- 15. Pagina de vagas ----------
+   Topo mais baixo e formulario de filtros com 3 campos. */
+.destaque--compacto {
+  padding: 2rem 0 2.5rem;
+}
+
+.busca__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .destaque--compacto {
+    padding: 2.5rem 0 3rem;
+  }
+
+  .busca--filtros {
+    grid-template-columns: 2fr 1.3fr 1.3fr;
+  }
+
+  .busca__acoes {
+    grid-column: 1 / -1;
+  }
+}

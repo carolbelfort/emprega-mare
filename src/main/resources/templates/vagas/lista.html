@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: cabeca('Vagas de emprego – Emprega Maré')}"></head>
+<body>
+
+<header th:replace="~{fragments/header :: cabecalho}"></header>
+
+<main id="conteudo" tabindex="-1">
+
+    <!-- 1. Titulo e filtros -->
+    <section class="destaque destaque--compacto fundo-escuro" aria-labelledby="titulo-vagas">
+        <div class="container">
+            <h1 id="titulo-vagas">Vagas de emprego</h1>
+            <p class="destaque__texto">Use um filtro só ou vários juntos. Deixe em branco o que não importa para você.</p>
+
+            <form class="busca busca--filtros" th:action="@{/vagas}" method="get" role="search" aria-label="Filtrar vagas">
+                <div class="campo">
+                    <label for="filtro-cargo">Qual trabalho?</label>
+                    <span class="campo__dica" id="dica-filtro-cargo">Exemplo: atendente, vendedor</span>
+                    <input type="search" id="filtro-cargo" name="q" th:value="${q}" aria-describedby="dica-filtro-cargo" autocomplete="off">
+                </div>
+
+                <div class="campo">
+                    <label for="filtro-regiao">Onde?</label>
+                    <span class="campo__dica" id="dica-filtro-regiao">Região do trabalho</span>
+                    <select id="filtro-regiao" name="regiao" aria-describedby="dica-filtro-regiao">
+                        <option value="">Qualquer lugar</option>
+                        <option value="MARE" th:selected="${regiao == 'MARE'}">Maré</option>
+                        <option value="PROXIMO_MARE" th:selected="${regiao == 'PROXIMO_MARE'}">Bairros próximos à Maré</option>
+                        <option value="RIO" th:selected="${regiao == 'RIO'}">Outros bairros do Rio</option>
+                        <option value="ZONA_OESTE" th:selected="${regiao == 'ZONA_OESTE'}">Zona Oeste</option>
+                        <option value="BAIXADA" th:selected="${regiao == 'BAIXADA'}">Baixada Fluminense</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="filtro-area">Área</label>
+                    <span class="campo__dica" id="dica-filtro-area">Tipo de trabalho</span>
+                    <select id="filtro-area" name="area" aria-describedby="dica-filtro-area">
+                        <option value="">Todas as áreas</option>
+                        <option value="COMERCIO" th:selected="${area == 'COMERCIO'}">Comércio e vendas</option>
+                        <option value="ALIMENTACAO" th:selected="${area == 'ALIMENTACAO'}">Alimentação</option>
+                        <option value="LIMPEZA" th:selected="${area == 'LIMPEZA'}">Limpeza e conservação</option>
+                        <option value="ATENDIMENTO" th:selected="${area == 'ATENDIMENTO'}">Atendimento ao público</option>
+                        <option value="ADMINISTRATIVO" th:selected="${area == 'ADMINISTRATIVO'}">Administrativo</option>
+                        <option value="CONSTRUCAO" th:selected="${area == 'CONSTRUCAO'}">Construção e manutenção</option>
+                        <option value="LOGISTICA" th:selected="${area == 'LOGISTICA'}">Logística e entregas</option>
+                        <option value="SAUDE" th:selected="${area == 'SAUDE'}">Saúde e cuidados</option>
+                        <option value="BELEZA" th:selected="${area == 'BELEZA'}">Beleza e estética</option>
+                        <option value="EDUCACAO" th:selected="${area == 'EDUCACAO'}">Educação</option>
+                        <option value="TECNOLOGIA" th:selected="${area == 'TECNOLOGIA'}">Tecnologia</option>
+                    </select>
+                </div>
+
+                <div class="busca__acoes">
+                    <button type="submit" class="botao botao--destaque">Buscar vagas</button>
+                    <a class="botao botao--contorno" th:if="${temFiltro}" th:href="@{/vagas}">Limpar filtros</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- 2. Resultados -->
+    <section class="secao" aria-labelledby="titulo-resultados">
+        <div class="container">
+            <h2 id="titulo-resultados" class="secao__titulo">Resultados</h2>
+
+            <!-- No Dia 3 as vagas do banco de dados entram aqui,
+                 em uma lista <ul class="vagas-lista"> com um cartao para cada vaga. -->
+            <div class="aviso">
+                <p><strong>Ainda não há vagas publicadas.</strong></p>
+                <p>As primeiras oportunidades vão aparecer aqui em breve.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: rodape}"></footer>
+
+</body>
+</html>
