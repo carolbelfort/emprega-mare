@@ -1093,3 +1093,18 @@ kbd {
   text-align: center;
   white-space: nowrap;
 }
+
+
+/* ---------- 22. Resultados da busca de vagas ---------- */
+.resultados__contagem {
+  margin-top: -0.25rem;
+  margin-bottom: 1.25rem;
+  color: var(--cor-texto-suave);
+  font-weight: 700;
+}
+
+/* Aviso de vaga ficticia: fica do tamanho do texto, no topo do cartao */
+.vaga-card__aviso {
+  align-self: flex-start;
+  margin: 0;
+}

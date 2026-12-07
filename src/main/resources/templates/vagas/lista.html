@@ -25,11 +25,7 @@
                     <span class="campo__dica" id="dica-filtro-regiao">Região do trabalho</span>
                     <select id="filtro-regiao" name="regiao" aria-describedby="dica-filtro-regiao">
                         <option value="">Qualquer lugar</option>
-                        <option value="MARE" th:selected="${regiao == 'MARE'}">Maré</option>
-                        <option value="PROXIMO_MARE" th:selected="${regiao == 'PROXIMO_MARE'}">Bairros próximos à Maré</option>
-                        <option value="RIO" th:selected="${regiao == 'RIO'}">Outros bairros do Rio</option>
-                        <option value="ZONA_OESTE" th:selected="${regiao == 'ZONA_OESTE'}">Zona Oeste</option>
-                        <option value="BAIXADA" th:selected="${regiao == 'BAIXADA'}">Baixada Fluminense</option>
+                        <option th:each="r : ${regioes}" th:value="${r}" th:text="${r.descricao}" th:selected="${r == regiao}">Maré</option>
                     </select>
                 </div>
 
@@ -38,17 +34,7 @@
                     <span class="campo__dica" id="dica-filtro-area">Tipo de trabalho</span>
                     <select id="filtro-area" name="area" aria-describedby="dica-filtro-area">
                         <option value="">Todas as áreas</option>
-                        <option value="COMERCIO" th:selected="${area == 'COMERCIO'}">Comércio e vendas</option>
-                        <option value="ALIMENTACAO" th:selected="${area == 'ALIMENTACAO'}">Alimentação</option>
-                        <option value="LIMPEZA" th:selected="${area == 'LIMPEZA'}">Limpeza e conservação</option>
-                        <option value="ATENDIMENTO" th:selected="${area == 'ATENDIMENTO'}">Atendimento ao público</option>
-                        <option value="ADMINISTRATIVO" th:selected="${area == 'ADMINISTRATIVO'}">Administrativo</option>
-                        <option value="CONSTRUCAO" th:selected="${area == 'CONSTRUCAO'}">Construção e manutenção</option>
-                        <option value="LOGISTICA" th:selected="${area == 'LOGISTICA'}">Logística e entregas</option>
-                        <option value="SAUDE" th:selected="${area == 'SAUDE'}">Saúde e cuidados</option>
-                        <option value="BELEZA" th:selected="${area == 'BELEZA'}">Beleza e estética</option>
-                        <option value="EDUCACAO" th:selected="${area == 'EDUCACAO'}">Educação</option>
-                        <option value="TECNOLOGIA" th:selected="${area == 'TECNOLOGIA'}">Tecnologia</option>
+                        <option th:each="a : ${areas}" th:value="${a}" th:text="${a.descricao}" th:selected="${a == area}">Comércio e vendas</option>
                     </select>
                 </div>
 
@@ -65,9 +51,44 @@
         <div class="container">
             <h2 id="titulo-resultados" class="secao__titulo">Resultados</h2>
 
-            <!-- No Dia 3 as vagas do banco de dados entram aqui,
-                 em uma lista <ul class="vagas-lista"> com um cartao para cada vaga. -->
-            <div class="aviso">
+            <!-- Quantas vagas foram encontradas -->
+            <p class="resultados__contagem" th:unless="${#lists.isEmpty(vagas)}"
+               th:text="${#lists.size(vagas) == 1} ? '1 vaga encontrada' : (${#lists.size(vagas)} + ' vagas encontradas')">3 vagas encontradas</p>
+
+            <!-- Um cartao para cada vaga -->
+            <ul class="vagas-lista" th:unless="${#lists.isEmpty(vagas)}">
+                <li th:each="vaga : ${vagas}">
+                    <article class="vaga-card">
+                        <p class="etiqueta etiqueta--exemplo vaga-card__aviso" th:if="${vaga.ficticia}">Vaga fictícia (demonstração)</p>
+
+                        <h3 class="vaga-card__titulo" th:text="${vaga.titulo}">Atendente de loja</h3>
+                        <p class="vaga-card__empresa" th:text="${vaga.nomeEmpresa}">Nome da empresa</p>
+
+                        <ul class="etiquetas" aria-label="Resumo da vaga">
+                            <li class="etiqueta"><span aria-hidden="true">📍</span> <span th:text="${vaga.bairro}">Bairro</span></li>
+                            <li class="etiqueta"><span aria-hidden="true">🏢</span> <span th:text="${vaga.modalidade.descricao}">Presencial</span></li>
+                            <li class="etiqueta"><span aria-hidden="true">📄</span> <span th:text="${vaga.tipoContratacao.descricao}">CLT</span></li>
+                            <li class="etiqueta" th:if="${!#strings.isEmpty(vaga.salario)}"><span aria-hidden="true">💰</span> <span th:text="${vaga.salario}">Salário</span></li>
+                        </ul>
+
+                        <div class="vaga-card__acoes">
+                            <a class="botao botao--primario" th:href="@{/vagas/{id}(id=${vaga.id})}">
+                                Ver detalhes<span class="somente-leitor"> da vaga <span th:text="${vaga.titulo}">Atendente de loja</span></span>
+                            </a>
+                        </div>
+                    </article>
+                </li>
+            </ul>
+
+            <!-- Nenhuma vaga com esses filtros -->
+            <div class="aviso" th:if="${#lists.isEmpty(vagas) and temFiltro}">
+                <p><strong>Nenhuma vaga encontrada com esses filtros.</strong></p>
+                <p>Tente tirar um filtro ou buscar outra palavra.</p>
+                <p><a th:href="@{/vagas}">Ver todas as vagas</a></p>
+            </div>
+
+            <!-- Nenhuma vaga publicada ainda -->
+            <div class="aviso" th:if="${#lists.isEmpty(vagas) and !temFiltro}">
                 <p><strong>Ainda não há vagas publicadas.</strong></p>
                 <p>As primeiras oportunidades vão aparecer aqui em breve.</p>
             </div>
