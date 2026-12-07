@@ -1206,6 +1206,12 @@ kbd {
 
 .detalhe__encerrada {
   margin-bottom: 2rem;
+  border-left: 6px solid var(--cor-destaque);
+}
+
+.detalhe__encerrada .aviso__titulo {
+  font-weight: 700;
+  color: var(--cor-destaque-escura);
 }
 
 /* Computador: texto a esquerda; botao de candidatura e resumo a direita.
