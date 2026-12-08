@@ -17,7 +17,11 @@
         <li class="etiqueta" th:if="${vaga.dataCriacao != null}"
             th:text="${'Recebida em ' + #temporals.format(vaga.dataCriacao, 'dd/MM/yyyy')}">Recebida em 08/12/2026</li>
     </ul>
-
+    <!-- Vaga importada: lembra a equipe de conferir os campos que o sistema "adivinhou" -->
+    <p class="vaga-admin__importada" th:if="${vaga.origem.name() == 'API'}">
+        Importada do Adzuna: área, escolaridade, experiência, modalidade e contratação foram preenchidas automaticamente.
+        Abra o link, confira e use “Editar” se precisar.
+    </p>
     <!-- "details" = conteudo que abre e fecha. Funciona com teclado e leitor de tela sem JavaScript. -->
     <details class="vaga-admin__detalhes">
         <summary>Ver todas as informações<span class="somente-leitor"> da vaga <span th:text="${vaga.titulo}">Atendente de loja</span></span></summary>

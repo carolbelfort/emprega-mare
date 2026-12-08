@@ -1637,3 +1637,103 @@ html.alto-contraste .busca__mais summary {
 .resultados__questionario {
   margin: 0 0 1rem;
 }
+
+
+
+/* ---------- 31. Vagas do Adzuna ---------- */
+/* Painel: caixa "Buscar vagas no site Adzuna" (abre e fecha) */
+.importar {
+  margin-bottom: 2rem;
+  background: var(--cor-branco);
+  border: 2px solid var(--cor-borda-suave);
+  border-radius: var(--raio);
+}
+
+.importar__resumo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  color: var(--cor-primaria);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.importar__resumo::-webkit-details-marker {
+  display: none;
+}
+
+.importar__resumo::before {
+  content: "+";
+  content: "+" / "";
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.importar[open] .importar__resumo::before {
+  content: "−";
+  content: "−" / "";
+}
+
+.importar__conteudo {
+  padding: 0 1.25rem 1.25rem;
+}
+
+.importar__form {
+  display: grid;
+  gap: 1rem;
+  align-items: end;
+}
+
+@media (min-width: 48rem) {
+  .importar__form {
+    grid-template-columns: 1fr 1fr auto;
+  }
+}
+
+/* Aviso no painel: campos preenchidos automaticamente */
+.vaga-admin__importada {
+  padding: 0.6rem 0.9rem;
+  background: var(--cor-areia);
+  border-left: 4px solid var(--cor-destaque);
+  border-radius: 4px;
+}
+
+/* Credito "Adzuna": os termos pedem no minimo 116 x 23 pixels, com link */
+.fonte-adzuna {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+
+.selo-adzuna {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 116px;
+  min-height: 32px;
+  padding: 0.2rem 0.75rem;
+  border: 2px solid var(--cor-primaria);
+  border-radius: 6px;
+  color: var(--cor-primaria);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.detalhe__fonte {
+  margin-bottom: 1.5rem;
+}
+
+.detalhe__fonte .fonte-adzuna {
+  margin-top: 0;
+}

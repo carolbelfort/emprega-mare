@@ -1,6 +1,7 @@
 package br.com.empregamare.repository;
 
 import br.com.empregamare.entity.Vaga;
+import br.com.empregamare.enums.OrigemVaga;
 import br.com.empregamare.enums.StatusVaga;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -24,4 +25,8 @@ public interface VagaRepository extends JpaRepository<Vaga, Long> {
     List<Vaga> findByStatusOrderByIdAsc(StatusVaga status);
 
     List<Vaga> findByStatusOrderByIdDesc(StatusVaga status);
+
+    // Para a importacao do Adzuna: ja existe uma vaga dessa origem com esse codigo?
+    // SELECT COUNT(*) > 0 FROM vaga WHERE origem = ? AND id_externo = ?
+    boolean existsByOrigemAndIdExterno(OrigemVaga origem, String idExterno);
 }

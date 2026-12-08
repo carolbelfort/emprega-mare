@@ -26,7 +26,11 @@
                 <h2 class="aviso__titulo">Esta vaga foi encerrada</h2>
                 <p>A empresa não está mais recebendo candidaturas. <a th:href="@{/vagas}">Veja as vagas abertas</a>.</p>
             </div>
-
+            <!-- Vaga do Adzuna: credito (exigido pelos termos de uso) e aviso de que a descricao e um resumo -->
+            <div class="aviso aviso--info detalhe__fonte" th:if="${vaga.origem.name() == 'API'}">
+                <p class="fonte-adzuna">Vaga encontrada no <a class="selo-adzuna" href="https://www.adzuna.com.br">Adzuna</a></p>
+                <p>A descrição abaixo é um resumo. Os detalhes completos estão no link de candidatura.</p>
+            </div>
             <div class="detalhe">
 
                 <!-- 2. Resumo (no computador fica na coluna da direita) -->
@@ -82,7 +86,8 @@
                     <a class="botao botao--destaque candidatura__botao" th:href="${vaga.linkCandidatura}" rel="nofollow">
                         Candidatar-se<span class="somente-leitor"> à vaga <span th:text="${vaga.titulo}">Atendente de loja</span></span>
                     </a>
-                    <p class="candidatura__nota">Você vai sair do Emprega Maré e abrir o site ou o contato da empresa.</p>
+                    <p class="candidatura__nota" th:unless="${vaga.origem.name() == 'API'}">Você vai sair do Emprega Maré e abrir o site ou o contato da empresa.</p>
+                    <p class="candidatura__nota" th:if="${vaga.origem.name() == 'API'}">Você vai sair do Emprega Maré e abrir a vaga no site Adzuna, que leva até a empresa.</p>
                 </section>
             </div>
 

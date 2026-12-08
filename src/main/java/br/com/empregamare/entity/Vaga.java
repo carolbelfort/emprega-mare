@@ -111,6 +111,11 @@ public class Vaga {
     @Column(nullable = false)
     private boolean ficticia = false;
 
+    // Codigo da vaga no site de origem (ex.: o "id" do Adzuna).
+    // So vagas importadas por API tem. Serve para nao importar a mesma vaga duas vezes.
+    @Column(length = 100)
+    private String idExterno;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime dataCriacao;
 
@@ -310,5 +315,13 @@ public class Vaga {
 
     public void setDataPublicacao(LocalDateTime dataPublicacao) {
         this.dataPublicacao = dataPublicacao;
+    }
+
+    public String getIdExterno() {
+        return idExterno;
+    }
+
+    public void setIdExterno(String idExterno) {
+        this.idExterno = idExterno;
     }
 }

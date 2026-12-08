@@ -16,7 +16,10 @@
         <li class="etiqueta"><span aria-hidden="true">📄</span> <span th:text="${vaga.tipoContratacao.descricao}">CLT</span></li>
         <li class="etiqueta" th:if="${!#strings.isEmpty(vaga.salario)}"><span aria-hidden="true">💰</span> <span th:text="${vaga.salario}">Salário</span></li>
     </ul>
-
+    <!-- Vaga do Adzuna: os termos de uso pedem o nome "Adzuna" com link em cada vaga -->
+    <p class="fonte-adzuna" th:if="${vaga.origem.name() == 'API'}">
+        Vaga encontrada no <a class="selo-adzuna" href="https://www.adzuna.com.br">Adzuna</a>
+    </p>
     <div class="vaga-card__acoes">
         <a class="botao botao--primario" th:href="@{/vagas/{id}(id=${vaga.id})}">
             Ver detalhes<span class="somente-leitor"> da vaga <span th:text="${vaga.titulo}">Atendente de loja</span></span>

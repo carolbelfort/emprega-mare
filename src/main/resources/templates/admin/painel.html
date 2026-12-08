@@ -45,7 +45,32 @@
                 <li><strong th:text="${#lists.size(encerradas)}">0</strong> encerradas</li>
                 <li><strong th:text="${#lists.size(rejeitadas)}">0</strong> recusadas</li>
             </ul>
+            <!-- Buscar vagas no Adzuna (abre e fecha, para nao ocupar espaco) -->
+            <details class="importar">
+                <summary class="importar__resumo">Buscar vagas no site Adzuna</summary>
 
+                <div class="importar__conteudo">
+                    <p>As vagas encontradas chegam em <strong>“Aguardando análise”</strong>. Nenhuma é publicada sem a sua aprovação.</p>
+                    <p class="painel__dica">Cada busca traz até 20 vagas. O Adzuna não informa escolaridade, experiência nem modalidade: o sistema tenta descobrir pelo texto, então confira e use “Editar” antes de aprovar.</p>
+
+                    <!-- Formulario POST: o Thymeleaf coloca o codigo CSRF sozinho -->
+                    <form th:if="${adzunaConfigurado}" th:action="@{/admin/importar-adzuna}" method="post" class="importar__form">
+                        <div class="campo">
+                            <label for="adzuna-oque">Cargo ou palavra (opcional)</label>
+                            <input type="text" id="adzuna-oque" name="oQue" maxlength="100" placeholder="Ex.: atendente">
+                        </div>
+                        <div class="campo">
+                            <label for="adzuna-onde">Cidade</label>
+                            <input type="text" id="adzuna-onde" name="onde" maxlength="100" value="Rio de Janeiro">
+                        </div>
+                        <button type="submit" class="botao botao--primario">Buscar e trazer vagas</button>
+                    </form>
+
+                    <div class="aviso aviso--info" th:unless="${adzunaConfigurado}">
+                        <p>As chaves do Adzuna não estão configuradas. Crie as variáveis de ambiente <code>ADZUNA_APP_ID</code> e <code>ADZUNA_APP_KEY</code> e reinicie o sistema.</p>
+                    </div>
+                </div>
+            </details>
             <!-- 4. Aguardando analise (o mais importante, vem primeiro) -->
             <section class="painel__grupo" aria-labelledby="titulo-pendentes">
                 <h2 id="titulo-pendentes" class="secao__titulo">Aguardando análise</h2>

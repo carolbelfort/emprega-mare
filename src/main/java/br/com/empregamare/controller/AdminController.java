@@ -3,6 +3,7 @@ package br.com.empregamare.controller;
 import br.com.empregamare.dto.VagaEquipeForm;
 import br.com.empregamare.entity.Vaga;
 import br.com.empregamare.enums.StatusVaga;
+import br.com.empregamare.service.AdzunaService;
 import br.com.empregamare.service.VagaService;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
@@ -27,9 +28,11 @@ import java.util.Map;
 public class AdminController {
 
     private final VagaService vagaService;
+    private final AdzunaService adzunaService;
 
-    public AdminController(VagaService vagaService) {
+    public AdminController(VagaService vagaService, AdzunaService adzunaService) {
         this.vagaService = vagaService;
+        this.adzunaService = adzunaService;
     }
 
     // Mostra a tela de login.
@@ -65,7 +68,25 @@ public class AdminController {
         model.addAttribute("publicadas", vagaService.listarParaEquipe(StatusVaga.PUBLICADA));
         model.addAttribute("encerradas", vagaService.listarParaEquipe(StatusVaga.ENCERRADA));
         model.addAttribute("rejeitadas", vagaService.listarParaEquipe(StatusVaga.REJEITADA));
+
+        // true = as chaves do Adzuna existem (o painel mostra o formulario de busca)
+        model.addAttribute("adzunaConfigurado", adzunaService.estaConfigurado());
         return "admin/painel";
+    }
+
+    // ---------- Importar vagas do Adzuna ----------
+    // So acontece quando a equipe clica no botao. As vagas entram como PENDENTE.
+    @PostMapping("/importar-adzuna")
+    public String importarAdzuna(@RequestParam(name = "oQue", required = false) String oQue,
+                                 @RequestParam(name = "onde", required = false) String onde,
+                                 RedirectAttributes redirect) {
+        try {
+            AdzunaService.Resultado resultado = adzunaService.importar(oQue, onde);
+            redirect.addFlashAttribute("mensagemSucesso", resultado.mensagem());
+        } catch (IllegalStateException erro) {
+            redirect.addFlashAttribute("mensagemErro", erro.getMessage());
+        }
+        return "redirect:/admin";
     }
 
     // ---------- Botoes do painel ----------
