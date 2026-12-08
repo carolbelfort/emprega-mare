@@ -42,6 +42,7 @@ public class VagaController {
                          @RequestParam(name = "modalidade", required = false) String modalidade,
                          @RequestParam(name = "contratacao", required = false) String contratacao,
                          @RequestParam(name = "experiencia", required = false) String experiencia,
+                         @RequestParam(name = "de", required = false) String de,
                          Model model) {
 
         FiltroVagas filtro = FiltroVagas.doEndereco(q, regiao, area, escolaridade, modalidade, contratacao, experiencia);
@@ -54,6 +55,9 @@ public class VagaController {
         model.addAttribute("filtro", filtro);
         model.addAttribute("temFiltro", filtro.temFiltro());
 
+        // true = a pessoa chegou pelo questionario (a pagina mostra "Vagas para você")
+        model.addAttribute("doQuestionario", "questionario".equals(de));
+
         // Opcoes dos filtros, tiradas direto dos enums
         model.addAttribute("regioes", Regiao.values());
         model.addAttribute("areas", AreaProfissional.values());
@@ -65,8 +69,18 @@ public class VagaController {
         return "vagas/lista";
     }
 
+    // Questionario "Encontre uma oportunidade para você": /vagas/encontrar
+    // So mostra a pagina com as 4 perguntas. As respostas vao para /vagas (metodo listar, acima).
+    @GetMapping("/encontrar")
+    public String questionario(Model model) {
+        model.addAttribute("areas", AreaProfissional.values());
+        model.addAttribute("regioes", Regiao.values());
+        model.addAttribute("escolaridades", Escolaridade.values());
+        return "vagas/encontrar";
+    }
+
     // Pagina de uma vaga: /vagas/1, /vagas/2...
-    // {id:\d+} = so aceita numeros. Assim /vagas/encontrar (Dia 5) nao cai aqui.
+    // {id:\d+} = so aceita numeros. Assim /vagas/encontrar nao cai aqui.
     @GetMapping("/{id:\\d+}")
     public String detalhe(@PathVariable("id") Long id, Model model) {
 

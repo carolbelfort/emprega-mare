@@ -89,13 +89,24 @@
                     <a class="botao botao--contorno" th:if="${temFiltro}" th:href="@{/vagas}">Limpar filtros</a>
                 </div>
             </form>
+
+            <p class="destaque__ajuda">
+                Não sabe o que buscar?
+                <a th:href="@{/vagas/encontrar}">Responda 4 perguntas e veja vagas para você</a>
+            </p>
         </div>
     </section>
 
     <!-- 2. Resultados -->
     <section class="secao" aria-labelledby="titulo-resultados">
         <div class="container">
-            <h2 id="titulo-resultados" class="secao__titulo">Resultados</h2>
+            <h2 id="titulo-resultados" class="secao__titulo" th:text="${doQuestionario} ? 'Vagas para você' : 'Resultados'">Resultados</h2>
+
+            <!-- So aparece quando a pessoa chegou pelo questionario -->
+            <p class="resultados__questionario" th:if="${doQuestionario}">
+                Estas são as vagas que combinam com as suas respostas. Você pode mudar os filtros acima ou
+                <a th:href="@{/vagas/encontrar}">responder as perguntas de novo</a>.
+            </p>
 
             <!-- Quantas vagas foram encontradas -->
             <p class="resultados__contagem" th:unless="${#lists.isEmpty(vagas)}"

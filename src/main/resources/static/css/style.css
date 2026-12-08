@@ -1622,3 +1622,18 @@ html.alto-contraste {
 html.alto-contraste .busca__mais summary {
   color: #FFFF00 !important;
 }
+
+
+
+/* ---------- 30. Questionario "Encontre uma oportunidade" ---------- */
+/* Opcoes em 2 colunas no computador (listas longas, como as areas) */
+@media (min-width: 48rem) {
+  .opcoes--colunas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Frase "Estas sao as vagas que combinam com as suas respostas" */
+.resultados__questionario {
+  margin: 0 0 1rem;
+}

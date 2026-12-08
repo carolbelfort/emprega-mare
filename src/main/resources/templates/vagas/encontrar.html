@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: cabeca('Encontre uma oportunidade para você – Emprega Maré')}"></head>
+<body>
+
+<header th:replace="~{fragments/header :: cabecalho}"></header>
+
+<!-- Questionario simples: 4 perguntas com opcoes grandes.
+     Ele NAO salva nada: o formulario so monta o endereco da busca
+     (/vagas?area=...&regiao=...&escolaridade=...&experiencia=...)
+     e a pagina de vagas faz o resto, com os mesmos filtros de sempre. -->
+<main id="conteudo" tabindex="-1">
+
+    <!-- 1. Titulo -->
+    <section class="destaque destaque--compacto fundo-escuro" aria-labelledby="titulo-encontrar">
+        <div class="container formulario">
+            <h1 id="titulo-encontrar">Encontre uma oportunidade para você</h1>
+            <p class="destaque__texto">Responda 4 perguntas rápidas e veja as vagas que combinam com você. Não precisa se cadastrar, e suas respostas não ficam guardadas.</p>
+        </div>
+    </section>
+
+    <!-- 2. Perguntas -->
+    <section class="secao">
+        <div class="container formulario">
+
+            <p class="formulario__nota">Se não souber responder alguma pergunta, deixe marcado <strong>“Tanto faz”</strong>.</p>
+
+            <!-- method="get" = as respostas vao no endereco da pagina de vagas.
+                 Assim a pessoa pode salvar ou compartilhar o link do resultado. -->
+            <form th:action="@{/vagas}" method="get">
+
+                <!-- Avisa a pagina de vagas que a pessoa veio do questionario -->
+                <input type="hidden" name="de" value="questionario">
+
+                <!-- Pergunta 1: area -->
+                <fieldset class="bloco" aria-describedby="dica-q-area">
+                    <legend>1. Que tipo de trabalho você procura?</legend>
+                    <p class="campo__dica" id="dica-q-area">Escolha uma área.</p>
+                    <div class="opcoes opcoes--colunas">
+                        <label class="opcao">
+                            <input type="radio" name="area" value="" checked>
+                            Tanto faz
+                        </label>
+                        <label class="opcao" th:each="a : ${areas}">
+                            <input type="radio" name="area" th:value="${a}">
+                            <span th:text="${a.descricao}">Comércio e vendas</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Pergunta 2: regiao -->
+                <fieldset class="bloco" aria-describedby="dica-q-regiao">
+                    <legend>2. Onde você prefere trabalhar?</legend>
+                    <p class="campo__dica" id="dica-q-regiao">As vagas mais perto da Maré aparecem primeiro.</p>
+                    <div class="opcoes opcoes--colunas">
+                        <label class="opcao">
+                            <input type="radio" name="regiao" value="" checked>
+                            Tanto faz
+                        </label>
+                        <label class="opcao" th:each="r : ${regioes}">
+                            <input type="radio" name="regiao" th:value="${r}">
+                            <span th:text="${r.descricao}">Maré</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Pergunta 3: escolaridade (da pessoa) -->
+                <fieldset class="bloco" aria-describedby="dica-q-escolaridade">
+                    <legend>3. Até onde você estudou?</legend>
+                    <p class="campo__dica" id="dica-q-escolaridade">Vamos mostrar as vagas que pedem até esse nível.</p>
+                    <div class="opcoes">
+                        <label class="opcao">
+                            <input type="radio" name="escolaridade" value="" checked>
+                            Tanto faz / prefiro não dizer
+                        </label>
+                        <label class="opcao" th:each="e : ${escolaridades}">
+                            <input type="radio" name="escolaridade" th:value="${e}">
+                            <span th:text="${e.rotuloPessoa}">Ensino médio completo</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Pergunta 4: experiencia -->
+                <fieldset class="bloco" aria-describedby="dica-q-experiencia">
+                    <legend>4. Você já tem experiência de trabalho?</legend>
+                    <p class="campo__dica" id="dica-q-experiencia">Se for seu primeiro emprego, mostramos só as vagas que não pedem experiência.</p>
+                    <div class="opcoes">
+                        <label class="opcao">
+                            <input type="radio" name="experiencia" value="" checked>
+                            Sim, já tenho experiência / tanto faz
+                        </label>
+                        <label class="opcao">
+                            <input type="radio" name="experiencia" value="nao">
+                            Não, estou procurando meu primeiro emprego
+                        </label>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="botao botao--destaque botao--grande">Ver vagas para mim</button>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: rodape}"></footer>
+
+</body>
+</html>
