@@ -1521,3 +1521,25 @@ kbd {
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+
+
+
+/* ---------- 28. Botao do VLibras ---------- */
+/* O botao do VLibras fica "isolado" do nosso CSS (shadow root).
+   So conseguimos mudar o contorno de foco, pelas variaveis que o proprio VLibras oferece.
+   Contorno branco + anel escuro: aparece tanto em fundo claro quanto no rodape escuro. */
+:root {
+  --vlibras-btn-focus-visible-outline: 3px solid #FFFFFF;
+  --vlibras-btn-focus-visible-shadow: 0 0 0 6px var(--cor-texto);
+}
+
+/* No alto contraste, o foco fica amarelo, como no resto do site */
+html.alto-contraste {
+  --vlibras-btn-focus-visible-outline: 3px solid #FFFF00;
+  --vlibras-btn-focus-visible-shadow: 0 0 0 6px #000000;
+}
+
+/* Lista numerada da pagina de acessibilidade (passos do VLibras) */
+.pagina-texto ol {
+  padding-left: 1.5rem;
+}
