@@ -1,17 +1,23 @@
 package br.com.empregamare.controller;
 
+import br.com.empregamare.dto.VagaEquipeForm;
 import br.com.empregamare.entity.Vaga;
 import br.com.empregamare.enums.StatusVaga;
 import br.com.empregamare.service.VagaService;
+import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.Map;
 
 // Paginas da area da equipe (administradores).
 // Quem confere e-mail e senha e o Spring Security (ver SecurityConfig):
@@ -100,5 +106,85 @@ public class AdminController {
             redirect.addFlashAttribute("mensagemErro", erro.getMessage());
         }
         return "redirect:/admin";
+    }
+
+
+    // ---------- Cadastrar e editar vaga ----------
+    // Os dois usam a mesma pagina (admin/vaga-form.html), o mesmo formulario (VagaEquipeForm)
+    // e as mesmas regras de validacao do formulario da empresa.
+
+    // Mostra o formulario vazio para cadastrar
+    @GetMapping("/vagas/nova")
+    public String novaVaga(Model model) {
+        prepararFormulario(model, new VagaEquipeForm(), null, Map.of());
+        return "admin/vaga-form";
+    }
+
+    // Recebe o cadastro
+    @PostMapping("/vagas/nova")
+    public String cadastrar(@Valid @ModelAttribute("form") VagaEquipeForm form,
+                            BindingResult resultado,
+                            Model model,
+                            RedirectAttributes redirect) {
+        if (resultado.hasErrors()) {
+            prepararFormulario(model, form, null, AjudaFormulario.montarErros(resultado));
+            return "admin/vaga-form";
+        }
+
+        Vaga vaga = vagaService.cadastrarManual(form);
+        redirect.addFlashAttribute("mensagemSucesso",
+                "Vaga “" + vaga.getTitulo() + "” cadastrada. Ela está em “Aguardando análise”: confira e clique em “Aprovar e publicar”.");
+        return "redirect:/admin";
+    }
+
+    // Mostra o formulario de edicao, ja preenchido com os dados da vaga
+    @GetMapping("/vagas/{id:\\d+}/editar")
+    public String editarVaga(@PathVariable("id") Long id, Model model, RedirectAttributes redirect) {
+        try {
+            Vaga vaga = vagaService.buscarParaEditar(id);
+            prepararFormulario(model, VagaEquipeForm.de(vaga), vaga, Map.of());
+            return "admin/vaga-form";
+        } catch (IllegalArgumentException erro) {
+            redirect.addFlashAttribute("mensagemErro", erro.getMessage());
+            return "redirect:/admin";
+        }
+    }
+
+    // Recebe a edicao
+    @PostMapping("/vagas/{id:\\d+}/editar")
+    public String salvarEdicao(@PathVariable("id") Long id,
+                               @Valid @ModelAttribute("form") VagaEquipeForm form,
+                               BindingResult resultado,
+                               Model model,
+                               RedirectAttributes redirect) {
+        try {
+            if (resultado.hasErrors()) {
+                // Busca a vaga de novo so para mostrar o quadro "Sobre esta vaga"
+                Vaga vaga = vagaService.buscarParaEditar(id);
+                prepararFormulario(model, form, vaga, AjudaFormulario.montarErros(resultado));
+                return "admin/vaga-form";
+            }
+
+            Vaga vaga = vagaService.editar(id, form);
+            redirect.addFlashAttribute("mensagemSucesso",
+                    "Alterações salvas na vaga “" + vaga.getTitulo() + "”.");
+        } catch (IllegalArgumentException erro) {
+            redirect.addFlashAttribute("mensagemErro", erro.getMessage());
+        }
+        return "redirect:/admin";
+    }
+
+    // Coloca no Model tudo o que a pagina admin/vaga-form.html precisa.
+    // vaga == null: cadastrar.  vaga preenchida: editar.
+    private void prepararFormulario(Model model, VagaEquipeForm form, Vaga vaga, Map<String, String> erros) {
+        AjudaFormulario.adicionarOpcoes(model);
+        model.addAttribute("form", form);
+        model.addAttribute("vaga", vaga);
+        model.addAttribute("erros", erros);
+
+        String titulo = (vaga == null) ? "Cadastrar vaga" : "Editar vaga";
+        model.addAttribute("acao", (vaga == null) ? "/admin/vagas/nova" : "/admin/vagas/" + vaga.getId() + "/editar");
+        model.addAttribute("tituloPagina", (erros.isEmpty() ? "" : "Erro no envio – ")
+                + titulo + " – Painel da equipe – Emprega Maré");
     }
 }

@@ -61,45 +61,51 @@
         </dl>
     </details>
 
-    <!-- Botoes: mudam conforme o status da vaga -->
+    <!-- Botoes: mudam conforme o status da vaga.
+     Ordem: 1) acao principal, 2) Editar, 3) acoes que tiram a vaga do ar (por ultimo, para evitar clique sem querer) -->
     <div class="vaga-admin__acoes">
 
-        <!-- Aguardando analise: aprovar ou recusar -->
-        <th:block th:if="${vaga.status.name() == 'PENDENTE'}">
-            <form th:action="@{/admin/vagas/{id}/aprovar(id=${vaga.id})}" method="post">
-                <button type="submit" class="botao botao--primario">
-                    Aprovar e publicar<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
-                </button>
-            </form>
-            <form th:action="@{/admin/vagas/{id}/rejeitar(id=${vaga.id})}" method="post"
-                  th:data-confirmar="${'Recusar a vaga “' + vaga.titulo + '”? Ela não vai aparecer no site.'}">
-                <button type="submit" class="botao botao--perigo">
-                    Recusar<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
-                </button>
-            </form>
-        </th:block>
+        <!-- 1. Acao principal -->
+        <form th:if="${vaga.status.name() == 'PENDENTE'}"
+              th:action="@{/admin/vagas/{id}/aprovar(id=${vaga.id})}" method="post">
+            <button type="submit" class="botao botao--primario">
+                Aprovar e publicar<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
+            </button>
+        </form>
 
-        <!-- Publicada: ver no site ou encerrar -->
-        <th:block th:if="${vaga.status.name() == 'PUBLICADA'}">
-            <a class="botao botao--contorno" th:href="@{/vagas/{id}(id=${vaga.id})}">
-                Ver no site<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
-            </a>
-            <form th:action="@{/admin/vagas/{id}/encerrar(id=${vaga.id})}" method="post"
-                  th:data-confirmar="${'Encerrar a vaga “' + vaga.titulo + '”? Ela vai sair da lista do site.'}">
-                <button type="submit" class="botao botao--perigo">
-                    Encerrar<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
-                </button>
-            </form>
-        </th:block>
+        <a th:if="${vaga.status.name() == 'PUBLICADA'}"
+           class="botao botao--contorno" th:href="@{/vagas/{id}(id=${vaga.id})}">
+            Ver no site<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
+        </a>
 
-        <!-- Encerrada ou recusada: publicar de novo -->
-        <th:block th:if="${vaga.status.name() == 'ENCERRADA' or vaga.status.name() == 'REJEITADA'}">
-            <form th:action="@{/admin/vagas/{id}/aprovar(id=${vaga.id})}" method="post">
-                <button type="submit" class="botao botao--contorno">
-                    Publicar de novo<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
-                </button>
-            </form>
-        </th:block>
+        <form th:if="${vaga.status.name() == 'ENCERRADA' or vaga.status.name() == 'REJEITADA'}"
+              th:action="@{/admin/vagas/{id}/aprovar(id=${vaga.id})}" method="post">
+            <button type="submit" class="botao botao--contorno">
+                Publicar de novo<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
+            </button>
+        </form>
+
+        <!-- 2. Editar: aparece em todas as vagas. E um link (GET), porque so abre a tela de edicao. -->
+        <a class="botao botao--contorno" th:href="@{/admin/vagas/{id}/editar(id=${vaga.id})}">
+            Editar<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
+        </a>
+
+        <!-- 3. Tirar do ar (pedem confirmacao, ver admin.js) -->
+        <form th:if="${vaga.status.name() == 'PENDENTE'}"
+              th:action="@{/admin/vagas/{id}/rejeitar(id=${vaga.id})}" method="post"
+              th:data-confirmar="${'Recusar a vaga “' + vaga.titulo + '”? Ela não vai aparecer no site.'}">
+            <button type="submit" class="botao botao--perigo">
+                Recusar<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
+            </button>
+        </form>
+
+        <form th:if="${vaga.status.name() == 'PUBLICADA'}"
+              th:action="@{/admin/vagas/{id}/encerrar(id=${vaga.id})}" method="post"
+              th:data-confirmar="${'Encerrar a vaga “' + vaga.titulo + '”? Ela vai sair da lista do site.'}">
+            <button type="submit" class="botao botao--perigo">
+                Encerrar<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
+            </button>
+        </form>
     </div>
 </article>
 

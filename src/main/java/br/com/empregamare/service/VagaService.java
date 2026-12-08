@@ -1,6 +1,8 @@
 package br.com.empregamare.service;
 
 import br.com.empregamare.dto.VagaEmpresaForm;
+import br.com.empregamare.dto.VagaEquipeForm;
+import br.com.empregamare.dto.VagaForm;
 import br.com.empregamare.entity.Vaga;
 import br.com.empregamare.enums.AreaProfissional;
 import br.com.empregamare.enums.OrigemVaga;
@@ -66,14 +68,63 @@ public class VagaService {
         return vagaRepository.findTop3ByStatusOrderByDataPublicacaoDesc(StatusVaga.PUBLICADA);
     }
 
-    // ================= Formulario da empresa =================
+    // ================= Formularios (empresa e equipe) =================
 
     // Recebe a vaga enviada pelo formulario "Divulgar vaga gratis".
     // Ela SEMPRE entra como PENDENTE: so aparece no site depois que a equipe aprovar.
     @Transactional
     public Vaga receberDeEmpresa(VagaEmpresaForm form) {
         Vaga vaga = new Vaga();
+        copiarCampos(form, vaga);
 
+        // Contato de quem enviou (so a equipe ve)
+        vaga.setNomeResponsavel(limpar(form.getNomeResponsavel()));
+        vaga.setTelefoneResponsavel(limpar(form.getTelefoneResponsavel()));
+        String email = limpar(form.getEmailResponsavel());
+        vaga.setEmailResponsavel(email == null ? null : email.toLowerCase(Locale.ROOT));
+
+        // Decisoes que so o sistema toma (a empresa nao escolhe)
+        vaga.setOrigem(OrigemVaga.EMPRESA);
+        vaga.setStatus(StatusVaga.PENDENTE);
+        vaga.setFicticia(false);
+
+        return vagaRepository.save(vaga);
+    }
+
+    // A equipe cadastra uma vaga pelo painel (ex.: vaga que chegou pelo WhatsApp).
+    // Ela tambem entra como PENDENTE: a equipe confere na lista e clica em "Aprovar e publicar".
+    // Assim existe um unico caminho para publicar, sempre com uma segunda conferencia.
+    @Transactional
+    public Vaga cadastrarManual(VagaEquipeForm form) {
+        Vaga vaga = new Vaga();
+        copiarCampos(form, vaga);
+        vaga.setFicticia(form.isFicticia());
+        vaga.setOrigem(OrigemVaga.MANUAL);
+        vaga.setStatus(StatusVaga.PENDENTE);
+        return vagaRepository.save(vaga);
+    }
+
+    // A equipe corrige uma vaga que ja existe (ex.: um link errado antes de aprovar).
+    // Muda so as informacoes da vaga. NAO muda: status, origem, datas e contato de quem enviou.
+    // Se a vaga estiver publicada, a correcao aparece no site na hora.
+    @Transactional
+    public Vaga editar(Long id, VagaEquipeForm form) {
+        Vaga vaga = buscarParaEquipe(id);
+        copiarCampos(form, vaga);
+        vaga.setFicticia(form.isFicticia());
+        return vagaRepository.save(vaga);
+    }
+
+    // Uma vaga de qualquer status, para a tela "Editar vaga"
+    @Transactional(readOnly = true)
+    public Vaga buscarParaEditar(Long id) {
+        return buscarParaEquipe(id);
+    }
+
+    // Copia do formulario para a vaga os campos que os dois formularios tem em comum.
+    // Recebe um VagaForm: funciona tanto com VagaEmpresaForm quanto com VagaEquipeForm,
+    // porque os dois "sao" um VagaForm (heranca).
+    private void copiarCampos(VagaForm form, Vaga vaga) {
         // Textos: tira espacos sobrando no comeco e no fim
         vaga.setTitulo(limpar(form.getTitulo()));
         vaga.setNomeEmpresa(limpar(form.getNomeEmpresa()));
@@ -90,19 +141,6 @@ public class VagaService {
         vaga.setRegiao(form.getRegiao());
         vaga.setModalidade(form.getModalidade());
         vaga.setTipoContratacao(form.getTipoContratacao());
-
-        // Contato de quem enviou (so a equipe ve)
-        vaga.setNomeResponsavel(limpar(form.getNomeResponsavel()));
-        vaga.setTelefoneResponsavel(limpar(form.getTelefoneResponsavel()));
-        String email = limpar(form.getEmailResponsavel());
-        vaga.setEmailResponsavel(email == null ? null : email.toLowerCase(Locale.ROOT));
-
-        // Decisoes que so o sistema toma (a empresa nao escolhe)
-        vaga.setOrigem(OrigemVaga.EMPRESA);
-        vaga.setStatus(StatusVaga.PENDENTE);
-        vaga.setFicticia(false);
-
-        return vagaRepository.save(vaga);
     }
 
     // "  texto  " vira "texto"; texto vazio vira null (o banco guarda "sem valor")

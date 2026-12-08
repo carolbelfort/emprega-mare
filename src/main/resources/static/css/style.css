@@ -1485,3 +1485,39 @@ kbd {
 .enviada__passos li + li {
   margin-top: 0.6rem;
 }
+
+
+
+/* ---------- 27. Cadastrar e editar vaga (equipe) ---------- */
+/* Botoes do topo do painel: "Cadastrar vaga" e "Sair" lado a lado */
+.painel__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.painel__botoes .painel__sair {
+  margin: 0;
+}
+
+/* Quadro "Sobre esta vaga" na tela de edicao */
+.vaga-form__subtitulo {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.vaga-form__alerta {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 1rem;
+  background: var(--cor-branco);
+  border-left: 4px solid var(--cor-destaque);
+}
+
+/* Botoes do fim do formulario: "Salvar" e "Cancelar" */
+.vaga-form__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

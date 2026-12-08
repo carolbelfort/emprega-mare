@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: cabeca(${tituloPagina})}"></head>
+<body>
+
+<header th:replace="~{fragments/header :: cabecalho}"></header>
+
+<!-- Uma pagina so para CADASTRAR e para EDITAR vaga.
+     O controller diz qual e qual:
+     - "vaga" vazia (null) = cadastrar;  "vaga" preenchida = editar;
+     - "acao" = endereco para onde o formulario e enviado. -->
+<main id="conteudo" tabindex="-1">
+
+    <!-- 1. Titulo -->
+    <section class="destaque destaque--compacto fundo-escuro" aria-labelledby="titulo-vaga-form">
+        <div class="container formulario">
+            <p class="voltar"><a th:href="@{/admin}"><span aria-hidden="true">←</span> Voltar para o painel</a></p>
+            <h1 id="titulo-vaga-form" th:text="${vaga == null} ? 'Cadastrar vaga' : 'Editar vaga'">Cadastrar vaga</h1>
+            <p class="destaque__texto" th:if="${vaga == null}">A vaga entra em “Aguardando análise”. Depois, confira no painel e clique em “Aprovar e publicar”.</p>
+            <p class="destaque__texto" th:if="${vaga != null}">Corrija o que for preciso e clique em “Salvar alterações”.</p>
+        </div>
+    </section>
+
+    <!-- 2. Formulario -->
+    <section class="secao">
+        <div class="container formulario">
+
+            <!-- Resumo de erros (o mesmo do formulario da empresa) -->
+            <div th:replace="~{fragments/campos-vaga :: resumo-erros}"></div>
+
+            <!-- So na edicao: informacoes que este formulario NAO muda -->
+            <div class="aviso aviso--info" th:if="${vaga != null}">
+                <h2 class="aviso__titulo">Sobre esta vaga</h2>
+                <dl class="vaga-admin__dados">
+                    <div><dt>Situação</dt><dd th:text="${vaga.status.descricao}">Aguardando análise</dd></div>
+                    <div><dt>Origem</dt><dd th:text="${vaga.origem.descricao}">Enviada por empresa</dd></div>
+                    <div th:if="${vaga.dataCriacao != null}"><dt>Recebida em</dt><dd th:text="${#temporals.format(vaga.dataCriacao, 'dd/MM/yyyy')}">08/12/2026</dd></div>
+                </dl>
+
+                <!-- Contato de quem enviou: so existe nas vagas enviadas por empresa -->
+                <th:block th:unless="${#strings.isEmpty(vaga.nomeResponsavel)}">
+                    <h3 class="vaga-form__subtitulo">Contato de quem enviou <span class="vaga-admin__privado">(não aparece no site)</span></h3>
+                    <dl class="vaga-admin__dados">
+                        <div><dt>Nome</dt><dd th:text="${vaga.nomeResponsavel}">Nome</dd></div>
+                        <div><dt>Telefone</dt><dd th:text="${#strings.isEmpty(vaga.telefoneResponsavel)} ? 'Não informado' : ${vaga.telefoneResponsavel}">Telefone</dd></div>
+                        <div><dt>E-mail</dt><dd th:text="${#strings.isEmpty(vaga.emailResponsavel)} ? 'Não informado' : ${vaga.emailResponsavel}">E-mail</dd></div>
+                    </dl>
+                </th:block>
+
+                <p class="vaga-form__alerta" th:if="${vaga.status.name() == 'PUBLICADA'}">
+                    <strong>Atenção:</strong> esta vaga está publicada. As alterações aparecem no site assim que você salvar.
+                </p>
+            </div>
+
+            <p class="formulario__nota">Todos os campos são obrigatórios, exceto os marcados como <strong>(opcional)</strong>.</p>
+
+            <!-- "@{${acao}}" = monta o endereco que veio do controller e acrescenta o codigo CSRF -->
+            <form th:action="@{${acao}}" th:object="${form}" method="post" novalidate>
+
+                <!-- Blocos 1, 2 e 3: os mesmos campos do formulario da empresa -->
+                <th:block th:replace="~{fragments/campos-vaga :: campos}"></th:block>
+
+                <!-- Bloco 4: so a equipe ve -->
+                <fieldset class="bloco">
+                    <legend>4. Vaga de exemplo</legend>
+
+                    <div class="campo">
+                        <label class="opcao opcao--declaracao">
+                            <input type="checkbox" id="ficticia" th:field="*{ficticia}" aria-describedby="dica-ficticia">
+                            Esta é uma vaga fictícia, para teste ou demonstração
+                        </label>
+                        <span class="campo__dica" id="dica-ficticia">O site mostra o aviso “Vaga fictícia (demonstração)” nessas vagas. Nunca marque uma vaga real.</span>
+                    </div>
+                </fieldset>
+
+                <div class="vaga-form__botoes">
+                    <button type="submit" class="botao botao--primario botao--grande"
+                            th:text="${vaga == null} ? 'Cadastrar vaga' : 'Salvar alterações'">Cadastrar vaga</button>
+                    <a class="botao botao--contorno botao--grande" th:href="@{/admin}">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: rodape}"></footer>
+
+<!-- Leva o foco para o resumo de erros, quando houver -->
+<script th:src="@{/js/formulario.js}"></script>
+
+</body>
+</html>

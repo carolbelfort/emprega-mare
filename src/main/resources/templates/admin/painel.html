@@ -13,10 +13,16 @@
             <h1 id="titulo-painel">Painel da equipe</h1>
             <p class="destaque__texto">Você entrou como <strong th:text="${emailAdmin}">email@exemplo.com</strong>.</p>
 
-            <!-- Sair precisa ser um formulario POST (com o codigo CSRF), e nao um link -->
-            <form th:action="@{/admin/sair}" method="post" class="painel__sair">
-                <button type="submit" class="botao botao--contorno">Sair da área da equipe</button>
-            </form>
+            <div class="painel__botoes">
+                <!-- Abre o formulario para a equipe cadastrar uma vaga (ex.: vaga que chegou pelo WhatsApp) -->
+                <a class="botao botao--destaque" th:href="@{/admin/vagas/nova}">Cadastrar vaga</a>
+
+                <!-- Sair precisa ser um formulario POST (com o codigo CSRF), e nao um link -->
+                <form th:action="@{/admin/sair}" method="post" class="painel__sair">
+                    <button type="submit" class="botao botao--contorno">Sair da área da equipe</button>
+                </form>
+            </div>
+
         </div>
     </section>
 
