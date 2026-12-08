@@ -1268,3 +1268,154 @@ kbd {
 .painel__sair {
   margin-top: 2rem;
 }
+
+
+/* ---------- 25. Painel da equipe: lista de vagas e botoes ---------- */
+.painel__mensagem {
+  margin-bottom: 1.5rem;
+}
+
+/* Resumo em numeros: 4 caixinhas lado a lado (2 no celular) */
+.painel__contagem {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.painel__contagem li {
+  padding: 1rem;
+  background: var(--cor-branco);
+  border: 2px solid var(--cor-borda-suave);
+  border-radius: var(--raio);
+}
+
+.painel__contagem strong {
+  display: block;
+  color: var(--cor-primaria);
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.painel__grupo + .painel__grupo {
+  margin-top: 3rem;
+}
+
+.painel__dica {
+  color: var(--cor-texto-suave);
+}
+
+.painel__lista {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cartao de uma vaga no painel */
+.vaga-admin {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: var(--cor-branco);
+  border: 2px solid var(--cor-borda-suave);
+  border-left: 6px solid var(--cor-primaria);
+  border-radius: var(--raio);
+}
+
+.vaga-admin__titulo {
+  margin: 0;
+}
+
+.vaga-admin__empresa {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+/* "Ver todas as informacoes": area de clique grande e visivel */
+.vaga-admin__detalhes summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--cor-primaria);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.vaga-admin__detalhes[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+.vaga-admin__detalhes h4 {
+  margin: 1.25rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.vaga-admin__dados {
+  display: grid;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+
+.vaga-admin__dados dt {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.vaga-admin__dados dd {
+  margin: 0;
+}
+
+/* Links longos quebram a linha em vez de estourar a tela */
+.vaga-admin__link {
+  overflow-wrap: anywhere;
+}
+
+.vaga-admin__alerta {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--cor-erro);
+}
+
+.vaga-admin__privado {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.vaga-admin__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.vaga-admin__acoes form {
+  margin: 0;
+}
+
+/* Botao de acao que tira a vaga do ar (recusar, encerrar) */
+.botao--perigo {
+  background: var(--cor-branco);
+  border-color: var(--cor-erro);
+  color: var(--cor-erro);
+}
+
+.botao--perigo:hover {
+  background: #FEF3F2;
+}
+
+@media (min-width: 48rem) {
+  .painel__contagem {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .vaga-admin__dados {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

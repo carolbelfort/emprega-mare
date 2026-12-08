@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Uma vaga no painel da equipe. Recebe a vaga como parametro.
+     Mostra informacoes que o publico NAO ve (contato de quem enviou)
+     e os botoes certos para o status da vaga. -->
+<article th:fragment="item(vaga)" class="vaga-admin">
+
+    <h3 class="vaga-admin__titulo" th:text="${vaga.titulo}">Atendente de loja</h3>
+    <p class="vaga-admin__empresa" th:text="${vaga.nomeEmpresa}">Nome da empresa</p>
+
+    <ul class="etiquetas" aria-label="Informações da vaga">
+        <li class="etiqueta etiqueta--exemplo" th:if="${vaga.ficticia}">Vaga fictícia</li>
+        <li class="etiqueta" th:text="${vaga.origem.descricao}">Enviada por empresa</li>
+        <li class="etiqueta" th:text="${vaga.bairro + ' (' + vaga.regiao.descricao + ')'}">Nova Holanda (Maré)</li>
+        <li class="etiqueta" th:if="${vaga.dataCriacao != null}"
+            th:text="${'Recebida em ' + #temporals.format(vaga.dataCriacao, 'dd/MM/yyyy')}">Recebida em 08/12/2026</li>
+    </ul>
+
+    <!-- "details" = conteudo que abre e fecha. Funciona com teclado e leitor de tela sem JavaScript. -->
+    <details class="vaga-admin__detalhes">
+        <summary>Ver todas as informações<span class="somente-leitor"> da vaga <span th:text="${vaga.titulo}">Atendente de loja</span></span></summary>
+
+        <dl class="vaga-admin__dados">
+            <div><dt>Área</dt><dd th:text="${vaga.areaProfissional.descricao}">Comércio</dd></div>
+            <div><dt>Modalidade</dt><dd th:text="${vaga.modalidade.descricao}">Presencial</dd></div>
+            <div><dt>Contratação</dt><dd th:text="${vaga.tipoContratacao.descricao}">CLT</dd></div>
+            <div><dt>Salário</dt><dd th:text="${#strings.isEmpty(vaga.salario)} ? 'Não informado' : ${vaga.salario}">R$ 1.600</dd></div>
+            <div><dt>Escolaridade</dt><dd th:text="${vaga.escolaridade.descricao}">Ensino médio</dd></div>
+            <div><dt>Experiência</dt><dd th:text="${vaga.experiencia.descricao}">Não exige</dd></div>
+        </dl>
+
+        <h4>O que a pessoa vai fazer</h4>
+        <p class="texto-livre" th:text="${vaga.descricao}">Descrição</p>
+
+        <th:block th:unless="${#strings.isEmpty(vaga.requisitos)}">
+            <h4>Requisitos</h4>
+            <p class="texto-livre" th:text="${vaga.requisitos}">Requisitos</p>
+        </th:block>
+
+        <h4>Link de candidatura</h4>
+        <!-- So vira link clicavel se comecar com http:// ou https://.
+             Assim um link malicioso (ex.: "javascript:...") nunca e executado no painel. -->
+        <p class="vaga-admin__link"
+           th:with="linkSeguro=${#strings.startsWith(vaga.linkCandidatura, 'https://') or #strings.startsWith(vaga.linkCandidatura, 'http://')}">
+            <a th:if="${linkSeguro}" th:href="${vaga.linkCandidatura}" target="_blank" rel="noopener noreferrer nofollow">
+                <span th:text="${vaga.linkCandidatura}">https://exemplo.com</span> <span>(abre em nova aba)</span>
+            </a>
+            <th:block th:unless="${linkSeguro}">
+                <span th:text="${vaga.linkCandidatura}">link</span>
+                <strong class="vaga-admin__alerta">Atenção: este link não começa com http:// ou https://. Não aprove sem corrigir.</strong>
+            </th:block>
+        </p>
+
+        <h4>Contato de quem enviou <span class="vaga-admin__privado">(não aparece no site)</span></h4>
+        <dl class="vaga-admin__dados">
+            <div><dt>Nome</dt><dd th:text="${#strings.isEmpty(vaga.nomeResponsavel)} ? 'Não informado' : ${vaga.nomeResponsavel}">Nome</dd></div>
+            <div><dt>Telefone</dt><dd th:text="${#strings.isEmpty(vaga.telefoneResponsavel)} ? 'Não informado' : ${vaga.telefoneResponsavel}">Telefone</dd></div>
+            <div><dt>E-mail</dt><dd th:text="${#strings.isEmpty(vaga.emailResponsavel)} ? 'Não informado' : ${vaga.emailResponsavel}">E-mail</dd></div>
+        </dl>
+    </details>
+
+    <!-- Botoes: mudam conforme o status da vaga -->
+    <div class="vaga-admin__acoes">
+
+        <!-- Aguardando analise: aprovar ou recusar -->
+        <th:block th:if="${vaga.status.name() == 'PENDENTE'}">
+            <form th:action="@{/admin/vagas/{id}/aprovar(id=${vaga.id})}" method="post">
+                <button type="submit" class="botao botao--primario">
+                    Aprovar e publicar<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
+                </button>
+            </form>
+            <form th:action="@{/admin/vagas/{id}/rejeitar(id=${vaga.id})}" method="post"
+                  th:data-confirmar="${'Recusar a vaga “' + vaga.titulo + '”? Ela não vai aparecer no site.'}">
+                <button type="submit" class="botao botao--perigo">
+                    Recusar<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
+                </button>
+            </form>
+        </th:block>
+
+        <!-- Publicada: ver no site ou encerrar -->
+        <th:block th:if="${vaga.status.name() == 'PUBLICADA'}">
+            <a class="botao botao--contorno" th:href="@{/vagas/{id}(id=${vaga.id})}">
+                Ver no site<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
+            </a>
+            <form th:action="@{/admin/vagas/{id}/encerrar(id=${vaga.id})}" method="post"
+                  th:data-confirmar="${'Encerrar a vaga “' + vaga.titulo + '”? Ela vai sair da lista do site.'}">
+                <button type="submit" class="botao botao--perigo">
+                    Encerrar<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
+                </button>
+            </form>
+        </th:block>
+
+        <!-- Encerrada ou recusada: publicar de novo -->
+        <th:block th:if="${vaga.status.name() == 'ENCERRADA' or vaga.status.name() == 'REJEITADA'}">
+            <form th:action="@{/admin/vagas/{id}/aprovar(id=${vaga.id})}" method="post">
+                <button type="submit" class="botao botao--contorno">
+                    Publicar de novo<span class="somente-leitor"> a vaga <span th:text="${vaga.titulo}">Atendente</span></span>
+                </button>
+            </form>
+        </th:block>
+    </div>
+</article>
+
+</body>
+</html>

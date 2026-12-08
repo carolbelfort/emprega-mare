@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.text.Normalizer;
+import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -44,6 +45,7 @@ public class VagaService {
                                 Comparator.nullsLast(Comparator.reverseOrder())))
                 .toList();
     }
+
     // Uma vaga que o publico pode abrir pelo link (/vagas/5).
     // PUBLICADA: aparece normalmente.
     // ENCERRADA: continua abrindo, com aviso, porque o link pode ter sido
@@ -61,6 +63,62 @@ public class VagaService {
     public List<Vaga> buscarRecentes() {
         return vagaRepository.findTop3ByStatusOrderByDataPublicacaoDesc(StatusVaga.PUBLICADA);
     }
+
+    // ================= Painel da equipe =================
+
+    // Vagas de um status, para o painel.
+    // Pendentes: as mais antigas primeiro (fila). As outras: as mais novas primeiro.
+    @Transactional(readOnly = true)
+    public List<Vaga> listarParaEquipe(StatusVaga status) {
+        if (status == StatusVaga.PENDENTE) {
+            return vagaRepository.findByStatusOrderByIdAsc(status);
+        }
+        return vagaRepository.findByStatusOrderByIdDesc(status);
+    }
+
+    // Aprovar (ou publicar de novo uma vaga encerrada ou recusada).
+    // A data de publicacao passa a ser agora: a vaga aparece entre as "recentes".
+    @Transactional
+    public Vaga aprovar(Long id) {
+        Vaga vaga = buscarParaEquipe(id);
+        if (vaga.getStatus() == StatusVaga.PUBLICADA) {
+            throw new IllegalStateException("Esta vaga já está publicada.");
+        }
+        vaga.setStatus(StatusVaga.PUBLICADA);
+        vaga.setDataPublicacao(LocalDateTime.now());
+        return vagaRepository.save(vaga);
+    }
+
+    // Recusar: so faz sentido para vagas que ainda estao aguardando analise
+    @Transactional
+    public Vaga rejeitar(Long id) {
+        Vaga vaga = buscarParaEquipe(id);
+        if (vaga.getStatus() != StatusVaga.PENDENTE) {
+            throw new IllegalStateException("Só é possível recusar vagas que estão aguardando análise.");
+        }
+        vaga.setStatus(StatusVaga.REJEITADA);
+        return vagaRepository.save(vaga);
+    }
+
+    // Encerrar: so faz sentido para vagas publicadas
+    @Transactional
+    public Vaga encerrar(Long id) {
+        Vaga vaga = buscarParaEquipe(id);
+        if (vaga.getStatus() != StatusVaga.PUBLICADA) {
+            throw new IllegalStateException("Só é possível encerrar vagas publicadas.");
+        }
+        vaga.setStatus(StatusVaga.ENCERRADA);
+        return vagaRepository.save(vaga);
+    }
+
+    // A equipe pode ver qualquer vaga, de qualquer status
+    private Vaga buscarParaEquipe(Long id) {
+        return vagaRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Vaga não encontrada."));
+    }
+
+    // ================= Auxiliares da busca =================
+
     // Procura a palavra no cargo, na empresa e na descricao
     private boolean contemTermo(Vaga vaga, String termoNormalizado) {
         return normalizar(vaga.getTitulo()).contains(termoNormalizado)

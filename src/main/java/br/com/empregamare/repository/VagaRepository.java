@@ -17,4 +17,11 @@ public interface VagaRepository extends JpaRepository<Vaga, Long> {
     // "Top3" = so as 3 primeiras; "OrderByDataPublicacaoDesc" = das mais novas para as mais antigas
     // SELECT * FROM vaga WHERE status = ? ORDER BY data_publicacao DESC LIMIT 3
     List<Vaga> findTop3ByStatusOrderByDataPublicacaoDesc(StatusVaga status);
+
+    // Para o painel da equipe:
+    // "OrderByIdAsc"  = das mais antigas para as mais novas (fila: quem chegou primeiro e analisado primeiro)
+    // "OrderByIdDesc" = das mais novas para as mais antigas
+    List<Vaga> findByStatusOrderByIdAsc(StatusVaga status);
+
+    List<Vaga> findByStatusOrderByIdDesc(StatusVaga status);
 }

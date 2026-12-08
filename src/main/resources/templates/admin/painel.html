@@ -7,25 +7,82 @@
 
 <main id="conteudo" tabindex="-1">
 
+    <!-- 1. Titulo e botao de sair -->
     <section class="destaque destaque--compacto fundo-escuro" aria-labelledby="titulo-painel">
         <div class="container">
             <h1 id="titulo-painel">Painel da equipe</h1>
             <p class="destaque__texto">Você entrou como <strong th:text="${emailAdmin}">email@exemplo.com</strong>.</p>
+
+            <!-- Sair precisa ser um formulario POST (com o codigo CSRF), e nao um link -->
+            <form th:action="@{/admin/sair}" method="post" class="painel__sair">
+                <button type="submit" class="botao botao--contorno">Sair da área da equipe</button>
+            </form>
         </div>
     </section>
 
     <section class="secao">
         <div class="container">
 
-            <div class="aviso aviso--info">
-                <h2 class="aviso__titulo">Em construção</h2>
-                <p>Na próxima etapa, as vagas que aguardam aprovação vão aparecer aqui.</p>
+            <!-- 2. Mensagens depois de apertar um botao -->
+            <div class="aviso aviso--sucesso painel__mensagem" role="status" th:if="${mensagemSucesso}">
+                <p th:text="${mensagemSucesso}">Vaga publicada.</p>
+            </div>
+            <div class="aviso aviso--erro painel__mensagem" role="alert" th:if="${mensagemErro}">
+                <h2 class="aviso__titulo">Não foi possível concluir</h2>
+                <p th:text="${mensagemErro}">Erro.</p>
             </div>
 
-            <!-- Sair precisa ser um formulario POST (com o codigo CSRF), e nao um link -->
-            <form th:action="@{/admin/sair}" method="post" class="painel__sair">
-                <button type="submit" class="botao botao--contorno">Sair da área da equipe</button>
-            </form>
+            <!-- 3. Resumo em numeros -->
+            <ul class="painel__contagem" aria-label="Resumo das vagas">
+                <li><strong th:text="${#lists.size(pendentes)}">1</strong> aguardando análise</li>
+                <li><strong th:text="${#lists.size(publicadas)}">3</strong> publicadas</li>
+                <li><strong th:text="${#lists.size(encerradas)}">0</strong> encerradas</li>
+                <li><strong th:text="${#lists.size(rejeitadas)}">0</strong> recusadas</li>
+            </ul>
+
+            <!-- 4. Aguardando analise (o mais importante, vem primeiro) -->
+            <section class="painel__grupo" aria-labelledby="titulo-pendentes">
+                <h2 id="titulo-pendentes" class="secao__titulo">Aguardando análise</h2>
+                <p class="painel__dica">Abra "Ver todas as informações" e confira o link antes de aprovar. Só as vagas aprovadas aparecem no site.</p>
+
+                <ul class="painel__lista" th:unless="${#lists.isEmpty(pendentes)}">
+                    <li th:each="vaga : ${pendentes}">
+                        <article th:replace="~{fragments/vaga-admin :: item(${vaga})}"></article>
+                    </li>
+                </ul>
+                <div class="aviso" th:if="${#lists.isEmpty(pendentes)}">
+                    <p>Nenhuma vaga aguardando análise.</p>
+                </div>
+            </section>
+
+            <!-- 5. Publicadas -->
+            <section class="painel__grupo" aria-labelledby="titulo-publicadas">
+                <h2 id="titulo-publicadas" class="secao__titulo">Publicadas</h2>
+
+                <ul class="painel__lista" th:unless="${#lists.isEmpty(publicadas)}">
+                    <li th:each="vaga : ${publicadas}">
+                        <article th:replace="~{fragments/vaga-admin :: item(${vaga})}"></article>
+                    </li>
+                </ul>
+                <div class="aviso" th:if="${#lists.isEmpty(publicadas)}">
+                    <p>Nenhuma vaga publicada.</p>
+                </div>
+            </section>
+
+            <!-- 6. Encerradas e recusadas (so aparece se houver alguma) -->
+            <section class="painel__grupo" aria-labelledby="titulo-arquivo"
+                     th:unless="${#lists.isEmpty(encerradas) and #lists.isEmpty(rejeitadas)}">
+                <h2 id="titulo-arquivo" class="secao__titulo">Encerradas e recusadas</h2>
+
+                <ul class="painel__lista">
+                    <li th:each="vaga : ${encerradas}">
+                        <article th:replace="~{fragments/vaga-admin :: item(${vaga})}"></article>
+                    </li>
+                    <li th:each="vaga : ${rejeitadas}">
+                        <article th:replace="~{fragments/vaga-admin :: item(${vaga})}"></article>
+                    </li>
+                </ul>
+            </section>
 
         </div>
     </section>
@@ -33,6 +90,9 @@
 </main>
 
 <footer th:replace="~{fragments/footer :: rodape}"></footer>
+
+<!-- Pede confirmacao antes de recusar ou encerrar -->
+<script th:src="@{/js/admin.js}"></script>
 
 </body>
 </html>
