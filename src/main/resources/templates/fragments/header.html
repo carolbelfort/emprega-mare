@@ -8,24 +8,23 @@
     <!-- Barra de acessibilidade (padrao eMAG): atalhos de teclado.
          Alt+1 = conteudo, Alt+2 = menu, Alt+4 = rodape -->
     <div class="barra-acessibilidade">
-        <div class="container">
-            <ul class="barra-acessibilidade__atalhos" role="list">
+        <div class="container barra-acessibilidade__conteudo">
             <ul class="barra-acessibilidade__atalhos" role="list">
                 <li><a href="#conteudo" accesskey="1">Ir para o conteúdo <span class="tecla" aria-hidden="true">1</span></a></li>
                 <li><a href="#menu-principal" accesskey="2">Ir para o menu <span class="tecla" aria-hidden="true">2</span></a></li>
                 <li><a href="#rodape" accesskey="4">Ir para o rodapé <span class="tecla" aria-hidden="true">4</span></a></li>
             </ul>
 
-                <!-- Lado direito: pagina de acessibilidade e alto contraste -->
-                <div class="barra-acessibilidade__extras">
-                    <a th:href="@{/acessibilidade}">Acessibilidade</a>
+            <!-- Lado direito: pagina de acessibilidade e alto contraste -->
+            <div class="barra-acessibilidade__extras">
+                <a th:href="@{/acessibilidade}">Acessibilidade</a>
 
-                    <!-- Liga/desliga o alto contraste (js/acessibilidade.js).
-                         Comeca escondido: so aparece se o JavaScript funcionar. -->
-                    <button type="button" id="botao-contraste" class="botao-contraste" aria-pressed="false" hidden>
-                        <span aria-hidden="true">◐</span> Alto contraste
-                    </button>
-                </div>
+                <!-- Liga/desliga o alto contraste (js/acessibilidade.js).
+                     Comeca escondido: so aparece se o JavaScript funcionar. -->
+                <button type="button" id="botao-contraste" class="botao-contraste" aria-pressed="false" hidden>
+                    <span aria-hidden="true">◐</span> Alto contraste
+                </button>
+            </div>
         </div>
     </div>
 

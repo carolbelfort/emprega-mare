@@ -10,6 +10,11 @@
             <p>O Emprega Maré não faz contratações e não recebe currículos. A candidatura é feita diretamente no site ou no contato de cada empresa.</p>
             <p>Uso gratuito para quem procura emprego e para quem divulga vagas.</p>
             <p><a href="https://whatsapp.com/channel/0029VbDitxWAu3aQOtnpQG0m">Canal do Emprega Maré no WhatsApp</a></p>
+
+            <!-- Escondido ate o navegador avisar que o app pode ser instalado (ver js/pwa.js) -->
+            <button type="button" id="botao-instalar" class="botao botao--contorno botao-instalar" hidden>
+                <span aria-hidden="true">📲</span> Instalar o app no celular
+            </button>
         </div>
 
         <div class="rodape__apoio">
@@ -27,6 +32,9 @@
          Fica aqui no rodape porque o rodape aparece em todas as paginas.
          "defer" = o navegador baixa o script sem travar a pagina e so roda quando a pagina terminou de carregar. -->
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+
+    <!-- App (PWA): registra o service worker e cuida do botao "Instalar o app" -->
+    <script th:src="@{/js/pwa.js}" defer></script>
 </footer>
 
 </body>

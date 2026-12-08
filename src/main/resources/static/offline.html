@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sem internet – Emprega Maré</title>
+    <meta name="theme-color" content="#00459D">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- Mantem o alto contraste, se a pessoa tiver ligado -->
+    <script src="/js/acessibilidade.js"></script>
+</head>
+<body>
+
+<!-- Pagina mostrada pelo app (service worker) quando a pessoa esta sem internet.
+     E um arquivo HTML simples (sem Thymeleaf), porque precisa funcionar sem o servidor. -->
+<main id="conteudo" tabindex="-1" class="secao sem-internet">
+    <div class="container sem-internet__caixa">
+        <img src="/images/logo-emprega-mare-192.png" alt="" width="96" height="96">
+        <h1>Você está sem internet</h1>
+        <p>Para ver as vagas, o Emprega Maré precisa de internet. Confira o Wi-Fi ou os dados móveis e tente de novo.</p>
+        <a class="botao botao--destaque" href="/">Tentar de novo</a>
+    </div>
+</main>
+
+</body>
+</html>

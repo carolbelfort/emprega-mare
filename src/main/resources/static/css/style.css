@@ -1737,3 +1737,31 @@ html.alto-contraste .busca__mais summary {
 .detalhe__fonte .fonte-adzuna {
   margin-top: 0;
 }
+
+
+
+/* ---------- 32. App (PWA) ---------- */
+/* Botao "Instalar o app": so aparece quando o navegador permite instalar */
+.botao-instalar {
+  margin-top: 1rem;
+}
+
+.botao-instalar[hidden] {
+  display: none;
+}
+
+/* Pagina "Você está sem internet" */
+.sem-internet {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+}
+
+.sem-internet__caixa {
+  max-width: 36rem;
+  text-align: center;
+}
+
+.sem-internet__caixa img {
+  margin: 0 auto 1rem;
+}

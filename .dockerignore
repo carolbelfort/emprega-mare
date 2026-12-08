@@ -1,0 +1,6 @@
+# Arquivos que NAO vao para a hospedagem
+target/
+.idea/
+.vscode/
+.git/
+*.iml

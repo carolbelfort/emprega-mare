@@ -22,7 +22,7 @@ public class SecurityConfig {
                         // Paginas publicas (qualquer pessoa)
                         .requestMatchers("/", "/vagas/**", "/empresa/**", "/acessibilidade",
                                 "/css/**", "/js/**", "/images/**", "/icons/**",
-                                "/manifest.json", "/service-worker.js", "/error").permitAll()
+                                "/manifest.json", "/service-worker.js", "/offline.html", "/error").permitAll()
                         // A tela de login precisa ser publica, senao ninguem consegue entrar
                         .requestMatchers("/admin/login").permitAll()
                         // Todo o resto de /admin: so administradores
