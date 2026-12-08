@@ -1,7 +1,9 @@
 package br.com.empregamare.service;
 
+import br.com.empregamare.dto.VagaEmpresaForm;
 import br.com.empregamare.entity.Vaga;
 import br.com.empregamare.enums.AreaProfissional;
+import br.com.empregamare.enums.OrigemVaga;
 import br.com.empregamare.enums.Regiao;
 import br.com.empregamare.enums.StatusVaga;
 import br.com.empregamare.repository.VagaRepository;
@@ -62,6 +64,53 @@ public class VagaService {
     @Transactional(readOnly = true)
     public List<Vaga> buscarRecentes() {
         return vagaRepository.findTop3ByStatusOrderByDataPublicacaoDesc(StatusVaga.PUBLICADA);
+    }
+
+    // ================= Formulario da empresa =================
+
+    // Recebe a vaga enviada pelo formulario "Divulgar vaga gratis".
+    // Ela SEMPRE entra como PENDENTE: so aparece no site depois que a equipe aprovar.
+    @Transactional
+    public Vaga receberDeEmpresa(VagaEmpresaForm form) {
+        Vaga vaga = new Vaga();
+
+        // Textos: tira espacos sobrando no comeco e no fim
+        vaga.setTitulo(limpar(form.getTitulo()));
+        vaga.setNomeEmpresa(limpar(form.getNomeEmpresa()));
+        vaga.setDescricao(limpar(form.getDescricao()));
+        vaga.setRequisitos(limpar(form.getRequisitos()));
+        vaga.setBairro(limpar(form.getBairro()));
+        vaga.setSalario(limpar(form.getSalario()));
+        vaga.setLinkCandidatura(limpar(form.getLinkCandidatura()));
+
+        // Opcoes (enums)
+        vaga.setAreaProfissional(form.getAreaProfissional());
+        vaga.setEscolaridade(form.getEscolaridade());
+        vaga.setExperiencia(form.getExperiencia());
+        vaga.setRegiao(form.getRegiao());
+        vaga.setModalidade(form.getModalidade());
+        vaga.setTipoContratacao(form.getTipoContratacao());
+
+        // Contato de quem enviou (so a equipe ve)
+        vaga.setNomeResponsavel(limpar(form.getNomeResponsavel()));
+        vaga.setTelefoneResponsavel(limpar(form.getTelefoneResponsavel()));
+        String email = limpar(form.getEmailResponsavel());
+        vaga.setEmailResponsavel(email == null ? null : email.toLowerCase(Locale.ROOT));
+
+        // Decisoes que so o sistema toma (a empresa nao escolhe)
+        vaga.setOrigem(OrigemVaga.EMPRESA);
+        vaga.setStatus(StatusVaga.PENDENTE);
+        vaga.setFicticia(false);
+
+        return vagaRepository.save(vaga);
+    }
+
+    // "  texto  " vira "texto"; texto vazio vira null (o banco guarda "sem valor")
+    private String limpar(String texto) {
+        if (texto == null || texto.isBlank()) {
+            return null;
+        }
+        return texto.trim();
     }
 
     // ================= Painel da equipe =================

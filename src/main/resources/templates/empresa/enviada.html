@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: cabeca('Vaga enviada – Emprega Maré')}"></head>
+<body>
+
+<header th:replace="~{fragments/header :: cabecalho}"></header>
+
+<main id="conteudo" tabindex="-1">
+    <section class="secao" aria-labelledby="titulo-enviada">
+        <div class="container formulario">
+
+            <p><span class="etiqueta etiqueta--sucesso">Recebemos a sua vaga</span></p>
+            <h1 id="titulo-enviada" class="secao__titulo">Vaga enviada! Obrigado.</h1>
+
+            <h2 class="enviada__subtitulo">O que acontece agora</h2>
+            <ol class="enviada__passos">
+                <li>Nossa equipe confere as informações e o link de candidatura.</li>
+                <li>Se estiver tudo certo, a vaga é publicada no site. Até lá, ela não aparece para o público.</li>
+                <li>Se tivermos alguma dúvida, entramos em contato pelo telefone que você informou.</li>
+            </ol>
+
+            <div class="busca__acoes">
+                <a class="botao botao--destaque" th:href="@{/empresa/divulgar}">Divulgar outra vaga</a>
+                <a class="botao botao--contorno" th:href="@{/vagas}">Ver vagas publicadas</a>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/footer :: rodape}"></footer>
+
+</body>
+</html>

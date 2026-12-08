@@ -1419,3 +1419,69 @@ kbd {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+
+/* ---------- 26. Erros de formulario e pagina "Vaga enviada" ---------- */
+/* Resumo de erros no topo do formulario */
+.resumo-erros {
+  margin-bottom: 1.5rem;
+}
+
+.resumo-erros ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.resumo-erros li + li {
+  margin-top: 0.4rem;
+}
+
+.resumo-erros a {
+  color: var(--cor-erro);
+  font-weight: 700;
+}
+
+/* Mensagem de erro embaixo do rotulo do campo */
+.campo__erro {
+  margin: 0;
+  color: var(--cor-erro);
+  font-weight: 700;
+}
+
+.campo__erro::before {
+  content: "⚠ ";
+}
+
+/* Campo com erro: borda vermelha mais grossa e faixa na lateral */
+.campo--erro {
+  padding-left: 0.9rem;
+  border-left: 4px solid var(--cor-erro);
+}
+
+.campo--erro input:not([type="checkbox"]):not([type="radio"]),
+.campo--erro select,
+.campo--erro textarea,
+.campo--erro .opcao {
+  border-color: var(--cor-erro);
+  border-width: 3px;
+}
+
+/* Pagina "Vaga enviada" */
+.etiqueta--sucesso {
+  background: #ECFDF3;
+  color: var(--cor-sucesso);
+}
+
+.enviada__subtitulo {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+}
+
+.enviada__passos {
+  margin: 0 0 2rem;
+  padding-left: 1.5rem;
+}
+
+.enviada__passos li + li {
+  margin-top: 0.6rem;
+}
