@@ -1231,3 +1231,40 @@ kbd {
   .candidatura        { grid-area: candidatura; }
   .resumo             { grid-area: resumo; }
 }
+
+
+/* ---------- 24. Area da equipe (login e painel) ---------- */
+.login {
+  max-width: 32rem;
+}
+
+.login .aviso {
+  margin: 1.5rem 0;
+}
+
+/* Aviso de erro: faixa vermelha na lateral e titulo vermelho escuro */
+.aviso--erro {
+  text-align: left;
+  border-style: solid;
+  border-color: var(--cor-erro);
+  border-left-width: 6px;
+  background: #FEF3F2;
+}
+
+.aviso--erro .aviso__titulo {
+  font-weight: 700;
+  color: var(--cor-erro);
+}
+
+/* Aviso de sucesso: faixa verde na lateral */
+.aviso--sucesso {
+  text-align: left;
+  border-style: solid;
+  border-color: var(--cor-sucesso);
+  border-left-width: 6px;
+  background: #ECFDF3;
+}
+
+.painel__sair {
+  margin-top: 2rem;
+}

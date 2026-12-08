@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: cabeca(${tituloPagina})}"></head>
+<body>
+
+<header th:replace="~{fragments/header :: cabecalho}"></header>
+
+<main id="conteudo" tabindex="-1">
+    <section class="secao" aria-labelledby="titulo-login">
+        <div class="container formulario login">
+
+            <h1 id="titulo-login" class="secao__titulo">Área da equipe</h1>
+            <p>Esta página é só para a equipe do Emprega Maré, que confere e publica as vagas.
+                Se você procura emprego, <a th:href="@{/vagas}">veja as vagas abertas</a>.</p>
+
+            <!-- Aparece quando o e-mail ou a senha estao errados (o controller manda erroLogin = true) -->
+            <div class="aviso aviso--erro" role="alert" th:if="${erroLogin}">
+                <h2 class="aviso__titulo">Não foi possível entrar</h2>
+                <p>E-mail ou senha incorretos. Confira e tente de novo.</p>
+            </div>
+
+            <!-- Aparece depois de sair (o controller manda saiu = true) -->
+            <div class="aviso aviso--sucesso" role="status" th:if="${saiu}">
+                <p>Você saiu da área da equipe.</p>
+            </div>
+
+            <!-- th:action coloca sozinho o codigo de seguranca (CSRF) escondido no formulario -->
+            <form th:action="@{/admin/login}" method="post">
+                <div class="bloco">
+                    <div class="campo">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" maxlength="150" required
+                               autocomplete="username" th:autofocus="${erroLogin}">
+                    </div>
+
+                    <div class="campo">
+                        <label for="senha">Senha</label>
+                        <input type="password" id="senha" name="senha" maxlength="64" required
+                               autocomplete="current-password">
+                    </div>
+                </div>
+
+                <button type="submit" class="botao botao--primario botao--grande">Entrar</button>
+            </form>
+
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/footer :: rodape}"></footer>
+
+</body>
+</html>
