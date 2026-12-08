@@ -1543,3 +1543,82 @@ html.alto-contraste {
 .pagina-texto ol {
   padding-left: 1.5rem;
 }
+
+
+
+/* ---------- 29. Busca de vagas: "Mais filtros" ---------- */
+.busca__mais {
+  padding-top: 0.5rem;
+  border-top: 2px solid var(--cor-borda-suave);
+}
+
+/* A linha clicavel "Mais filtros": area grande, com sinal de + e - */
+.busca__mais summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-height: 48px;
+  color: var(--cor-primaria);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none; /* tira o triangulo padrao (usamos o + e o -) */
+}
+
+.busca__mais summary::-webkit-details-marker {
+  display: none;
+}
+
+/* O "/ ''" no fim = o leitor de tela nao le o sinal; ele ja anuncia "recolhido" ou "expandido" */
+.busca__mais summary::before {
+  content: "+";
+  content: "+" / "";
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.busca__mais[open] summary::before {
+  content: "−";
+  content: "−" / "";
+}
+
+.busca__mais-dica {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.busca__mais .etiqueta {
+  margin: 0;
+}
+
+.busca__mais-campos {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+  .busca__mais {
+    grid-column: 1 / -1;
+  }
+
+  .busca__mais-campos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .busca__experiencia {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+/* Alto contraste: "Mais filtros" fica amarelo, como os outros itens clicaveis */
+html.alto-contraste .busca__mais summary {
+  color: #FFFF00 !important;
+}

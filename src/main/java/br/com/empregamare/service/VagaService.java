@@ -1,12 +1,13 @@
 package br.com.empregamare.service;
 
+import br.com.empregamare.dto.FiltroVagas;
 import br.com.empregamare.dto.VagaEmpresaForm;
 import br.com.empregamare.dto.VagaEquipeForm;
 import br.com.empregamare.dto.VagaForm;
 import br.com.empregamare.entity.Vaga;
-import br.com.empregamare.enums.AreaProfissional;
+import br.com.empregamare.enums.Escolaridade;
+import br.com.empregamare.enums.Experiencia;
 import br.com.empregamare.enums.OrigemVaga;
-import br.com.empregamare.enums.Regiao;
 import br.com.empregamare.enums.StatusVaga;
 import br.com.empregamare.repository.VagaRepository;
 import org.springframework.stereotype.Service;
@@ -32,15 +33,21 @@ public class VagaService {
     }
 
     // Vagas que o publico pode ver, com os filtros da pagina /vagas.
-    // Filtro vazio (null) = "nao importa".
+    // Filtro vazio (null ou false) = "nao importa".
     @Transactional(readOnly = true)
-    public List<Vaga> buscarPublicadas(String termo, Regiao regiao, AreaProfissional area) {
-        String termoNormalizado = normalizar(termo);
+    public List<Vaga> buscarPublicadas(FiltroVagas filtro) {
+        String termoNormalizado = normalizar(filtro.getTermo());
 
         // Regra principal: so vagas PUBLICADA aparecem no site
         return vagaRepository.findByStatus(StatusVaga.PUBLICADA).stream()
-                .filter(vaga -> regiao == null || vaga.getRegiao() == regiao)
-                .filter(vaga -> area == null || vaga.getAreaProfissional() == area)
+                .filter(vaga -> filtro.getRegiao() == null || vaga.getRegiao() == filtro.getRegiao())
+                .filter(vaga -> filtro.getArea() == null || vaga.getAreaProfissional() == filtro.getArea())
+                .filter(vaga -> filtro.getModalidade() == null || vaga.getModalidade() == filtro.getModalidade())
+                .filter(vaga -> filtro.getTipoContratacao() == null
+                        || vaga.getTipoContratacao() == filtro.getTipoContratacao())
+                .filter(vaga -> !filtro.isSemExperiencia() || vaga.getExperiencia() == Experiencia.NAO_EXIGE)
+                .filter(vaga -> filtro.getEscolaridade() == null
+                        || escolaridadeAtende(vaga.getEscolaridade(), filtro.getEscolaridade()))
                 .filter(vaga -> termoNormalizado.isEmpty() || contemTermo(vaga, termoNormalizado))
                 // Ordem: primeiro a regiao mais perto da Mare, depois as mais novas
                 .sorted(Comparator
@@ -48,6 +55,25 @@ public class VagaService {
                         .thenComparing(Vaga::getDataPublicacao,
                                 Comparator.nullsLast(Comparator.reverseOrder())))
                 .toList();
+    }
+
+    // A pessoa estudou ate "daPessoa". A vaga pede "exigida". A pessoa pode se candidatar?
+    // Regra: mostra as vagas que pedem ATE o nivel da pessoa.
+    // Curso tecnico e um caso especial: quem tem tecnico tambem tem o ensino medio,
+    // mas quem tem ensino superior nao necessariamente tem curso tecnico.
+    private boolean escolaridadeAtende(Escolaridade exigida, Escolaridade daPessoa) {
+        if (exigida == Escolaridade.SEM_EXIGENCIA) {
+            return true; // vaga que nao exige escolaridade serve para todo mundo
+        }
+        return switch (daPessoa) {
+            case SEM_EXIGENCIA -> false;
+            case FUNDAMENTAL -> exigida == Escolaridade.FUNDAMENTAL;
+            case MEDIO -> exigida == Escolaridade.FUNDAMENTAL || exigida == Escolaridade.MEDIO;
+            case TECNICO -> exigida == Escolaridade.FUNDAMENTAL || exigida == Escolaridade.MEDIO
+                    || exigida == Escolaridade.TECNICO;
+            case SUPERIOR -> exigida == Escolaridade.FUNDAMENTAL || exigida == Escolaridade.MEDIO
+                    || exigida == Escolaridade.SUPERIOR;
+        };
     }
 
     // Uma vaga que o publico pode abrir pelo link (/vagas/5).

@@ -1,14 +1,17 @@
 package br.com.empregamare.controller;
 
+import br.com.empregamare.dto.FiltroVagas;
 import br.com.empregamare.entity.Vaga;
 import br.com.empregamare.enums.AreaProfissional;
+import br.com.empregamare.enums.Escolaridade;
+import br.com.empregamare.enums.Modalidade;
 import br.com.empregamare.enums.Regiao;
 import br.com.empregamare.enums.StatusVaga;
+import br.com.empregamare.enums.TipoContratacao;
 import br.com.empregamare.service.VagaService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -29,29 +32,34 @@ public class VagaController {
     }
 
     // Lista de vagas: responde a /vagas e tambem a /vagas?q=...&regiao=...&area=...
-    // O Spring converte o texto "MARE" no enum Regiao.MARE sozinho (vazio vira null).
+    // Os filtros chegam como texto (String) e o FiltroVagas converte para os enums.
+    // Assim um valor invalido no endereco (ex.: ?regiao=XYZ) e ignorado, em vez de mostrar uma pagina de erro.
     @GetMapping
     public String listar(@RequestParam(name = "q", required = false) String q,
-                         @RequestParam(name = "regiao", required = false) Regiao regiao,
-                         @RequestParam(name = "area", required = false) AreaProfissional area,
+                         @RequestParam(name = "regiao", required = false) String regiao,
+                         @RequestParam(name = "area", required = false) String area,
+                         @RequestParam(name = "escolaridade", required = false) String escolaridade,
+                         @RequestParam(name = "modalidade", required = false) String modalidade,
+                         @RequestParam(name = "contratacao", required = false) String contratacao,
+                         @RequestParam(name = "experiencia", required = false) String experiencia,
                          Model model) {
 
+        FiltroVagas filtro = FiltroVagas.doEndereco(q, regiao, area, escolaridade, modalidade, contratacao, experiencia);
+
         // Busca as vagas publicadas que combinam com os filtros
-        List<Vaga> vagas = vagaService.buscarPublicadas(q, regiao, area);
+        List<Vaga> vagas = vagaService.buscarPublicadas(filtro);
         model.addAttribute("vagas", vagas);
 
         // Devolve os filtros para a pagina, para os campos continuarem preenchidos
-        model.addAttribute("q", q);
-        model.addAttribute("regiao", regiao);
-        model.addAttribute("area", area);
+        model.addAttribute("filtro", filtro);
+        model.addAttribute("temFiltro", filtro.temFiltro());
 
-        // Opcoes dos filtros, tiradas direto dos enums (uma lista so para tudo)
+        // Opcoes dos filtros, tiradas direto dos enums
         model.addAttribute("regioes", Regiao.values());
         model.addAttribute("areas", AreaProfissional.values());
-
-        // true se a pessoa usou pelo menos um filtro (mostra o botao "Limpar filtros")
-        boolean temFiltro = StringUtils.hasText(q) || regiao != null || area != null;
-        model.addAttribute("temFiltro", temFiltro);
+        model.addAttribute("escolaridades", Escolaridade.values());
+        model.addAttribute("modalidades", Modalidade.values());
+        model.addAttribute("tiposContratacao", TipoContratacao.values());
 
         // Procura o arquivo templates/vagas/lista.html
         return "vagas/lista";

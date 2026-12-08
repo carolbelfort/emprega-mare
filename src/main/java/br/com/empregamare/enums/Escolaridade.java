@@ -1,22 +1,31 @@
 package br.com.empregamare.enums;
 
 // Escolaridade minima pedida pela vaga.
+// Cada opcao tem dois textos:
+//  - descricao: como aparece na VAGA ("Ensino médio");
+//  - rotuloPessoa: como aparece no FILTRO, quando a pessoa diz ate onde estudou ("Ensino médio completo").
 public enum Escolaridade {
 
-    SEM_EXIGENCIA("Não exige escolaridade"),
-    FUNDAMENTAL("Ensino fundamental"),
-    MEDIO("Ensino médio"),
-    TECNICO("Curso técnico"),
-    SUPERIOR("Ensino superior");
+    SEM_EXIGENCIA("Não exige escolaridade", "Não terminei o ensino fundamental"),
+    FUNDAMENTAL("Ensino fundamental", "Ensino fundamental completo"),
+    MEDIO("Ensino médio", "Ensino médio completo"),
+    TECNICO("Curso técnico", "Curso técnico completo"),
+    SUPERIOR("Ensino superior", "Ensino superior completo");
 
     // Texto que aparece para as pessoas no site
     private final String descricao;
+    private final String rotuloPessoa;
 
-    Escolaridade(String descricao) {
+    Escolaridade(String descricao, String rotuloPessoa) {
         this.descricao = descricao;
+        this.rotuloPessoa = rotuloPessoa;
     }
 
     public String getDescricao() {
         return descricao;
+    }
+
+    public String getRotuloPessoa() {
+        return rotuloPessoa;
     }
 }
