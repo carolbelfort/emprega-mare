@@ -41,6 +41,10 @@ public class Vaga {
     @Column(nullable = false, length = 100)
     private String nomeEmpresa;
 
+    // Site da empresa (opcional). Aparece na pagina da vaga.
+    @Column(length = 300)
+    private String siteEmpresa;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private AreaProfissional areaProfissional;
@@ -163,6 +167,14 @@ public class Vaga {
 
     public void setNomeEmpresa(String nomeEmpresa) {
         this.nomeEmpresa = nomeEmpresa;
+    }
+
+    public String getSiteEmpresa() {
+        return siteEmpresa;
+    }
+
+    public void setSiteEmpresa(String siteEmpresa) {
+        this.siteEmpresa = siteEmpresa;
     }
 
     public AreaProfissional getAreaProfissional() {

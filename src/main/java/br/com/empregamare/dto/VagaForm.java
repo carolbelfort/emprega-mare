@@ -29,6 +29,13 @@ public abstract class VagaForm {
     @Size(max = 100, message = "O nome da empresa pode ter até 100 caracteres.")
     private String nomeEmpresa;
 
+    // Opcional. Mesma regra do link de candidatura: vazio, ou comecando com http:// ou https://
+    // (isso tambem impede enderecos perigosos, como os que comecam com "javascript:").
+    @Size(max = 300, message = "O site pode ter até 300 caracteres.")
+    @Pattern(regexp = "^$|^https?://\\S+$", flags = Pattern.Flag.CASE_INSENSITIVE,
+             message = "O site precisa começar com https:// (ou http://). Exemplo: https://www.minhaempresa.com.br")
+    private String siteEmpresa;
+
     @NotNull(message = "Escolha a área da vaga.")
     private AreaProfissional areaProfissional;
 
@@ -70,7 +77,7 @@ public abstract class VagaForm {
     @NotBlank(message = "Informe o link para se candidatar.")
     @Size(max = 500, message = "O link pode ter até 500 caracteres.")
     @Pattern(regexp = "^$|^https?://\\S+$", flags = Pattern.Flag.CASE_INSENSITIVE,
-            message = "O link precisa começar com https:// (ou http://). Exemplo: https://wa.me/5521999999999")
+             message = "O link precisa começar com https:// (ou http://). Exemplo: https://wa.me/5521999999999")
     private String linkCandidatura;
 
     // ---------- Getters e setters ----------
@@ -82,6 +89,9 @@ public abstract class VagaForm {
 
     public String getNomeEmpresa() { return nomeEmpresa; }
     public void setNomeEmpresa(String nomeEmpresa) { this.nomeEmpresa = nomeEmpresa; }
+
+    public String getSiteEmpresa() { return siteEmpresa; }
+    public void setSiteEmpresa(String siteEmpresa) { this.siteEmpresa = siteEmpresa; }
 
     public AreaProfissional getAreaProfissional() { return areaProfissional; }
     public void setAreaProfissional(AreaProfissional areaProfissional) { this.areaProfissional = areaProfissional; }

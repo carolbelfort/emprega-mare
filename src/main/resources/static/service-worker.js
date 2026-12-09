@@ -9,7 +9,7 @@
 // A area da equipe (/admin) e os envios de formulario NUNCA sao guardados.
 
 // Ao mudar este arquivo, troque o numero da versao: assim as copias antigas sao apagadas.
-const VERSAO = 'emprega-mare-v1';
+const VERSAO = 'emprega-mare-v2';
 
 // Arquivos guardados ja na instalacao (para a pagina sem internet funcionar)
 const ARQUIVOS_BASE = [

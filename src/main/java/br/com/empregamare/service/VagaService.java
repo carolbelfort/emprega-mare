@@ -73,6 +73,16 @@ public class VagaService {
                     || exigida == Escolaridade.TECNICO;
             case SUPERIOR -> exigida == Escolaridade.FUNDAMENTAL || exigida == Escolaridade.MEDIO
                     || exigida == Escolaridade.SUPERIOR;
+            // Pos-graduacao, mestrado e doutorado vem DEPOIS do ensino superior:
+            // cada nivel inclui o superior e os niveis anteriores (mas nao o curso tecnico).
+            case POS_GRADUACAO -> exigida == Escolaridade.FUNDAMENTAL || exigida == Escolaridade.MEDIO
+                    || exigida == Escolaridade.SUPERIOR || exigida == Escolaridade.POS_GRADUACAO;
+            case MESTRADO -> exigida == Escolaridade.FUNDAMENTAL || exigida == Escolaridade.MEDIO
+                    || exigida == Escolaridade.SUPERIOR || exigida == Escolaridade.POS_GRADUACAO
+                    || exigida == Escolaridade.MESTRADO;
+            case DOUTORADO -> exigida == Escolaridade.FUNDAMENTAL || exigida == Escolaridade.MEDIO
+                    || exigida == Escolaridade.SUPERIOR || exigida == Escolaridade.POS_GRADUACAO
+                    || exigida == Escolaridade.MESTRADO || exigida == Escolaridade.DOUTORADO;
         };
     }
 
@@ -159,6 +169,7 @@ public class VagaService {
         vaga.setBairro(limpar(form.getBairro()));
         vaga.setSalario(limpar(form.getSalario()));
         vaga.setLinkCandidatura(limpar(form.getLinkCandidatura()));
+        vaga.setSiteEmpresa(limpar(form.getSiteEmpresa()));
 
         // Opcoes (enums)
         vaga.setAreaProfissional(form.getAreaProfissional());

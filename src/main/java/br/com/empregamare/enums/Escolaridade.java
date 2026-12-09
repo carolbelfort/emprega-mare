@@ -10,7 +10,10 @@ public enum Escolaridade {
     FUNDAMENTAL("Ensino fundamental", "Ensino fundamental completo"),
     MEDIO("Ensino médio", "Ensino médio completo"),
     TECNICO("Curso técnico", "Curso técnico completo"),
-    SUPERIOR("Ensino superior", "Ensino superior completo");
+    SUPERIOR("Ensino superior", "Ensino superior completo"),
+    POS_GRADUACAO("Pós-graduação (especialização ou MBA)", "Pós-graduação completa (especialização ou MBA)"),
+    MESTRADO("Mestrado", "Mestrado completo"),
+    DOUTORADO("Doutorado", "Doutorado completo");
 
     // Texto que aparece para as pessoas no site
     private final String descricao;

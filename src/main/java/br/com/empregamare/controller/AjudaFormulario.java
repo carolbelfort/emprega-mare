@@ -23,7 +23,7 @@ final class AjudaFormulario {
     // para a pessoa corrigir de cima para baixo.
     // Tem os campos dos dois formularios: campo que nao existe num formulario simplesmente nunca tem erro.
     private static final List<String> ORDEM_CAMPOS = List.of(
-            "titulo", "nomeEmpresa", "areaProfissional", "descricao", "requisitos",
+            "titulo", "nomeEmpresa", "siteEmpresa", "areaProfissional", "descricao", "requisitos",
             "escolaridade", "experiencia", "regiao", "bairro", "modalidade",
             "tipoContratacao", "salario", "linkCandidatura", "nomeResponsavel",
             "telefoneResponsavel", "emailResponsavel", "declaracao", "ficticia");

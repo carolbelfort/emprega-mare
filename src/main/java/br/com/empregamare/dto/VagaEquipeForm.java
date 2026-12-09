@@ -22,6 +22,7 @@ public class VagaEquipeForm extends VagaForm {
         VagaEquipeForm form = new VagaEquipeForm();
         form.setTitulo(vaga.getTitulo());
         form.setNomeEmpresa(vaga.getNomeEmpresa());
+        form.setSiteEmpresa(vaga.getSiteEmpresa());
         form.setAreaProfissional(vaga.getAreaProfissional());
         form.setDescricao(vaga.getDescricao());
         form.setRequisitos(vaga.getRequisitos());

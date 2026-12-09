@@ -293,6 +293,9 @@ public class AdzunaService {
     }
 
     private Escolaridade descobrirEscolaridade(String texto) {
+        if (contemPalavra(texto, "doutorado")) return Escolaridade.DOUTORADO;
+        if (contemPalavra(texto, "mestrado")) return Escolaridade.MESTRADO;
+        if (contemPalavra(texto, "pos graduacao", "especializacao", "mba")) return Escolaridade.POS_GRADUACAO;
         if (contemPalavra(texto, "ensino superior", "superior completo", "graduacao", "graduado", "graduada")) return Escolaridade.SUPERIOR;
         if (contemPalavra(texto, "curso tecnico", "tecnico em", "ensino tecnico")) return Escolaridade.TECNICO;
         if (contemPalavra(texto, "ensino medio", "segundo grau", "2o grau")) return Escolaridade.MEDIO;

@@ -42,12 +42,21 @@
                    th:aria-describedby="${erros.containsKey('nomeEmpresa')} ? 'erro-nomeEmpresa'">
         </div>
 
+        <div class="campo" th:classappend="${erros.containsKey('siteEmpresa')} ? 'campo--erro'">
+            <label for="siteEmpresa">Site da empresa (opcional)</label>
+            <span class="campo__dica" id="dica-siteEmpresa">Se a empresa tiver site, ele aparece na página da vaga. Exemplo: https://www.minhaempresa.com.br</span>
+            <p class="campo__erro" id="erro-siteEmpresa" th:if="${erros.containsKey('siteEmpresa')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['siteEmpresa']}">Mensagem de erro</span></p>
+            <input type="url" th:field="*{siteEmpresa}" maxlength="300" autocomplete="url" inputmode="url"
+                   th:aria-invalid="${erros.containsKey('siteEmpresa')} ? 'true'"
+                   th:aria-describedby="${erros.containsKey('siteEmpresa')} ? 'erro-siteEmpresa dica-siteEmpresa' : 'dica-siteEmpresa'">
+        </div>
+
         <div class="campo" th:classappend="${erros.containsKey('areaProfissional')} ? 'campo--erro'">
             <label for="areaProfissional">Área</label>
             <p class="campo__erro" id="erro-areaProfissional" th:if="${erros.containsKey('areaProfissional')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['areaProfissional']}">Mensagem de erro</span></p>
             <select th:field="*{areaProfissional}" required
-                    th:aria-invalid="${erros.containsKey('areaProfissional')} ? 'true'"
-                    th:aria-describedby="${erros.containsKey('areaProfissional')} ? 'erro-areaProfissional'">
+                   th:aria-invalid="${erros.containsKey('areaProfissional')} ? 'true'"
+                   th:aria-describedby="${erros.containsKey('areaProfissional')} ? 'erro-areaProfissional'">
                 <option value="">Escolha uma área</option>
                 <option th:each="opcao : ${areas}" th:value="${opcao}" th:text="${opcao.descricao}">Opção</option>
             </select>
@@ -58,8 +67,8 @@
             <span class="campo__dica" id="dica-descricao">Conte as tarefas, o horário e os benefícios</span>
             <p class="campo__erro" id="erro-descricao" th:if="${erros.containsKey('descricao')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['descricao']}">Mensagem de erro</span></p>
             <textarea th:field="*{descricao}" maxlength="3000" required
-                      th:aria-invalid="${erros.containsKey('descricao')} ? 'true'"
-                      th:aria-describedby="${erros.containsKey('descricao')} ? 'erro-descricao dica-descricao' : 'dica-descricao'"></textarea>
+                   th:aria-invalid="${erros.containsKey('descricao')} ? 'true'"
+                   th:aria-describedby="${erros.containsKey('descricao')} ? 'erro-descricao dica-descricao' : 'dica-descricao'"></textarea>
         </div>
 
         <div class="campo" th:classappend="${erros.containsKey('requisitos')} ? 'campo--erro'">
@@ -67,16 +76,16 @@
             <span class="campo__dica" id="dica-requisitos">Exemplo: saber usar computador, ter disponibilidade aos sábados</span>
             <p class="campo__erro" id="erro-requisitos" th:if="${erros.containsKey('requisitos')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['requisitos']}">Mensagem de erro</span></p>
             <textarea th:field="*{requisitos}" maxlength="1500"
-                      th:aria-invalid="${erros.containsKey('requisitos')} ? 'true'"
-                      th:aria-describedby="${erros.containsKey('requisitos')} ? 'erro-requisitos dica-requisitos' : 'dica-requisitos'"></textarea>
+                   th:aria-invalid="${erros.containsKey('requisitos')} ? 'true'"
+                   th:aria-describedby="${erros.containsKey('requisitos')} ? 'erro-requisitos dica-requisitos' : 'dica-requisitos'"></textarea>
         </div>
 
         <div class="campo" th:classappend="${erros.containsKey('escolaridade')} ? 'campo--erro'">
             <label for="escolaridade">Escolaridade mínima</label>
             <p class="campo__erro" id="erro-escolaridade" th:if="${erros.containsKey('escolaridade')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['escolaridade']}">Mensagem de erro</span></p>
             <select th:field="*{escolaridade}" required
-                    th:aria-invalid="${erros.containsKey('escolaridade')} ? 'true'"
-                    th:aria-describedby="${erros.containsKey('escolaridade')} ? 'erro-escolaridade'">
+                   th:aria-invalid="${erros.containsKey('escolaridade')} ? 'true'"
+                   th:aria-describedby="${erros.containsKey('escolaridade')} ? 'erro-escolaridade'">
                 <option value="">Escolha uma opção</option>
                 <option th:each="opcao : ${escolaridades}" th:value="${opcao}" th:text="${opcao.descricao}">Opção</option>
             </select>
@@ -108,8 +117,8 @@
                 <label for="regiao">Região</label>
                 <p class="campo__erro" id="erro-regiao" th:if="${erros.containsKey('regiao')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['regiao']}">Mensagem de erro</span></p>
                 <select th:field="*{regiao}" required
-                        th:aria-invalid="${erros.containsKey('regiao')} ? 'true'"
-                        th:aria-describedby="${erros.containsKey('regiao')} ? 'erro-regiao'">
+                       th:aria-invalid="${erros.containsKey('regiao')} ? 'true'"
+                       th:aria-describedby="${erros.containsKey('regiao')} ? 'erro-regiao'">
                     <option value="">Escolha uma região</option>
                     <option th:each="opcao : ${regioes}" th:value="${opcao}" th:text="${opcao.descricao}">Opção</option>
                 </select>
@@ -130,8 +139,8 @@
                 <label for="modalidade">Modalidade</label>
                 <p class="campo__erro" id="erro-modalidade" th:if="${erros.containsKey('modalidade')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['modalidade']}">Mensagem de erro</span></p>
                 <select th:field="*{modalidade}" required
-                        th:aria-invalid="${erros.containsKey('modalidade')} ? 'true'"
-                        th:aria-describedby="${erros.containsKey('modalidade')} ? 'erro-modalidade'">
+                       th:aria-invalid="${erros.containsKey('modalidade')} ? 'true'"
+                       th:aria-describedby="${erros.containsKey('modalidade')} ? 'erro-modalidade'">
                     <option value="">Escolha uma opção</option>
                     <option th:each="opcao : ${modalidades}" th:value="${opcao}" th:text="${opcao.descricao}">Opção</option>
                 </select>
@@ -141,8 +150,8 @@
                 <label for="tipoContratacao">Tipo de contratação</label>
                 <p class="campo__erro" id="erro-tipoContratacao" th:if="${erros.containsKey('tipoContratacao')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['tipoContratacao']}">Mensagem de erro</span></p>
                 <select th:field="*{tipoContratacao}" required
-                        th:aria-invalid="${erros.containsKey('tipoContratacao')} ? 'true'"
-                        th:aria-describedby="${erros.containsKey('tipoContratacao')} ? 'erro-tipoContratacao'">
+                       th:aria-invalid="${erros.containsKey('tipoContratacao')} ? 'true'"
+                       th:aria-describedby="${erros.containsKey('tipoContratacao')} ? 'erro-tipoContratacao'">
                     <option value="">Escolha uma opção</option>
                     <option th:each="opcao : ${tiposContratacao}" th:value="${opcao}" th:text="${opcao.descricao}">Opção</option>
                 </select>
@@ -172,8 +181,6 @@
                    th:aria-describedby="${erros.containsKey('linkCandidatura')} ? 'erro-linkCandidatura dica-linkCandidatura' : 'dica-linkCandidatura'">
         </div>
     </fieldset>
-
-
 
 </th:block>
 

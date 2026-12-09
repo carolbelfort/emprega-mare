@@ -22,10 +22,11 @@ public class VagaEmpresaForm extends VagaForm {
     // Aceita vazio (o @NotBlank avisa) ou de 10 a 13 numeros, com espacos, parenteses, + e -.
     @NotBlank(message = "Informe um telefone ou WhatsApp.")
     @Pattern(regexp = "^$|^(?=(?:\\D*\\d){10,13}\\D*$)[0-9()+\\-\\s]{10,20}$",
-            message = "Informe o telefone com DDD. Exemplo: 21 99999-9999")
+             message = "Informe o telefone com DDD. Exemplo: 21 99999-9999")
     private String telefoneResponsavel;
 
-    // Opcional: vazio e aceito; se preencher, precisa ser um e-mail valido
+    // Obrigatorio: muita gente erra o telefone, e o e-mail e outro jeito de a equipe falar com a empresa
+    @NotBlank(message = "Informe um e-mail para contato.")
     @Email(message = "Confira o e-mail. Exemplo: nome@email.com")
     @Size(max = 120, message = "O e-mail pode ter até 120 caracteres.")
     private String emailResponsavel;

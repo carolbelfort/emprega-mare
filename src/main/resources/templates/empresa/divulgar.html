@@ -40,7 +40,7 @@
             <form th:action="@{/empresa/divulgar}" th:object="${form}" method="post" novalidate>
 
                 <!-- Blocos 1, 2 e 3: informacoes da vaga (ficam em fragments/campos-vaga.html,
-     porque o formulario da equipe usa os mesmos campos) -->
+                     porque o formulario da equipe usa os mesmos campos) -->
                 <th:block th:replace="~{fragments/campos-vaga :: campos}"></th:block>
 
                 <!-- Bloco 4: quem esta enviando (nao e publicado) -->
@@ -66,10 +66,10 @@
                         </div>
 
                         <div class="campo" th:classappend="${erros.containsKey('emailResponsavel')} ? 'campo--erro'">
-                            <label for="emailResponsavel">E-mail (opcional)</label>
+                            <label for="emailResponsavel">E-mail</label>
                             <span class="campo__dica" id="dica-emailResponsavel">Exemplo: nome@email.com</span>
                             <p class="campo__erro" id="erro-emailResponsavel" th:if="${erros.containsKey('emailResponsavel')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['emailResponsavel']}">Mensagem de erro</span></p>
-                            <input type="email" th:field="*{emailResponsavel}" maxlength="120" autocomplete="email"
+                            <input type="email" th:field="*{emailResponsavel}" maxlength="120" required autocomplete="email"
                                    th:aria-invalid="${erros.containsKey('emailResponsavel')} ? 'true'"
                                    th:aria-describedby="${erros.containsKey('emailResponsavel')} ? 'erro-emailResponsavel dica-emailResponsavel' : 'dica-emailResponsavel'">
                         </div>

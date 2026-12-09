@@ -8,10 +8,12 @@
 <main id="conteudo" tabindex="-1">
 
     <!-- 1. Destaque com a busca -->
-    <section class="destaque fundo-escuro" aria-labelledby="titulo-principal">
+    <!-- "destaque--inicio" acrescenta a onda no topo e o desenho da comunidade (so na pagina inicial).
+         Os dois sao so decoracao, feitos no CSS: o leitor de tela nao le nada deles. -->
+    <section class="destaque destaque--inicio fundo-escuro" aria-labelledby="titulo-principal">
         <div class="container">
             <h1 id="titulo-principal">Encontre trabalho perto de você</h1>
-            <p class="destaque__texto">Vagas na Maré, em outros bairros do Rio, na Zona Oeste e na Baixada Fluminense. Grátis e sem precisar de cadastro.</p>
+            <p class="destaque__texto">Vagas na Maré e em outros bairros do Rio de Janeiro. <strong class="selo-gratis">Gratuito e sem necessidade de cadastro!</strong></p>
 
             <form class="busca" th:action="@{/vagas}" method="get" role="search" aria-label="Buscar vagas">
                 <div class="campo">

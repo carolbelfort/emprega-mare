@@ -6,9 +6,9 @@
    Todas as cores ficam aqui. Para mudar uma cor no site
    inteiro, basta mudar nesta lista. */
 :root {
-   --cor-primaria: #00459D;         /* Azul Mare (o mesmo azul da logo) */
-   --cor-primaria-escura: #003478;  /* Azul Profundo (hover) */
-   --cor-primaria-clara: #E8F0FA;   /* Azul Espuma (fundos) */
+  --cor-primaria: #00459D;         /* Azul Mare (o mesmo azul da logo) */
+  --cor-primaria-escura: #003478;  /* Azul Profundo (hover) */
+  --cor-primaria-clara: #E8F0FA;   /* Azul Espuma (fundos) */
   --cor-destaque: #C2410C;         /* Laranja Sol (acoes principais) */
   --cor-destaque-escura: #9A3412;  /* Laranja Sol escuro (hover) */
   --cor-sol: #FFB703;              /* Amarelo Sol (foco em fundo escuro) */
@@ -574,7 +574,6 @@ textarea {
   }
 }
 
-
 /* ---------- 15. Pagina de vagas ----------
    Topo mais baixo e formulario de filtros com 3 campos. */
 .destaque--compacto {
@@ -601,7 +600,6 @@ textarea {
     grid-column: 1 / -1;
   }
 }
-
 
 /* ---------- 16. Formulario de divulgacao ----------
    Blocos (fieldset), opcoes grandes (radio e checkbox)
@@ -733,7 +731,6 @@ textarea {
   }
 }
 
-
 /* ---------- 17. Rodape sempre no fim da tela ----------
    Em paginas curtas (ex.: erro 404), o rodape fica no fim
    da janela, sem sobrar espaco vazio embaixo dele. */
@@ -746,7 +743,6 @@ body {
 main {
   flex: 1;
 }
-
 
 /* ---------- 18. Canal do WhatsApp e apoio no rodape ---------- */
 .chamada-whatsapp {
@@ -810,7 +806,6 @@ main {
   height: auto;
 }
 
-
 .rodape__apoio-links {
   margin: 0.75rem 0 0;
   padding: 0;
@@ -838,7 +833,6 @@ main {
     align-items: start;
   }
 }
-
 
 /* ---------- 19. Barra de acessibilidade (padrao eMAG) ----------
    Atalhos de teclado no topo de todas as paginas. */
@@ -910,7 +904,6 @@ main {
     white-space: nowrap;
   }
 }
-
 
 /* ---------- 20. Alto contraste ----------
    Ativado pelo botao da barra (classe "alto-contraste" na tag <html>).
@@ -993,7 +986,6 @@ html.alto-contraste .opcao input {
 html.alto-contraste :focus-visible {
   outline-color: #FFFF00 !important;
 }
-
 
 /* ---------- 21. Pagina de acessibilidade ----------
    Link na barra do topo, textos longos, tabelas e teclas (<kbd>). */
@@ -1094,7 +1086,6 @@ kbd {
   white-space: nowrap;
 }
 
-
 /* ---------- 22. Resultados da busca de vagas ---------- */
 .resultados__contagem {
   margin-top: -0.25rem;
@@ -1108,7 +1099,6 @@ kbd {
   align-self: flex-start;
   margin: 0;
 }
-
 
 /* ---------- 23. Pagina de detalhe da vaga ---------- */
 .voltar {
@@ -1232,7 +1222,6 @@ kbd {
   .resumo             { grid-area: resumo; }
 }
 
-
 /* ---------- 24. Area da equipe (login e painel) ---------- */
 .login {
   max-width: 32rem;
@@ -1268,7 +1257,6 @@ kbd {
 .painel__sair {
   margin-top: 2rem;
 }
-
 
 /* ---------- 25. Painel da equipe: lista de vagas e botoes ---------- */
 .painel__mensagem {
@@ -1420,7 +1408,6 @@ kbd {
   }
 }
 
-
 /* ---------- 26. Erros de formulario e pagina "Vaga enviada" ---------- */
 /* Resumo de erros no topo do formulario */
 .resumo-erros {
@@ -1486,8 +1473,6 @@ kbd {
   margin-top: 0.6rem;
 }
 
-
-
 /* ---------- 27. Cadastrar e editar vaga (equipe) ---------- */
 /* Botoes do topo do painel: "Cadastrar vaga" e "Sair" lado a lado */
 .painel__botoes {
@@ -1522,8 +1507,6 @@ kbd {
   gap: 0.75rem;
 }
 
-
-
 /* ---------- 28. Botao do VLibras ---------- */
 /* O botao do VLibras fica "isolado" do nosso CSS (shadow root).
    So conseguimos mudar o contorno de foco, pelas variaveis que o proprio VLibras oferece.
@@ -1543,8 +1526,6 @@ html.alto-contraste {
 .pagina-texto ol {
   padding-left: 1.5rem;
 }
-
-
 
 /* ---------- 29. Busca de vagas: "Mais filtros" ---------- */
 .busca__mais {
@@ -1623,8 +1604,6 @@ html.alto-contraste .busca__mais summary {
   color: #FFFF00 !important;
 }
 
-
-
 /* ---------- 30. Questionario "Encontre uma oportunidade" ---------- */
 /* Opcoes em 2 colunas no computador (listas longas, como as areas) */
 @media (min-width: 48rem) {
@@ -1637,8 +1616,6 @@ html.alto-contraste .busca__mais summary {
 .resultados__questionario {
   margin: 0 0 1rem;
 }
-
-
 
 /* ---------- 31. Vagas do Adzuna ---------- */
 /* Painel: caixa "Buscar vagas no site Adzuna" (abre e fecha) */
@@ -1738,8 +1715,6 @@ html.alto-contraste .busca__mais summary {
   margin-top: 0;
 }
 
-
-
 /* ---------- 32. App (PWA) ---------- */
 /* Botao "Instalar o app": so aparece quando o navegador permite instalar */
 .botao-instalar {
@@ -1764,4 +1739,137 @@ html.alto-contraste .busca__mais summary {
 
 .sem-internet__caixa img {
   margin: 0 auto 1rem;
+}
+
+/* ---------- 33. Ondas e desenho da comunidade ----------
+   Ideia da equipe: o topo azul termina numa ONDA, lembrando a Mare.
+   - Todas as paginas: onda na parte de baixo do topo azul (.destaque::after).
+   - Pagina inicial: tambem uma onda branca em cima (::before), que continua o cabecalho,
+     e o desenho de casas de uma comunidade no fundo (comunidade.svg).
+   Tudo e decoracao: fica no CSS (nao no HTML), entao o leitor de tela ignora.
+   As casas usam azuis com contraste de pelo menos 5:1 com o texto claro por cima. */
+.destaque {
+  position: relative;
+  padding-bottom: calc(3rem + 40px); /* espaco extra para a onda nao cobrir o conteudo */
+}
+
+.destaque > .container {
+  position: relative; /* conteudo sempre por cima da onda */
+  z-index: 1;
+}
+
+.destaque::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath fill='%23F6F9FB' d='M0,22 C240,44 480,0 720,18 C960,36 1200,6 1440,20 L1440,40 L0,40 Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.destaque--compacto {
+  padding-bottom: calc(2.5rem + 32px);
+}
+
+.destaque--compacto::after {
+  height: 32px;
+}
+
+/* Pagina inicial: desenho da comunidade no fundo azul.
+   No celular fica no alto, a direita (atras do titulo); no computador, embaixo a direita. */
+.destaque--inicio {
+  padding-top: calc(2rem + 28px);
+  background: url("/images/comunidade.svg") right -2rem top 4rem / 85% auto no-repeat,
+              var(--cor-primaria);
+}
+
+/* Na pagina inicial, a onda branca substitui a linha azul embaixo do cabecalho */
+body:has(.destaque--inicio) .cabecalho {
+  border-bottom: 0;
+}
+
+/* Onda branca no topo, continuando o cabecalho */
+.destaque--inicio::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 28px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 28' preserveAspectRatio='none'%3E%3Cpath fill='%23FFFFFF' d='M0,0 L1440,0 L1440,10 C1200,28 960,4 720,14 C480,24 240,2 0,12 Z'/%3E%3C/svg%3E") center top / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* Selo amarelo "Gratuito e sem necessidade de cadastro!"
+   Texto escuro (#1D2731) no amarelo (#FFB703): contraste de 8,7:1 */
+.selo-gratis {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--cor-sol);
+  color: var(--cor-texto);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.selo-gratis::before {
+  content: "\2713\00a0"; /* sinal de certo + espaco */
+}
+
+/* Links compridos (site da empresa) quebram a linha em vez de sair da caixa */
+.quebra-link {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 48rem) {
+  .destaque {
+    padding-bottom: calc(4rem + 56px);
+  }
+
+  .destaque::after {
+    height: 56px;
+  }
+
+  .destaque--compacto {
+    padding-bottom: calc(3rem + 40px);
+  }
+
+  .destaque--compacto::after {
+    height: 40px;
+  }
+
+  .destaque--inicio {
+    padding-top: calc(2.5rem + 36px);
+    background-position: right bottom 20px, 0 0;
+    background-size: auto 78%, auto;
+  }
+
+  .destaque--inicio::before {
+    height: 36px;
+  }
+
+  .selo-gratis {
+    font-size: 1.05rem;
+  }
+}
+
+/* Alto contraste: tira ondas e desenho (fica so texto branco no preto) */
+html.alto-contraste .destaque {
+  background-image: none !important;
+}
+
+html.alto-contraste .destaque::before,
+html.alto-contraste .destaque::after {
+  display: none !important;
+}
+
+html.alto-contraste .selo-gratis {
+  border: 2px solid #FFFFFF !important;
+}
+
+html.alto-contraste .cabecalho {
+  border-bottom: 4px solid #FFFFFF !important;
 }

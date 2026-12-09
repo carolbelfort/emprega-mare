@@ -17,11 +17,13 @@
         <li class="etiqueta" th:if="${vaga.dataCriacao != null}"
             th:text="${'Recebida em ' + #temporals.format(vaga.dataCriacao, 'dd/MM/yyyy')}">Recebida em 08/12/2026</li>
     </ul>
+
     <!-- Vaga importada: lembra a equipe de conferir os campos que o sistema "adivinhou" -->
     <p class="vaga-admin__importada" th:if="${vaga.origem.name() == 'API'}">
         Importada do Adzuna: área, escolaridade, experiência, modalidade e contratação foram preenchidas automaticamente.
         Abra o link, confira e use “Editar” se precisar.
     </p>
+
     <!-- "details" = conteudo que abre e fecha. Funciona com teclado e leitor de tela sem JavaScript. -->
     <details class="vaga-admin__detalhes">
         <summary>Ver todas as informações<span class="somente-leitor"> da vaga <span th:text="${vaga.titulo}">Atendente de loja</span></span></summary>
@@ -33,6 +35,10 @@
             <div><dt>Salário</dt><dd th:text="${#strings.isEmpty(vaga.salario)} ? 'Não informado' : ${vaga.salario}">R$ 1.600</dd></div>
             <div><dt>Escolaridade</dt><dd th:text="${vaga.escolaridade.descricao}">Ensino médio</dd></div>
             <div><dt>Experiência</dt><dd th:text="${vaga.experiencia.descricao}">Não exige</dd></div>
+            <div><dt>Site da empresa</dt>
+                <dd class="quebra-link" th:if="${#strings.isEmpty(vaga.siteEmpresa)}">Não informado</dd>
+                <dd class="quebra-link" th:unless="${#strings.isEmpty(vaga.siteEmpresa)}"><a th:href="${vaga.siteEmpresa}" th:text="${vaga.siteEmpresa}" rel="nofollow noopener">https://www.empresa.com.br</a></dd>
+            </div>
         </dl>
 
         <h4>O que a pessoa vai fazer</h4>
@@ -66,7 +72,7 @@
     </details>
 
     <!-- Botoes: mudam conforme o status da vaga.
-     Ordem: 1) acao principal, 2) Editar, 3) acoes que tiram a vaga do ar (por ultimo, para evitar clique sem querer) -->
+         Ordem: 1) acao principal, 2) Editar, 3) acoes que tiram a vaga do ar (por ultimo, para evitar clique sem querer) -->
     <div class="vaga-admin__acoes">
 
         <!-- 1. Acao principal -->

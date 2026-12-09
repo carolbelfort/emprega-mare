@@ -26,11 +26,13 @@
                 <h2 class="aviso__titulo">Esta vaga foi encerrada</h2>
                 <p>A empresa não está mais recebendo candidaturas. <a th:href="@{/vagas}">Veja as vagas abertas</a>.</p>
             </div>
+
             <!-- Vaga do Adzuna: credito (exigido pelos termos de uso) e aviso de que a descricao e um resumo -->
             <div class="aviso aviso--info detalhe__fonte" th:if="${vaga.origem.name() == 'API'}">
                 <p class="fonte-adzuna">Vaga encontrada no <a class="selo-adzuna" href="https://www.adzuna.com.br">Adzuna</a></p>
                 <p>A descrição abaixo é um resumo. Os detalhes completos estão no link de candidatura.</p>
             </div>
+
             <div class="detalhe">
 
                 <!-- 2. Resumo (no computador fica na coluna da direita) -->
@@ -57,6 +59,12 @@
 
                         <dt>Área</dt>
                         <dd th:text="${vaga.areaProfissional.descricao}">Comércio e vendas</dd>
+
+                        <!-- So aparece se a empresa informou o site -->
+                        <th:block th:unless="${#strings.isEmpty(vaga.siteEmpresa)}">
+                            <dt>Site da empresa</dt>
+                            <dd class="quebra-link"><a th:href="${vaga.siteEmpresa}" th:text="${vaga.siteEmpresa}" rel="nofollow noopener">https://www.empresa.com.br</a></dd>
+                        </th:block>
 
                         <th:block th:if="${vaga.dataPublicacao != null}">
                             <dt>Publicada em</dt>
