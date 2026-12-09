@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Pedaco reaproveitado: "nova senha" + "repita a nova senha".
+     Tambem e usado em admin/equipe.html (com o rotulo "Senha provisória"). -->
+<th:block th:fragment="campos-nova-senha(rotulo)">
+    <div class="campo" th:classappend="${erros.containsKey('novaSenha')} ? 'campo--erro'">
+        <label for="novaSenha" th:text="${rotulo}">Nova senha</label>
+        <span class="campo__dica" id="dica-novaSenha">De 12 a 64 caracteres. Dica: junte 3 ou 4 palavras fáceis de lembrar.</span>
+        <p class="campo__erro" id="erro-novaSenha" th:if="${erros.containsKey('novaSenha')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['novaSenha']}">Mensagem de erro</span></p>
+        <input type="password" id="novaSenha" name="novaSenha" maxlength="64" required autocomplete="new-password"
+               th:aria-invalid="${erros.containsKey('novaSenha')} ? 'true'"
+               th:aria-describedby="${erros.containsKey('novaSenha')} ? 'erro-novaSenha dica-novaSenha' : 'dica-novaSenha'">
+    </div>
+
+    <div class="campo" th:classappend="${erros.containsKey('confirmacao')} ? 'campo--erro'">
+        <label for="confirmacao" th:text="'Repita a ' + ${#strings.toLowerCase(rotulo)}">Repita a nova senha</label>
+        <p class="campo__erro" id="erro-confirmacao" th:if="${erros.containsKey('confirmacao')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['confirmacao']}">Mensagem de erro</span></p>
+        <input type="password" id="confirmacao" name="confirmacao" maxlength="64" required autocomplete="new-password"
+               th:aria-invalid="${erros.containsKey('confirmacao')} ? 'true'"
+               th:aria-describedby="${erros.containsKey('confirmacao')} ? 'erro-confirmacao'">
+    </div>
+</th:block>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: cabeca(${tituloPagina})}"></head>
+<body>
+
+<header th:replace="~{fragments/header :: cabecalho}"></header>
+
+<!-- Uma pagina para DUAS situacoes (o controller diz qual e qual):
+     - "pessoa" vazia (null) = a propria pessoa troca a senha (pede a senha atual);
+     - "pessoa" preenchida   = alguem da equipe define uma senha provisoria para outra pessoa. -->
+<main id="conteudo" tabindex="-1">
+
+    <section class="destaque destaque--compacto fundo-escuro" aria-labelledby="titulo-senha">
+        <div class="container formulario">
+            <p class="voltar" th:if="${pessoa == null}"><a th:href="@{/admin}"><span aria-hidden="true">←</span> Voltar para o painel</a></p>
+            <p class="voltar" th:if="${pessoa != null}"><a th:href="@{/admin/equipe}"><span aria-hidden="true">←</span> Voltar para a equipe</a></p>
+
+            <h1 id="titulo-senha" th:text="${pessoa == null} ? 'Trocar minha senha' : 'Nova senha provisória'">Trocar minha senha</h1>
+            <p class="destaque__texto" th:if="${pessoa == null}">Crie uma senha que só você sabe. Ela precisa ter de 12 a 64 caracteres.</p>
+            <p class="destaque__texto" th:if="${pessoa != null}">Para <strong th:text="${pessoa.email}">nome@email.com</strong>. Use quando a pessoa esquecer a senha. A senha antiga deixa de funcionar.</p>
+        </div>
+    </section>
+
+    <section class="secao">
+        <div class="container formulario">
+
+            <div th:replace="~{fragments/campos-vaga :: resumo-erros}"></div>
+
+            <form th:action="@{${acao}}" th:object="${form}" method="post" novalidate>
+                <div class="bloco">
+
+                    <!-- So para a propria senha: confirmar quem e -->
+                    <div class="campo" th:if="${pessoa == null}" th:classappend="${erros.containsKey('senhaAtual')} ? 'campo--erro'">
+                        <label for="senhaAtual">Senha atual</label>
+                        <p class="campo__erro" id="erro-senhaAtual" th:if="${erros.containsKey('senhaAtual')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['senhaAtual']}">Mensagem de erro</span></p>
+                        <!-- Campos de senha sem th:field: assim a senha nunca volta escrita na pagina -->
+                        <input type="password" id="senhaAtual" name="senhaAtual" maxlength="64" required autocomplete="current-password"
+                               th:aria-invalid="${erros.containsKey('senhaAtual')} ? 'true'"
+                               th:aria-describedby="${erros.containsKey('senhaAtual')} ? 'erro-senhaAtual'">
+                    </div>
+
+                    <div th:replace="~{fragments/campos-senha :: campos-nova-senha(${rotuloSenha})}"></div>
+                </div>
+
+                <button type="submit" class="botao botao--primario botao--grande" th:text="${pessoa == null} ? 'Trocar senha' : 'Salvar senha provisória'">Trocar senha</button>
+            </form>
+
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/footer :: rodape}"></footer>
+<script th:src="@{/js/formulario.js}"></script>
+
+</body>
+</html>
+

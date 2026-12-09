@@ -11,7 +11,7 @@
 
             <h1 id="titulo-login" class="secao__titulo">Área da equipe</h1>
             <p>Esta página é só para a equipe do Emprega Maré, que confere e publica as vagas.
-                Se você procura emprego, <a th:href="@{/vagas}">veja as vagas abertas</a>.</p>
+               Se você procura emprego, <a th:href="@{/vagas}">veja as vagas abertas</a>.</p>
 
             <!-- Aparece quando o e-mail ou a senha estao errados (o controller manda erroLogin = true) -->
             <div class="aviso aviso--erro" role="alert" th:if="${erroLogin}">
@@ -22,6 +22,12 @@
             <!-- Aparece depois de sair (o controller manda saiu = true) -->
             <div class="aviso aviso--sucesso" role="status" th:if="${saiu}">
                 <p>Você saiu da área da equipe.</p>
+            </div>
+
+            <!-- Aparece quando alguem da equipe desativou o acesso desta pessoa -->
+            <div class="aviso aviso--erro" role="alert" th:if="${desativado}">
+                <h2 class="aviso__titulo">Seu acesso foi desativado</h2>
+                <p>Alguém da equipe desativou o seu acesso à área da equipe. Se isso for um engano, fale com a equipe do Emprega Maré.</p>
             </div>
 
             <!-- th:action coloca sozinho o codigo de seguranca (CSRF) escondido no formulario -->

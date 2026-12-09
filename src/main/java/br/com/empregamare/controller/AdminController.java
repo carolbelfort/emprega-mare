@@ -41,6 +41,7 @@ public class AdminController {
     public String login(Authentication authentication,
                         @RequestParam(name = "erro", required = false) String erro,
                         @RequestParam(name = "saiu", required = false) String saiu,
+                        @RequestParam(name = "desativado", required = false) String desativado,
                         Model model) {
         // Se a pessoa ja entrou, nao faz sentido mostrar o login de novo
         if (authentication != null) {
@@ -50,6 +51,8 @@ public class AdminController {
         boolean deuErro = (erro != null);
         model.addAttribute("erroLogin", deuErro);
         model.addAttribute("saiu", saiu != null);
+        // Chega aqui quando alguem da equipe desativou o acesso desta pessoa (AdminAtivoInterceptor)
+        model.addAttribute("desativado", desativado != null);
         // O titulo da aba muda quando ha erro, para o leitor de tela anunciar logo
         model.addAttribute("tituloPagina", deuErro
                 ? "Erro ao entrar – Emprega Maré"
@@ -72,21 +75,6 @@ public class AdminController {
         // true = as chaves do Adzuna existem (o painel mostra o formulario de busca)
         model.addAttribute("adzunaConfigurado", adzunaService.estaConfigurado());
         return "admin/painel";
-    }
-
-    // ---------- Importar vagas do Adzuna ----------
-    // So acontece quando a equipe clica no botao. As vagas entram como PENDENTE.
-    @PostMapping("/importar-adzuna")
-    public String importarAdzuna(@RequestParam(name = "oQue", required = false) String oQue,
-                                 @RequestParam(name = "onde", required = false) String onde,
-                                 RedirectAttributes redirect) {
-        try {
-            AdzunaService.Resultado resultado = adzunaService.importar(oQue, onde);
-            redirect.addFlashAttribute("mensagemSucesso", resultado.mensagem());
-        } catch (IllegalStateException erro) {
-            redirect.addFlashAttribute("mensagemErro", erro.getMessage());
-        }
-        return "redirect:/admin";
     }
 
     // ---------- Botoes do painel ----------
@@ -129,6 +117,20 @@ public class AdminController {
         return "redirect:/admin";
     }
 
+    // ---------- Importar vagas do Adzuna ----------
+    // So acontece quando a equipe clica no botao. As vagas entram como PENDENTE.
+    @PostMapping("/importar-adzuna")
+    public String importarAdzuna(@RequestParam(name = "oQue", required = false) String oQue,
+                                 @RequestParam(name = "onde", required = false) String onde,
+                                 RedirectAttributes redirect) {
+        try {
+            AdzunaService.Resultado resultado = adzunaService.importar(oQue, onde);
+            redirect.addFlashAttribute("mensagemSucesso", resultado.mensagem());
+        } catch (IllegalStateException erro) {
+            redirect.addFlashAttribute("mensagemErro", erro.getMessage());
+        }
+        return "redirect:/admin";
+    }
 
     // ---------- Cadastrar e editar vaga ----------
     // Os dois usam a mesma pagina (admin/vaga-form.html), o mesmo formulario (VagaEquipeForm)

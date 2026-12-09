@@ -17,12 +17,15 @@
                 <!-- Abre o formulario para a equipe cadastrar uma vaga (ex.: vaga que chegou pelo WhatsApp) -->
                 <a class="botao botao--destaque" th:href="@{/admin/vagas/nova}">Cadastrar vaga</a>
 
+                <!-- Pessoas da equipe e troca de senha -->
+                <a class="botao botao--contorno" th:href="@{/admin/equipe}">Equipe</a>
+                <a class="botao botao--contorno" th:href="@{/admin/minha-senha}">Trocar minha senha</a>
+
                 <!-- Sair precisa ser um formulario POST (com o codigo CSRF), e nao um link -->
                 <form th:action="@{/admin/sair}" method="post" class="painel__sair">
                     <button type="submit" class="botao botao--contorno">Sair da área da equipe</button>
                 </form>
             </div>
-
         </div>
     </section>
 
@@ -45,7 +48,8 @@
                 <li><strong th:text="${#lists.size(encerradas)}">0</strong> encerradas</li>
                 <li><strong th:text="${#lists.size(rejeitadas)}">0</strong> recusadas</li>
             </ul>
-            <!-- Buscar vagas no Adzuna (abre e fecha, para nao ocupar espaco) -->
+
+            <!-- 4. Buscar vagas no Adzuna (abre e fecha, para nao ocupar espaco) -->
             <details class="importar">
                 <summary class="importar__resumo">Buscar vagas no site Adzuna</summary>
 
@@ -71,7 +75,8 @@
                     </div>
                 </div>
             </details>
-            <!-- 4. Aguardando analise (o mais importante, vem primeiro) -->
+
+            <!-- 5. Aguardando analise (o mais importante, vem primeiro) -->
             <section class="painel__grupo" aria-labelledby="titulo-pendentes">
                 <h2 id="titulo-pendentes" class="secao__titulo">Aguardando análise</h2>
                 <p class="painel__dica">Abra "Ver todas as informações" e confira o link antes de aprovar. Só as vagas aprovadas aparecem no site.</p>
@@ -86,7 +91,7 @@
                 </div>
             </section>
 
-            <!-- 5. Publicadas -->
+            <!-- 6. Publicadas -->
             <section class="painel__grupo" aria-labelledby="titulo-publicadas">
                 <h2 id="titulo-publicadas" class="secao__titulo">Publicadas</h2>
 
@@ -100,7 +105,7 @@
                 </div>
             </section>
 
-            <!-- 6. Encerradas e recusadas (so aparece se houver alguma) -->
+            <!-- 7. Encerradas e recusadas (so aparece se houver alguma) -->
             <section class="painel__grupo" aria-labelledby="titulo-arquivo"
                      th:unless="${#lists.isEmpty(encerradas) and #lists.isEmpty(rejeitadas)}">
                 <h2 id="titulo-arquivo" class="secao__titulo">Encerradas e recusadas</h2>

@@ -1875,3 +1875,49 @@ html.alto-contraste .selo-gratis {
 html.alto-contraste .cabecalho {
   border-bottom: 4px solid #FFFFFF !important;
 }
+
+/* ---------- 34. Equipe (administradores) ---------- */
+.equipe__lista {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.equipe__pessoa {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: var(--cor-branco);
+  border: 2px solid var(--cor-borda-suave);
+  border-radius: var(--raio);
+}
+
+/* Pessoa desativada: borda tracejada (nao depende so da cor) */
+.equipe__pessoa--desativada {
+  border-style: dashed;
+  background: var(--cor-fundo);
+}
+
+.equipe__email {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  overflow-wrap: anywhere; /* e-mail comprido quebra a linha no celular */
+}
+
+/* Texto escuro no cinza claro: contraste de 9:1 */
+.etiqueta--desativada {
+  background: #EEF1F4;
+  color: var(--cor-texto);
+}
+
+.equipe__adicionar {
+  margin-top: 3rem;
+}
+
+.equipe__adicionar .aviso ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}

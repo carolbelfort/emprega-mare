@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: cabeca(${tituloPagina})}"></head>
+<body>
+
+<header th:replace="~{fragments/header :: cabecalho}"></header>
+
+<main id="conteudo" tabindex="-1">
+
+    <!-- 1. Titulo -->
+    <section class="destaque destaque--compacto fundo-escuro" aria-labelledby="titulo-equipe">
+        <div class="container">
+            <p class="voltar"><a th:href="@{/admin}"><span aria-hidden="true">←</span> Voltar para o painel</a></p>
+            <h1 id="titulo-equipe">Equipe</h1>
+            <p class="destaque__texto">Pessoas que podem entrar na área da equipe para conferir e publicar vagas.</p>
+        </div>
+    </section>
+
+    <section class="secao">
+        <div class="container">
+
+            <!-- 2. Mensagens depois de apertar um botao -->
+            <div class="aviso aviso--sucesso painel__mensagem" role="status" th:if="${mensagemSucesso}">
+                <p th:text="${mensagemSucesso}">Pessoa adicionada.</p>
+            </div>
+            <div class="aviso aviso--erro painel__mensagem" role="alert" th:if="${mensagemErro}">
+                <h2 class="aviso__titulo">Não foi possível concluir</h2>
+                <p th:text="${mensagemErro}">Erro.</p>
+            </div>
+
+            <!-- 3. Quem faz parte da equipe -->
+            <section class="painel__grupo" aria-labelledby="titulo-pessoas">
+                <h2 id="titulo-pessoas" class="secao__titulo">Quem faz parte</h2>
+                <p class="painel__dica">Todas as pessoas da equipe podem fazer as mesmas coisas: aprovar vagas, adicionar e desativar pessoas.</p>
+
+                <ul class="equipe__lista">
+                    <li class="equipe__pessoa" th:each="pessoa : ${equipe}"
+                        th:with="souEu=${pessoa.email == emailLogado}"
+                        th:classappend="${!pessoa.ativo} ? 'equipe__pessoa--desativada'">
+
+                        <p class="equipe__email" th:text="${pessoa.email}">nome@email.com</p>
+
+                        <ul class="etiquetas" aria-label="Situação">
+                            <li class="etiqueta" th:if="${souEu}">Você</li>
+                            <li class="etiqueta etiqueta--sucesso" th:if="${pessoa.ativo}">Acesso ativo</li>
+                            <li class="etiqueta etiqueta--desativada" th:unless="${pessoa.ativo}">Acesso desativado</li>
+                            <li class="etiqueta" th:if="${pessoa.dataCriacao != null}"
+                                th:text="'Na equipe desde ' + ${#temporals.format(pessoa.dataCriacao, 'dd/MM/yyyy')}">Na equipe desde 09/12/2026</li>
+                        </ul>
+
+                        <!-- A propria pessoa: so trocar a senha (ninguem desativa a si mesmo) -->
+                        <div class="vaga-admin__acoes" th:if="${souEu}">
+                            <a class="botao botao--contorno" th:href="@{/admin/minha-senha}">Trocar minha senha</a>
+                        </div>
+
+                        <!-- Outras pessoas: nova senha provisoria e desativar/reativar.
+                             O texto escondido (somente-leitor) diz ao leitor de tela DE QUEM e o botao. -->
+                        <div class="vaga-admin__acoes" th:unless="${souEu}">
+                            <a class="botao botao--contorno" th:href="@{/admin/equipe/{id}/senha(id=${pessoa.id})}">Definir senha provisória<span class="somente-leitor" th:text="' para ' + ${pessoa.email}"> para nome@email.com</span></a>
+
+                            <form th:if="${pessoa.ativo}" th:action="@{/admin/equipe/{id}/desativar(id=${pessoa.id})}" method="post">
+                                <button type="submit" class="botao botao--perigo">Desativar acesso<span class="somente-leitor" th:text="' de ' + ${pessoa.email}"> de nome@email.com</span></button>
+                            </form>
+                            <form th:unless="${pessoa.ativo}" th:action="@{/admin/equipe/{id}/reativar(id=${pessoa.id})}" method="post">
+                                <button type="submit" class="botao botao--primario">Reativar acesso<span class="somente-leitor" th:text="' de ' + ${pessoa.email}"> de nome@email.com</span></button>
+                            </form>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 4. Adicionar pessoa -->
+            <section class="painel__grupo formulario equipe__adicionar" aria-labelledby="titulo-adicionar">
+                <h2 id="titulo-adicionar" class="secao__titulo">Adicionar pessoa à equipe</h2>
+
+                <div class="aviso aviso--info">
+                    <h3 class="aviso__titulo">Como funciona</h3>
+                    <ol>
+                        <li>Digite o e-mail da pessoa e crie uma <strong>senha provisória</strong>.</li>
+                        <li>Envie a senha para ela por um canal seguro (de preferência, numa conversa só com ela).</li>
+                        <li>No primeiro acesso, ela entra em “Trocar minha senha” e cria uma senha que só ela sabe.</li>
+                    </ol>
+                </div>
+
+                <!-- Resumo de erros (o mesmo dos formularios de vaga) -->
+                <div th:replace="~{fragments/campos-vaga :: resumo-erros}"></div>
+
+                <form th:action="@{/admin/equipe/adicionar}" th:object="${form}" method="post" novalidate>
+                    <div class="bloco">
+                        <div class="campo" th:classappend="${erros.containsKey('email')} ? 'campo--erro'">
+                            <label for="email">E-mail da pessoa</label>
+                            <span class="campo__dica" id="dica-email">É com este e-mail que ela vai entrar</span>
+                            <p class="campo__erro" id="erro-email" th:if="${erros.containsKey('email')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['email']}">Mensagem de erro</span></p>
+                            <input type="email" th:field="*{email}" maxlength="150" required autocomplete="off"
+                                   th:aria-invalid="${erros.containsKey('email')} ? 'true'"
+                                   th:aria-describedby="${erros.containsKey('email')} ? 'erro-email dica-email' : 'dica-email'">
+                        </div>
+
+                        <div th:replace="~{fragments/campos-senha :: campos-nova-senha('Senha provisória')}"></div>
+                    </div>
+
+                    <button type="submit" class="botao botao--primario botao--grande">Adicionar à equipe</button>
+                </form>
+            </section>
+
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/footer :: rodape}"></footer>
+<script th:src="@{/js/formulario.js}"></script>
+
+</body>
+</html>
