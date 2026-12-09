@@ -1741,13 +1741,15 @@ html.alto-contraste .busca__mais summary {
   margin: 0 auto 1rem;
 }
 
-/* ---------- 33. Ondas e desenho da comunidade ----------
+/* ---------- 33. Ondas e foto da Mare ----------
    Ideia da equipe: o topo azul termina numa ONDA, lembrando a Mare.
    - Todas as paginas: onda na parte de baixo do topo azul (.destaque::after).
    - Pagina inicial: tambem uma onda branca em cima (::before), que continua o cabecalho,
-     e o desenho de casas de uma comunidade no fundo (comunidade.svg).
-   Tudo e decoracao: fica no CSS (nao no HTML), entao o leitor de tela ignora.
-   As casas usam azuis com contraste de pelo menos 5:1 com o texto claro por cima. */
+     e uma foto real da Mare no fundo (mare-topo.jpg).
+   Foto: "Complexo da Mare", de Carlos Luis M C da Cruz (2010), dominio publico, Wikimedia Commons.
+   A foto foi tratada para ficar em tons de azul e sumir suavemente no alto e a esquerda.
+   A cor mais clara da foto tem contraste de 5:1 com o texto claro por cima.
+   Tudo e decoracao: fica no CSS (nao no HTML), entao o leitor de tela ignora. */
 .destaque {
   position: relative;
   padding-bottom: calc(3rem + 40px); /* espaco extra para a onda nao cobrir o conteudo */
@@ -1777,11 +1779,11 @@ html.alto-contraste .busca__mais summary {
   height: 32px;
 }
 
-/* Pagina inicial: desenho da comunidade no fundo azul.
-   No celular fica no alto, a direita (atras do titulo); no computador, embaixo a direita. */
+/* Pagina inicial: foto da Mare no fundo azul.
+   Fica no alto, a direita, atras do titulo (no computador, um pouco maior). */
 .destaque--inicio {
   padding-top: calc(2rem + 28px);
-  background: url("/images/comunidade.svg") right -2rem top 4rem / 85% auto no-repeat,
+  background: url("/images/mare-topo.jpg") right top 3rem / auto 170px no-repeat,
               var(--cor-primaria);
 }
 
@@ -1843,8 +1845,8 @@ body:has(.destaque--inicio) .cabecalho {
 
   .destaque--inicio {
     padding-top: calc(2.5rem + 36px);
-    background-position: right bottom 20px, 0 0;
-    background-size: auto 78%, auto;
+    background-position: right top 2rem, 0 0;
+    background-size: auto 340px, auto;
   }
 
   .destaque--inicio::before {
@@ -1856,7 +1858,7 @@ body:has(.destaque--inicio) .cabecalho {
   }
 }
 
-/* Alto contraste: tira ondas e desenho (fica so texto branco no preto) */
+/* Alto contraste: tira ondas e foto (fica so texto branco no preto) */
 html.alto-contraste .destaque {
   background-image: none !important;
 }
