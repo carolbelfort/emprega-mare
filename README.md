@@ -38,7 +38,7 @@ O projeto é **apenas um intermediário**:
 - a candidatura é feita **diretamente no site ou no contato da empresa**, por meio de um link que aparece em cada vaga;
 - o uso é **gratuito** para quem procura emprego e para quem divulga vagas.
 
-Este repositório é o **Trabalho de Conclusão de Curso (TCC)** de Ana Carolina. O site está publicado para **uso real pela comunidade**.
+Este repositório é o **Trabalho de Conclusão de Curso** de Ana Carolina. O site está publicado para **uso real pela comunidade**.
 
 ---
 
