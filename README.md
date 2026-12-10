@@ -118,7 +118,7 @@ O site segue as **WCAG 2.2, nível AA** e o **eMAG** (Modelo de Acessibilidade e
   - leitor de tela;
   - celular.
 
-  Os resultados estão no relatório de testes do TCC.
+  Os resultados estão no relatório de testes.
 
 ---
 
