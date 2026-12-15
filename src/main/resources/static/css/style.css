@@ -1748,7 +1748,9 @@ html.alto-contraste .busca__mais summary {
      e uma foto real da Mare no fundo (mare-topo.jpg).
    Foto: "Complexo da Mare", de Carlos Luis M C da Cruz (2010), dominio publico, Wikimedia Commons.
    A foto foi tratada para ficar em tons de azul e sumir suavemente no alto e a esquerda.
-   A cor mais clara da foto tem contraste de 5:1 com o texto claro por cima.
+   Versao 2 (pedido da Mayara): casas um pouco mais claras e mais nitidas, feita a partir da foto original.
+   O texto da pagina inicial fica todo branco: mesmo o ponto mais claro da foto tem contraste
+   de pelo menos 4,5:1 com ele.
    Tudo e decoracao: fica no CSS (nao no HTML), entao o leitor de tela ignora. */
 .destaque {
   position: relative;
@@ -1785,6 +1787,11 @@ html.alto-contraste .busca__mais summary {
   padding-top: calc(2rem + 28px);
   background: url("/images/mare-topo.jpg") right top 3rem / auto 170px no-repeat,
               var(--cor-primaria);
+}
+
+/* Na pagina inicial o subtitulo fica branco (e nao azul-claro), para ter contraste sobre a foto */
+.destaque--inicio .destaque__texto {
+  color: var(--cor-branco);
 }
 
 /* Na pagina inicial, a onda branca substitui a linha azul embaixo do cabecalho */
@@ -1920,4 +1927,27 @@ html.alto-contraste .cabecalho {
 .equipe__adicionar .aviso ol {
   margin: 0.5rem 0 0;
   padding-left: 1.25rem;
+}
+
+/* ---------- 35. Creditos no rodape ----------
+   Linha fina separando, texto um pouco menor.
+   Cinza claro (#C9D2DB) no fundo escuro do rodape: contraste de 9,8:1 */
+.rodape__creditos {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #4A5763;
+  color: #C9D2DB;
+  font-size: 0.95rem;
+}
+
+.rodape__creditos p {
+  margin: 0 0 0.5rem;
+}
+
+.rodape__creditos p:last-child {
+  margin-bottom: 0;
+}
+
+.rodape__creditos strong {
+  color: var(--cor-branco);
 }
