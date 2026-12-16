@@ -38,7 +38,8 @@ public class Vaga {
     @Column(nullable = false, length = 100)
     private String titulo;
 
-    @Column(nullable = false, length = 100)
+    // Opcional: anuncios as vezes nao dizem a empresa (no site aparece "Empresa não informada")
+    @Column(length = 100)
     private String nomeEmpresa;
 
     // Site da empresa (opcional). Aparece na pagina da vaga.
@@ -69,7 +70,8 @@ public class Vaga {
     @Column(nullable = false, length = 30)
     private Regiao regiao;
 
-    @Column(nullable = false, length = 80)
+    // Opcional: anuncios as vezes nao dizem o bairro
+    @Column(length = 80)
     private String bairro;
 
     @Enumerated(EnumType.STRING)
@@ -85,9 +87,14 @@ public class Vaga {
 
     // ---------- Como se candidatar ----------
 
-    // Link externo: a candidatura acontece fora do Emprega Mare
-    @Column(nullable = false, length = 500)
+    // Duas formas, e a vaga precisa ter PELO MENOS UMA (quem confere e o formulario):
+    // - link externo (site, formulario, WhatsApp): a candidatura acontece fora do Emprega Mare;
+    // - texto explicando, para vagas sem link (ex.: "Levar curriculo na portaria, Rua X, 100").
+    @Column(length = 500)
     private String linkCandidatura;
+
+    @Column(length = 500)
+    private String comoCandidatar;
 
     // ---------- Quem enviou (NUNCA aparece no site) ----------
     // Opcionais porque vagas da equipe ou de API nao tem esses dados
@@ -263,6 +270,55 @@ public class Vaga {
 
     public void setLinkCandidatura(String linkCandidatura) {
         this.linkCandidatura = linkCandidatura;
+    }
+
+    public String getComoCandidatar() {
+        return comoCandidatar;
+    }
+
+    public void setComoCandidatar(String comoCandidatar) {
+        this.comoCandidatar = comoCandidatar;
+    }
+
+    // ---------- Textos prontos para as paginas ----------
+    // Assim as paginas nao precisam testar "esta vazio?" em todo lugar.
+
+    private static boolean vazio(String texto) {
+        return texto == null || texto.isBlank();
+    }
+
+    // Nome da empresa, ou um aviso quando o anuncio nao informou
+    public String getNomeEmpresaExibicao() {
+        return vazio(nomeEmpresa) ? "Empresa não informada" : nomeEmpresa;
+    }
+
+    // Local curto (cartao da vaga): o bairro; sem bairro, a regiao; sem nada, um aviso
+    public String getLocalCurto() {
+        if (!vazio(bairro)) {
+            return bairro;
+        }
+        if (regiao != null && regiao != Regiao.NAO_INFORMADO) {
+            return regiao.getDescricao();
+        }
+        return "Local não informado";
+    }
+
+    // Local completo (pagina da vaga e painel): "Bonsucesso (Bairros próximos à Maré)"
+    public String getLocalCompleto() {
+        boolean temRegiao = regiao != null && regiao != Regiao.NAO_INFORMADO;
+        if (!vazio(bairro) && temRegiao) {
+            return bairro + " (" + regiao.getDescricao() + ")";
+        }
+        return getLocalCurto();
+    }
+
+    // true se o link pode virar botao (so http:// ou https://, nunca "javascript:...")
+    public boolean isLinkSeguro() {
+        if (vazio(linkCandidatura)) {
+            return false;
+        }
+        String link = linkCandidatura.trim().toLowerCase(java.util.Locale.ROOT);
+        return link.startsWith("https://") || link.startsWith("http://");
     }
 
     public String getNomeResponsavel() {

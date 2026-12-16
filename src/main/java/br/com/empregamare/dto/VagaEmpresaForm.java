@@ -48,4 +48,15 @@ public class VagaEmpresaForm extends VagaForm {
 
     public boolean isDeclaracao() { return declaracao; }
     public void setDeclaracao(boolean declaracao) { this.declaracao = declaracao; }
+
+    // ---------- Nome da empresa: obrigatorio SO neste formulario ----------
+    // No VagaForm (base) o nome da empresa e opcional, porque a equipe as vezes recebe vagas sem ele.
+    // Mas quem divulga pelo formulario publico E a empresa: ela sabe o proprio nome,
+    // e a equipe precisa dele para conferir se a vaga e verdadeira.
+    // @Override = "reescreve" o getter herdado, so para colocar a regra @NotBlank nele.
+    @Override
+    @NotBlank(message = "Informe o nome da empresa ou do comércio.")
+    public String getNomeEmpresa() {
+        return super.getNomeEmpresa();
+    }
 }

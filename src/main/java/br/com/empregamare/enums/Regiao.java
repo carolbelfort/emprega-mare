@@ -10,7 +10,9 @@ public enum Regiao {
     RIO("Outros bairros do Rio", 3),
     ZONA_OESTE("Zona Oeste", 4),
     BAIXADA("Baixada Fluminense", 5),
-    OUTRA("Outra cidade", 6);
+    OUTRA("Outra cidade", 6),
+    // O anuncio nao diz onde e. Vai para o fim da lista de vagas e nao aparece no filtro.
+    NAO_INFORMADO("Região não informada", 7);
 
     // Texto que aparece para as pessoas no site
     private final String descricao;

@@ -198,7 +198,8 @@ public class AdzunaService {
 
     // ================= Conversao: anuncio do Adzuna -> Vaga =================
     // O Adzuna nao informa escolaridade, experiencia nem modalidade.
-    // Por isso tentamos descobrir pelo texto. A equipe SEMPRE confere antes de aprovar.
+    // Por isso tentamos descobrir pelo texto. Quando o texto nao diz, a vaga fica com "Não informado"
+    // (antes o sistema chutava, por exemplo, "CLT"). A equipe SEMPRE confere antes de aprovar.
 
     private Vaga converter(Anuncio anuncio) {
         String titulo = limparTexto(anuncio.title());
@@ -207,11 +208,12 @@ public class AdzunaService {
 
         Vaga vaga = new Vaga();
         vaga.setTitulo(limitar(titulo, 100));
+        // Sem empresa ou sem local: fica vazio, e o site mostra "Empresa não informada" / "Local não informado"
         vaga.setNomeEmpresa(limitar(textoOu(anuncio.company() == null ? null : anuncio.company().displayName(),
-                "Empresa não informada"), 100));
+                null), 100));
         vaga.setDescricao(limitar(textoOu(descricao, "O site de origem não enviou a descrição. Veja os detalhes no link da vaga."), 3000));
         vaga.setBairro(limitar(textoOu(anuncio.location() == null ? null : anuncio.location().displayName(),
-                "Local não informado"), 80));
+                null), 80));
         vaga.setRegiao(descobrirRegiao(anuncio.location()));
         vaga.setAreaProfissional(descobrirArea(anuncio.category(), textoTodo));
         vaga.setEscolaridade(descobrirEscolaridade(textoTodo));
@@ -234,7 +236,7 @@ public class AdzunaService {
 
     private Regiao descobrirRegiao(AdzunaResposta.Local local) {
         if (local == null) {
-            return Regiao.OUTRA;
+            return Regiao.NAO_INFORMADO;
         }
         String nome = normalizar(local.displayName());
         List<String> partes = local.area() == null ? List.of() : local.area();
@@ -289,7 +291,8 @@ public class AdzunaService {
         if (contemPalavra(texto, "enfermagem", "enfermeiro", "cuidador", "cuidadora", "saude")) return AreaProfissional.SAUDE;
         if (contemPalavra(texto, "pedreiro", "eletricista", "manutencao", "obra", "pintor")) return AreaProfissional.CONSTRUCAO;
         if (contemPalavra(texto, "administrativo", "auxiliar administrativo", "assistente administrativo")) return AreaProfissional.ADMINISTRATIVO;
-        return AreaProfissional.ATENDIMENTO;
+        // Nao deu para descobrir: "Não informada" (a equipe pode corrigir antes de aprovar)
+        return AreaProfissional.NAO_INFORMADO;
     }
 
     private Escolaridade descobrirEscolaridade(String texto) {
@@ -300,7 +303,7 @@ public class AdzunaService {
         if (contemPalavra(texto, "curso tecnico", "tecnico em", "ensino tecnico")) return Escolaridade.TECNICO;
         if (contemPalavra(texto, "ensino medio", "segundo grau", "2o grau")) return Escolaridade.MEDIO;
         if (contemPalavra(texto, "ensino fundamental", "primeiro grau", "1o grau")) return Escolaridade.FUNDAMENTAL;
-        return Escolaridade.SEM_EXIGENCIA;
+        return Escolaridade.NAO_INFORMADO;
     }
 
     private Experiencia descobrirExperiencia(String texto) {
@@ -311,13 +314,13 @@ public class AdzunaService {
         if (contemPalavra(texto, "experiencia")) {
             return Experiencia.EXIGE;
         }
-        return Experiencia.NAO_EXIGE;
+        return Experiencia.NAO_INFORMADO;
     }
 
     private Modalidade descobrirModalidade(String texto) {
         if (contemPalavra(texto, "hibrido", "hibrida")) return Modalidade.HIBRIDO;
         if (contemPalavra(texto, "remoto", "remota", "home office", "teletrabalho")) return Modalidade.REMOTO;
-        return Modalidade.PRESENCIAL;
+        return Modalidade.NAO_INFORMADO;
     }
 
     private TipoContratacao descobrirContratacao(String tipoAdzuna, String texto) {
@@ -327,7 +330,7 @@ public class AdzunaService {
         if (contemPalavra(texto, "pj", "pessoa juridica")) return TipoContratacao.PJ;
         if (contemPalavra(texto, "autonomo", "autonoma", "freelancer")) return TipoContratacao.AUTONOMO;
         if ("contract".equals(tipoAdzuna)) return TipoContratacao.TEMPORARIO;
-        return TipoContratacao.CLT;
+        return TipoContratacao.NAO_INFORMADO;
     }
 
     // ================= Ajudantes de texto =================
@@ -351,7 +354,7 @@ public class AdzunaService {
 
     // Corta textos longos para caber na coluna do banco
     private String limitar(String texto, int maximo) {
-        if (texto.length() <= maximo) {
+        if (texto == null || texto.length() <= maximo) { // null = "nao informado", fica como esta
             return texto;
         }
         return texto.substring(0, maximo - 1).trim() + "…";

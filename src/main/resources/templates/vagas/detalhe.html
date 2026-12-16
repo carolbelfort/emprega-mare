@@ -14,7 +14,7 @@
 
             <p class="etiqueta etiqueta--exemplo" th:if="${vaga.ficticia}">Vaga fictícia (demonstração)</p>
             <h1 id="titulo-vaga" th:text="${vaga.titulo}">Atendente de loja</h1>
-            <p class="destaque__texto" th:text="${vaga.nomeEmpresa}">Nome da empresa</p>
+            <p class="destaque__texto" th:text="${vaga.nomeEmpresaExibicao}">Nome da empresa</p>
         </div>
     </section>
 
@@ -40,7 +40,7 @@
                     <h2 id="titulo-resumo">Resumo</h2>
                     <dl>
                         <dt>Local</dt>
-                        <dd th:text="${vaga.bairro + ' (' + vaga.regiao.descricao + ')'}">Nova Holanda (Maré)</dd>
+                        <dd th:text="${vaga.localCompleto}">Nova Holanda (Maré)</dd>
 
                         <dt>Modalidade</dt>
                         <dd th:text="${vaga.modalidade.descricao}">Presencial</dd>
@@ -90,12 +90,22 @@
                 <section class="candidatura" aria-labelledby="titulo-candidatura" th:unless="${encerrada}">
                     <h2 id="titulo-candidatura">Como se candidatar</h2>
                     <p>A candidatura é feita <strong>direto com a empresa</strong>. O Emprega Maré não recebe currículos.</p>
-                    <p class="candidatura__ficticia" th:if="${vaga.ficticia}">Esta vaga é fictícia: o botão leva a uma página de exemplo, e não a uma empresa real.</p>
-                    <a class="botao botao--destaque candidatura__botao" th:href="${vaga.linkCandidatura}" rel="nofollow">
-                        Candidatar-se<span class="somente-leitor"> à vaga <span th:text="${vaga.titulo}">Atendente de loja</span></span>
-                    </a>
-                    <p class="candidatura__nota" th:unless="${vaga.origem.name() == 'API'}">Você vai sair do Emprega Maré e abrir o site ou o contato da empresa.</p>
-                    <p class="candidatura__nota" th:if="${vaga.origem.name() == 'API'}">Você vai sair do Emprega Maré e abrir a vaga no site Adzuna, que leva até a empresa.</p>
+                    <p class="candidatura__ficticia" th:if="${vaga.ficticia}">Esta vaga é fictícia: ela é só um exemplo, e não de uma empresa real.</p>
+
+                    <!-- Instrucoes escritas (ex.: endereco para levar o curriculo). So aparece se a vaga tiver. -->
+                    <div class="candidatura__instrucoes" th:unless="${#strings.isEmpty(vaga.comoCandidatar)}">
+                        <h3 class="candidatura__subtitulo" th:text="${vaga.linkSeguro} ? 'Outra forma de se candidatar' : 'Como fazer'">Como fazer</h3>
+                        <p class="texto-livre" th:text="${vaga.comoCandidatar}">Levar o currículo na portaria.</p>
+                    </div>
+
+                    <!-- Botao: so aparece se a vaga tiver link (e o link comecar com http:// ou https://) -->
+                    <th:block th:if="${vaga.linkSeguro}">
+                        <a class="botao botao--destaque candidatura__botao" th:href="${vaga.linkCandidatura}" rel="nofollow">
+                            Candidatar-se<span class="somente-leitor"> à vaga <span th:text="${vaga.titulo}">Atendente de loja</span></span>
+                        </a>
+                        <p class="candidatura__nota" th:unless="${vaga.origem.name() == 'API'}">Você vai sair do Emprega Maré e abrir o site ou o contato da empresa.</p>
+                        <p class="candidatura__nota" th:if="${vaga.origem.name() == 'API'}">Você vai sair do Emprega Maré e abrir a vaga no site Adzuna, que leva até a empresa.</p>
+                    </th:block>
                 </section>
             </div>
 

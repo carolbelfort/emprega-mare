@@ -8,7 +8,9 @@ public enum TipoContratacao {
     ESTAGIO("Estágio"),
     JOVEM_APRENDIZ("Jovem aprendiz"),
     PJ("Pessoa jurídica (PJ)"),
-    AUTONOMO("Autônomo ou freelancer");
+    AUTONOMO("Autônomo ou freelancer"),
+    // O anuncio nao diz. Nao aparece no filtro.
+    NAO_INFORMADO("Não informada");
 
     // Texto que aparece para as pessoas no site
     private final String descricao;

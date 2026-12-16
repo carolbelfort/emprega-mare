@@ -8,18 +8,22 @@
     <p class="etiqueta etiqueta--exemplo vaga-card__aviso" th:if="${vaga.ficticia}">Vaga fictícia (demonstração)</p>
 
     <h3 class="vaga-card__titulo" th:text="${vaga.titulo}">Atendente de loja</h3>
-    <p class="vaga-card__empresa" th:text="${vaga.nomeEmpresa}">Nome da empresa</p>
+    <p class="vaga-card__empresa" th:text="${vaga.nomeEmpresaExibicao}">Nome da empresa</p>
 
     <ul class="etiquetas" aria-label="Resumo da vaga">
-        <li class="etiqueta"><span aria-hidden="true">📍</span> <span th:text="${vaga.bairro}">Bairro</span></li>
-        <li class="etiqueta"><span aria-hidden="true">🏢</span> <span th:text="${vaga.modalidade.descricao}">Presencial</span></li>
-        <li class="etiqueta"><span aria-hidden="true">📄</span> <span th:text="${vaga.tipoContratacao.descricao}">CLT</span></li>
+        <li class="etiqueta"><span aria-hidden="true">📍</span> <span th:text="${vaga.localCurto}">Bairro</span></li>
+        <!-- Modalidade e contratacao "Não informada" nao viram etiqueta (ficaria confuso no cartao);
+             a pagina da vaga mostra "Não informada" no resumo -->
+        <li class="etiqueta" th:unless="${vaga.modalidade.name() == 'NAO_INFORMADO'}"><span aria-hidden="true">🏢</span> <span th:text="${vaga.modalidade.descricao}">Presencial</span></li>
+        <li class="etiqueta" th:unless="${vaga.tipoContratacao.name() == 'NAO_INFORMADO'}"><span aria-hidden="true">📄</span> <span th:text="${vaga.tipoContratacao.descricao}">CLT</span></li>
         <li class="etiqueta" th:if="${!#strings.isEmpty(vaga.salario)}"><span aria-hidden="true">💰</span> <span th:text="${vaga.salario}">Salário</span></li>
     </ul>
+
     <!-- Vaga do Adzuna: os termos de uso pedem o nome "Adzuna" com link em cada vaga -->
     <p class="fonte-adzuna" th:if="${vaga.origem.name() == 'API'}">
         Vaga encontrada no <a class="selo-adzuna" href="https://www.adzuna.com.br">Adzuna</a>
     </p>
+
     <div class="vaga-card__acoes">
         <a class="botao botao--primario" th:href="@{/vagas/{id}(id=${vaga.id})}">
             Ver detalhes<span class="somente-leitor"> da vaga <span th:text="${vaga.titulo}">Atendente de loja</span></span>

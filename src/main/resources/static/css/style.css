@@ -1951,3 +1951,23 @@ html.alto-contraste .cabecalho {
 .rodape__creditos strong {
   color: var(--cor-branco);
 }
+
+/* ---------- 36. Candidatura sem link ----------
+   Vagas que pedem para levar o curriculo em um endereco (sem link).
+   Caixa clara com borda a esquerda, para o endereco chamar atencao. */
+.candidatura__instrucoes {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--cor-fundo);
+  border-left: 4px solid var(--cor-destaque);
+  border-radius: 8px;
+}
+
+.candidatura__subtitulo {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.candidatura__instrucoes p {
+  margin: 0;
+}

@@ -8,20 +8,20 @@
 <article th:fragment="item(vaga)" class="vaga-admin">
 
     <h3 class="vaga-admin__titulo" th:text="${vaga.titulo}">Atendente de loja</h3>
-    <p class="vaga-admin__empresa" th:text="${vaga.nomeEmpresa}">Nome da empresa</p>
+    <p class="vaga-admin__empresa" th:text="${vaga.nomeEmpresaExibicao}">Nome da empresa</p>
 
     <ul class="etiquetas" aria-label="Informações da vaga">
         <li class="etiqueta etiqueta--exemplo" th:if="${vaga.ficticia}">Vaga fictícia</li>
         <li class="etiqueta" th:text="${vaga.origem.descricao}">Enviada por empresa</li>
-        <li class="etiqueta" th:text="${vaga.bairro + ' (' + vaga.regiao.descricao + ')'}">Nova Holanda (Maré)</li>
+        <li class="etiqueta" th:text="${vaga.localCompleto}">Nova Holanda (Maré)</li>
         <li class="etiqueta" th:if="${vaga.dataCriacao != null}"
             th:text="${'Recebida em ' + #temporals.format(vaga.dataCriacao, 'dd/MM/yyyy')}">Recebida em 08/12/2026</li>
     </ul>
 
     <!-- Vaga importada: lembra a equipe de conferir os campos que o sistema "adivinhou" -->
     <p class="vaga-admin__importada" th:if="${vaga.origem.name() == 'API'}">
-        Importada do Adzuna: área, escolaridade, experiência, modalidade e contratação foram preenchidas automaticamente.
-        Abra o link, confira e use “Editar” se precisar.
+        Importada do Adzuna: área, escolaridade, experiência, modalidade e contratação foram preenchidas automaticamente
+        (o que o anúncio não dizia ficou como “Não informada”). Abra o link, confira e use “Editar” se precisar.
     </p>
 
     <!-- "details" = conteudo que abre e fecha. Funciona com teclado e leitor de tela sem JavaScript. -->
@@ -50,9 +50,11 @@
         </th:block>
 
         <h4>Link de candidatura</h4>
+        <!-- O link agora e opcional (a vaga pode ter so as instrucoes, abaixo) -->
+        <p class="vaga-admin__link" th:if="${#strings.isEmpty(vaga.linkCandidatura)}">Sem link.</p>
         <!-- So vira link clicavel se comecar com http:// ou https://.
              Assim um link malicioso (ex.: "javascript:...") nunca e executado no painel. -->
-        <p class="vaga-admin__link"
+        <p class="vaga-admin__link" th:unless="${#strings.isEmpty(vaga.linkCandidatura)}"
            th:with="linkSeguro=${#strings.startsWith(vaga.linkCandidatura, 'https://') or #strings.startsWith(vaga.linkCandidatura, 'http://')}">
             <a th:if="${linkSeguro}" th:href="${vaga.linkCandidatura}" target="_blank" rel="noopener noreferrer nofollow">
                 <span th:text="${vaga.linkCandidatura}">https://exemplo.com</span> <span>(abre em nova aba)</span>
@@ -62,6 +64,9 @@
                 <strong class="vaga-admin__alerta">Atenção: este link não começa com http:// ou https://. Não aprove sem corrigir.</strong>
             </th:block>
         </p>
+
+        <h4>Outra forma de se candidatar</h4>
+        <p class="texto-livre" th:text="${#strings.isEmpty(vaga.comoCandidatar)} ? 'Não informada.' : ${vaga.comoCandidatar}">Levar currículo na portaria</p>
 
         <h4>Contato de quem enviou <span class="vaga-admin__privado">(não aparece no site)</span></h4>
         <dl class="vaga-admin__dados">

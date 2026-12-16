@@ -25,7 +25,7 @@ final class AjudaFormulario {
     private static final List<String> ORDEM_CAMPOS = List.of(
             "titulo", "nomeEmpresa", "siteEmpresa", "areaProfissional", "descricao", "requisitos",
             "escolaridade", "experiencia", "regiao", "bairro", "modalidade",
-            "tipoContratacao", "salario", "linkCandidatura", "nomeResponsavel",
+            "tipoContratacao", "salario", "linkCandidatura", "comoCandidatar", "nomeResponsavel",
             "telefoneResponsavel", "emailResponsavel", "declaracao", "ficticia");
 
     private AjudaFormulario() {
@@ -53,6 +53,14 @@ final class AjudaFormulario {
                         ? "Escolha uma opção da lista."
                         : erro.getDefaultMessage();
                 erros.put(campo, mensagem);
+            }
+            // A regra "link OU instrucoes" nao pertence a um campo so.
+            // Mostramos a mensagem no campo do link (e o primeiro dos dois), se ele ainda nao tiver erro.
+            if (campo.equals("linkCandidatura") && !erros.containsKey("linkCandidatura")) {
+                FieldError semCandidatura = resultado.getFieldError("formaDeCandidaturaInformada");
+                if (semCandidatura != null) {
+                    erros.put("linkCandidatura", semCandidatura.getDefaultMessage());
+                }
             }
         }
         return erros;

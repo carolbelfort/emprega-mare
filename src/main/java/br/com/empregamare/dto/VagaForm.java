@@ -6,6 +6,7 @@ import br.com.empregamare.enums.Experiencia;
 import br.com.empregamare.enums.Modalidade;
 import br.com.empregamare.enums.Regiao;
 import br.com.empregamare.enums.TipoContratacao;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -25,7 +26,8 @@ public abstract class VagaForm {
     @Size(max = 100, message = "O nome do cargo pode ter até 100 caracteres.")
     private String titulo;
 
-    @NotBlank(message = "Informe o nome da empresa ou do comércio.")
+    // Opcional aqui (a equipe as vezes recebe vagas sem o nome da empresa).
+    // No formulario da EMPRESA continua obrigatorio: veja VagaEmpresaForm.getNomeEmpresa().
     @Size(max = 100, message = "O nome da empresa pode ter até 100 caracteres.")
     private String nomeEmpresa;
 
@@ -57,7 +59,7 @@ public abstract class VagaForm {
     @NotNull(message = "Escolha a região.")
     private Regiao regiao;
 
-    @NotBlank(message = "Informe o bairro ou a cidade.")
+    // Opcional: sem bairro, o site mostra a regiao ou "Local não informado"
     @Size(max = 80, message = "O bairro pode ter até 80 caracteres.")
     private String bairro;
 
@@ -72,13 +74,30 @@ public abstract class VagaForm {
 
     // ---------- 3. Candidatura ----------
 
-    // A regra (regexp) aceita vazio (quem avisa do vazio e o @NotBlank)
-    // ou um endereco que comeca com http:// ou https:// e nao tem espacos.
-    @NotBlank(message = "Informe o link para se candidatar.")
+    // Duas formas de candidatura. As duas sao opcionais, mas e preciso preencher PELO MENOS UMA
+    // (quem confere isso e o metodo isFormaDeCandidaturaInformada, mais abaixo).
+
+    // A regra (regexp) aceita vazio ou um endereco que comeca com http:// ou https:// e nao tem espacos.
     @Size(max = 500, message = "O link pode ter até 500 caracteres.")
     @Pattern(regexp = "^$|^https?://\\S+$", flags = Pattern.Flag.CASE_INSENSITIVE,
              message = "O link precisa começar com https:// (ou http://). Exemplo: https://wa.me/5521999999999")
     private String linkCandidatura;
+
+    // Para vagas sem link. Exemplo: "Levar currículo na portaria da empresa, Rua X, 100, de 9h às 16h."
+    @Size(max = 500, message = "As instruções podem ter até 500 caracteres.")
+    private String comoCandidatar;
+
+    // ---------- Regra que envolve dois campos ----------
+    // @AssertTrue = o metodo precisa devolver true, senao aparece a mensagem.
+    // O Spring chama "isFormaDeCandidaturaInformada" e guarda o erro com o nome "formaDeCandidaturaInformada".
+    @AssertTrue(message = "Informe o link para se candidatar ou explique como se candidatar (por exemplo, o endereço para levar o currículo).")
+    public boolean isFormaDeCandidaturaInformada() {
+        return temTexto(linkCandidatura) || temTexto(comoCandidatar);
+    }
+
+    private static boolean temTexto(String texto) {
+        return texto != null && !texto.isBlank();
+    }
 
     // ---------- Getters e setters ----------
     // O Spring usa os setters para preencher o objeto com o que veio do formulario,
@@ -125,4 +144,7 @@ public abstract class VagaForm {
 
     public String getLinkCandidatura() { return linkCandidatura; }
     public void setLinkCandidatura(String linkCandidatura) { this.linkCandidatura = linkCandidatura; }
+
+    public String getComoCandidatar() { return comoCandidatar; }
+    public void setComoCandidatar(String comoCandidatar) { this.comoCandidatar = comoCandidatar; }
 }

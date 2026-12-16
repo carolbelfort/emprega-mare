@@ -45,7 +45,10 @@ public class VagaService {
                 .filter(vaga -> filtro.getModalidade() == null || vaga.getModalidade() == filtro.getModalidade())
                 .filter(vaga -> filtro.getTipoContratacao() == null
                         || vaga.getTipoContratacao() == filtro.getTipoContratacao())
-                .filter(vaga -> !filtro.isSemExperiencia() || vaga.getExperiencia() == Experiencia.NAO_EXIGE)
+                // "Primeiro emprego": mostra as vagas que nao exigem experiencia
+                // e tambem as que nao informaram (podem servir para a pessoa; a pagina da vaga avisa "Não informada")
+                .filter(vaga -> !filtro.isSemExperiencia() || vaga.getExperiencia() == Experiencia.NAO_EXIGE
+                        || vaga.getExperiencia() == Experiencia.NAO_INFORMADO)
                 .filter(vaga -> filtro.getEscolaridade() == null
                         || escolaridadeAtende(vaga.getEscolaridade(), filtro.getEscolaridade()))
                 .filter(vaga -> termoNormalizado.isEmpty() || contemTermo(vaga, termoNormalizado))
@@ -62,11 +65,15 @@ public class VagaService {
     // Curso tecnico e um caso especial: quem tem tecnico tambem tem o ensino medio,
     // mas quem tem ensino superior nao necessariamente tem curso tecnico.
     private boolean escolaridadeAtende(Escolaridade exigida, Escolaridade daPessoa) {
-        if (exigida == Escolaridade.SEM_EXIGENCIA) {
-            return true; // vaga que nao exige escolaridade serve para todo mundo
+        if (exigida == Escolaridade.SEM_EXIGENCIA || exigida == Escolaridade.NAO_INFORMADO) {
+            // vaga que nao exige escolaridade serve para todo mundo;
+            // vaga que nao informou tambem aparece (pode servir; a pagina da vaga avisa "Não informada")
+            return true;
         }
         return switch (daPessoa) {
             case SEM_EXIGENCIA -> false;
+            // Nao acontece pelo site (essa opcao nao aparece no filtro). Se vier pelo endereco, nao filtra.
+            case NAO_INFORMADO -> true;
             case FUNDAMENTAL -> exigida == Escolaridade.FUNDAMENTAL;
             case MEDIO -> exigida == Escolaridade.FUNDAMENTAL || exigida == Escolaridade.MEDIO;
             case TECNICO -> exigida == Escolaridade.FUNDAMENTAL || exigida == Escolaridade.MEDIO
@@ -169,6 +176,7 @@ public class VagaService {
         vaga.setBairro(limpar(form.getBairro()));
         vaga.setSalario(limpar(form.getSalario()));
         vaga.setLinkCandidatura(limpar(form.getLinkCandidatura()));
+        vaga.setComoCandidatar(limpar(form.getComoCandidatar()));
         vaga.setSiteEmpresa(limpar(form.getSiteEmpresa()));
 
         // Opcoes (enums)

@@ -58,7 +58,7 @@
             <form th:action="@{${acao}}" th:object="${form}" method="post" novalidate>
 
                 <!-- Blocos 1, 2 e 3: os mesmos campos do formulario da empresa -->
-                <th:block th:replace="~{fragments/campos-vaga :: campos}"></th:block>
+                <th:block th:replace="~{fragments/campos-vaga :: campos(paraEmpresa=false)}"></th:block>
 
                 <!-- Bloco 4: so a equipe ve -->
                 <fieldset class="bloco">

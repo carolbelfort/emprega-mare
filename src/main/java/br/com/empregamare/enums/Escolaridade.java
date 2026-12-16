@@ -13,7 +13,9 @@ public enum Escolaridade {
     SUPERIOR("Ensino superior", "Ensino superior completo"),
     POS_GRADUACAO("Pós-graduação (especialização ou MBA)", "Pós-graduação completa (especialização ou MBA)"),
     MESTRADO("Mestrado", "Mestrado completo"),
-    DOUTORADO("Doutorado", "Doutorado completo");
+    DOUTORADO("Doutorado", "Doutorado completo"),
+    // O anuncio nao diz a escolaridade. A vaga aparece para qualquer escolaridade (pode servir para a pessoa).
+    NAO_INFORMADO("Não informada", "Não informada");
 
     // Texto que aparece para as pessoas no site
     private final String descricao;

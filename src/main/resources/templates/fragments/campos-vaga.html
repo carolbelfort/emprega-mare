@@ -18,8 +18,12 @@
     </ul>
 </div>
 
-<!-- Os 3 blocos com as informacoes da vaga (as que aparecem no site) -->
-<th:block th:fragment="campos">
+<!-- Os 3 blocos com as informacoes da vaga (as que aparecem no site).
+     Parametro paraEmpresa: true no formulario publico da empresa, false na area da equipe.
+     Diferenca: para a empresa, o nome da empresa e obrigatorio (ela sabe o proprio nome).
+     Nas listas de opcoes, a ultima e sempre "Não informada" (pedido da equipe:
+     muitas vagas chegam pelo WhatsApp sem todas as informacoes). -->
+<th:block th:fragment="campos(paraEmpresa)">
 
     <!-- Bloco 1: sobre a vaga -->
     <fieldset class="bloco">
@@ -35,11 +39,13 @@
         </div>
 
         <div class="campo" th:classappend="${erros.containsKey('nomeEmpresa')} ? 'campo--erro'">
-            <label for="nomeEmpresa">Nome da empresa ou do comércio</label>
+            <label for="nomeEmpresa" th:text="${paraEmpresa} ? 'Nome da empresa ou do comércio' : 'Nome da empresa ou do comércio (opcional)'">Nome da empresa ou do comércio</label>
+            <span class="campo__dica" id="dica-nomeEmpresa" th:unless="${paraEmpresa}">Se a vaga não diz a empresa, deixe em branco. No site vai aparecer “Empresa não informada”.</span>
             <p class="campo__erro" id="erro-nomeEmpresa" th:if="${erros.containsKey('nomeEmpresa')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['nomeEmpresa']}">Mensagem de erro</span></p>
-            <input type="text" th:field="*{nomeEmpresa}" maxlength="100" required autocomplete="organization"
+            <!-- th:required: o atributo "required" so aparece quando paraEmpresa e true -->
+            <input type="text" th:field="*{nomeEmpresa}" maxlength="100" th:required="${paraEmpresa}" autocomplete="organization"
                    th:aria-invalid="${erros.containsKey('nomeEmpresa')} ? 'true'"
-                   th:aria-describedby="${erros.containsKey('nomeEmpresa')} ? 'erro-nomeEmpresa'">
+                   th:aria-describedby="${paraEmpresa} ? (${erros.containsKey('nomeEmpresa')} ? 'erro-nomeEmpresa') : (${erros.containsKey('nomeEmpresa')} ? 'erro-nomeEmpresa dica-nomeEmpresa' : 'dica-nomeEmpresa')">
         </div>
 
         <div class="campo" th:classappend="${erros.containsKey('siteEmpresa')} ? 'campo--erro'">
@@ -104,6 +110,10 @@
                     <input type="radio" id="experiencia-sim" th:field="*{experiencia}" value="EXIGE">
                     Sim, precisa de experiência
                 </label>
+                <label class="opcao">
+                    <input type="radio" id="experiencia-nao-informado" th:field="*{experiencia}" value="NAO_INFORMADO">
+                    Não informado
+                </label>
             </div>
         </fieldset>
     </fieldset>
@@ -125,10 +135,10 @@
             </div>
 
             <div class="campo" th:classappend="${erros.containsKey('bairro')} ? 'campo--erro'">
-                <label for="bairro">Bairro ou cidade</label>
-                <span class="campo__dica" id="dica-bairro">Exemplo: Bonsucesso</span>
+                <label for="bairro">Bairro ou cidade (opcional)</label>
+                <span class="campo__dica" id="dica-bairro">Exemplo: Bonsucesso. Se não souber, deixe em branco.</span>
                 <p class="campo__erro" id="erro-bairro" th:if="${erros.containsKey('bairro')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['bairro']}">Mensagem de erro</span></p>
-                <input type="text" th:field="*{bairro}" maxlength="80" required
+                <input type="text" th:field="*{bairro}" maxlength="80"
                        th:aria-invalid="${erros.containsKey('bairro')} ? 'true'"
                        th:aria-describedby="${erros.containsKey('bairro')} ? 'erro-bairro dica-bairro' : 'dica-bairro'">
             </div>
@@ -171,14 +181,25 @@
     <!-- Bloco 3: candidatura -->
     <fieldset class="bloco">
         <legend>3. Como se candidatar</legend>
+        <!-- Os dois campos sao opcionais, mas e preciso preencher pelo menos um (regra no VagaForm) -->
+        <p class="campo__dica" id="dica-candidatura">Preencha <strong>pelo menos um</strong> dos dois campos abaixo. Se tiver as duas formas, pode preencher os dois.</p>
 
         <div class="campo" th:classappend="${erros.containsKey('linkCandidatura')} ? 'campo--erro'">
-            <label for="linkCandidatura">Link para se candidatar</label>
+            <label for="linkCandidatura">Link para se candidatar (se tiver)</label>
             <span class="campo__dica" id="dica-linkCandidatura">Site da vaga, formulário ou link do WhatsApp. Precisa começar com https://. Exemplo: https://wa.me/5521999999999</span>
             <p class="campo__erro" id="erro-linkCandidatura" th:if="${erros.containsKey('linkCandidatura')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['linkCandidatura']}">Mensagem de erro</span></p>
-            <input type="url" th:field="*{linkCandidatura}" maxlength="500" required inputmode="url"
+            <input type="url" th:field="*{linkCandidatura}" maxlength="500" inputmode="url"
                    th:aria-invalid="${erros.containsKey('linkCandidatura')} ? 'true'"
-                   th:aria-describedby="${erros.containsKey('linkCandidatura')} ? 'erro-linkCandidatura dica-linkCandidatura' : 'dica-linkCandidatura'">
+                   th:aria-describedby="${erros.containsKey('linkCandidatura')} ? 'erro-linkCandidatura dica-candidatura dica-linkCandidatura' : 'dica-candidatura dica-linkCandidatura'">
+        </div>
+
+        <div class="campo" th:classappend="${erros.containsKey('comoCandidatar')} ? 'campo--erro'">
+            <label for="comoCandidatar">Outra forma de se candidatar (se não tiver link)</label>
+            <span class="campo__dica" id="dica-comoCandidatar">Exemplo: Levar o currículo na portaria da empresa, Rua Tal, 100, de segunda a sexta, das 9h às 16h.</span>
+            <p class="campo__erro" id="erro-comoCandidatar" th:if="${erros.containsKey('comoCandidatar')}"><span class="somente-leitor">Erro: </span><span th:text="${erros['comoCandidatar']}">Mensagem de erro</span></p>
+            <textarea th:field="*{comoCandidatar}" maxlength="500" rows="3"
+                   th:aria-invalid="${erros.containsKey('comoCandidatar')} ? 'true'"
+                   th:aria-describedby="${erros.containsKey('comoCandidatar')} ? 'erro-comoCandidatar dica-candidatura dica-comoCandidatar' : 'dica-candidatura dica-comoCandidatar'"></textarea>
         </div>
     </fieldset>
 

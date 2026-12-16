@@ -13,7 +13,9 @@ public enum AreaProfissional {
     SAUDE("Saúde e cuidados"),
     BELEZA("Beleza e estética"),
     EDUCACAO("Educação"),
-    TECNOLOGIA("Tecnologia");
+    TECNOLOGIA("Tecnologia"),
+    // Quando o anuncio nao deixa claro. Fica por ultimo na lista e nao aparece nos filtros do site.
+    NAO_INFORMADO("Não informada");
 
     // Texto que aparece para as pessoas no site
     private final String descricao;

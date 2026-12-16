@@ -58,12 +58,12 @@ public class VagaController {
         // true = a pessoa chegou pelo questionario (a pagina mostra "Vagas para você")
         model.addAttribute("doQuestionario", "questionario".equals(de));
 
-        // Opcoes dos filtros, tiradas direto dos enums
-        model.addAttribute("regioes", Regiao.values());
-        model.addAttribute("areas", AreaProfissional.values());
-        model.addAttribute("escolaridades", Escolaridade.values());
-        model.addAttribute("modalidades", Modalidade.values());
-        model.addAttribute("tiposContratacao", TipoContratacao.values());
+        // Opcoes dos filtros, tiradas direto dos enums (sem a opcao "Não informado", veja opcoesDoFiltro)
+        model.addAttribute("regioes", opcoesDoFiltro(Regiao.values()));
+        model.addAttribute("areas", opcoesDoFiltro(AreaProfissional.values()));
+        model.addAttribute("escolaridades", opcoesDoFiltro(Escolaridade.values()));
+        model.addAttribute("modalidades", opcoesDoFiltro(Modalidade.values()));
+        model.addAttribute("tiposContratacao", opcoesDoFiltro(TipoContratacao.values()));
 
         // Procura o arquivo templates/vagas/lista.html
         return "vagas/lista";
@@ -73,14 +73,14 @@ public class VagaController {
     // So mostra a pagina com as 4 perguntas. As respostas vao para /vagas (metodo listar, acima).
     @GetMapping("/encontrar")
     public String questionario(Model model) {
-        model.addAttribute("areas", AreaProfissional.values());
-        model.addAttribute("regioes", Regiao.values());
-        model.addAttribute("escolaridades", Escolaridade.values());
+        model.addAttribute("areas", opcoesDoFiltro(AreaProfissional.values()));
+        model.addAttribute("regioes", opcoesDoFiltro(Regiao.values()));
+        model.addAttribute("escolaridades", opcoesDoFiltro(Escolaridade.values()));
         return "vagas/encontrar";
     }
 
     // Pagina de uma vaga: /vagas/1, /vagas/2...
-    // {id:\d+} = so aceita numeros. Assim /vagas/encontrar nao cai aqui.
+    // {id:\d+} = so aceita numeros. Assim /vagas/encontrar (Dia 5) nao cai aqui.
     @GetMapping("/{id:\\d+}")
     public String detalhe(@PathVariable("id") Long id, Model model) {
 
@@ -95,5 +95,15 @@ public class VagaController {
 
         // Procura o arquivo templates/vagas/detalhe.html
         return "vagas/detalhe";
+    }
+
+    // Tira a opcao NAO_INFORMADO da lista de um enum.
+    // Ela existe para a EQUIPE cadastrar vagas incompletas, mas nao faz sentido como filtro
+    // (ninguem procura "vagas com região não informada").
+    // "<E extends Enum<E>>" = serve para qualquer enum (Regiao, Modalidade...).
+    private static <E extends Enum<E>> List<E> opcoesDoFiltro(E[] valores) {
+        return java.util.Arrays.stream(valores)
+                .filter(opcao -> !opcao.name().equals("NAO_INFORMADO"))
+                .toList();
     }
 }

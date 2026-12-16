@@ -34,6 +34,7 @@ public class VagaEquipeForm extends VagaForm {
         form.setTipoContratacao(vaga.getTipoContratacao());
         form.setSalario(vaga.getSalario());
         form.setLinkCandidatura(vaga.getLinkCandidatura());
+        form.setComoCandidatar(vaga.getComoCandidatar());
         form.setFicticia(vaga.isFicticia());
         return form;
     }

@@ -26,7 +26,7 @@
                 <h2 class="aviso__titulo">Antes de começar</h2>
                 <ul>
                     <li>A divulgação é <strong>gratuita</strong>, e a vaga também precisa ser gratuita para quem se candidata.</li>
-                    <li>A candidatura vai <strong>direto para você</strong>, pelo link que você informar.</li>
+                    <li>A candidatura vai <strong>direto para você</strong>, pelo link ou pela forma que você informar (por exemplo, entregar o currículo no endereço da empresa).</li>
                     <li>Seu telefone e seu e-mail <strong>não são publicados</strong>. Eles servem só para a nossa equipe tirar dúvidas sobre a vaga.</li>
                 </ul>
             </div>
@@ -41,7 +41,7 @@
 
                 <!-- Blocos 1, 2 e 3: informacoes da vaga (ficam em fragments/campos-vaga.html,
                      porque o formulario da equipe usa os mesmos campos) -->
-                <th:block th:replace="~{fragments/campos-vaga :: campos}"></th:block>
+                <th:block th:replace="~{fragments/campos-vaga :: campos(paraEmpresa=true)}"></th:block>
 
                 <!-- Bloco 4: quem esta enviando (nao e publicado) -->
                 <fieldset class="bloco">
