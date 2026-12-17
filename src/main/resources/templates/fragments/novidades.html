@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Aviso "Tem X vagas novas desde a sua última visita".
+     Comeca VAZIO: quem preenche e o /js/novidades.js, so quando ha vagas novas para a pessoa.
+     role="status" = o leitor de tela le o aviso quando ele aparece, sem tirar a pessoa do lugar.
+     Quando esta vazio, nao ocupa espaco na tela (veja a secao 37 do style.css). -->
+<div th:fragment="aviso" class="container">
+    <div id="aviso-novidades" class="aviso-novidades" role="status"></div>
+</div>
+
+</body>
+</html>

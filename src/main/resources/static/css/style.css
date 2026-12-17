@@ -1971,3 +1971,48 @@ html.alto-contraste .cabecalho {
 .candidatura__instrucoes p {
   margin: 0;
 }
+
+/* ---------- 37. Aviso de vagas novas ----------
+   Preenchido pelo novidades.js. Vazio = nao ocupa espaco nenhum.
+   Fundo areia (#FFF4E5) com texto escuro (#1D2731): contraste de 13,9:1.
+   Borda amarela (cor do sol) para chamar a atencao. */
+.aviso-novidades:not(:empty) {
+  margin: 1.5rem 0 0;
+}
+
+.aviso-novidades__caixa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--cor-areia);
+  border: 2px solid var(--cor-sol);
+  border-left-width: 8px;
+  border-radius: var(--raio);
+}
+
+.aviso-novidades__texto {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.aviso-novidades__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Etiqueta "Nova" no cartao da vaga.
+   Texto escuro (#1D2731) no amarelo (#FFB703): contraste de 8,7:1 (o mesmo do selo "Gratuito") */
+.etiqueta--nova {
+  background: var(--cor-sol);
+  color: var(--cor-texto);
+}
+
+/* Alto contraste: o aviso e a etiqueta ganham borda branca (o fundo fica preto como o resto) */
+html.alto-contraste .aviso-novidades__caixa,
+html.alto-contraste .etiqueta--nova {
+  border: 2px solid #FFFFFF !important;
+}

@@ -52,6 +52,8 @@ public class VagaService {
                 .filter(vaga -> filtro.getEscolaridade() == null
                         || escolaridadeAtende(vaga.getEscolaridade(), filtro.getEscolaridade()))
                 .filter(vaga -> termoNormalizado.isEmpty() || contemTermo(vaga, termoNormalizado))
+                // "Ver vagas novas": so as publicadas depois da ultima visita da pessoa
+                .filter(vaga -> filtro.getNovasDesde() == null || publicadaDepois(vaga, filtro.getNovasDesde()))
                 // Ordem: primeiro a regiao mais perto da Mare, depois as mais novas
                 .sorted(Comparator
                         .comparingInt((Vaga vaga) -> vaga.getRegiao().getPrioridade())
@@ -249,7 +251,20 @@ public class VagaService {
                 .orElseThrow(() -> new IllegalArgumentException("Vaga não encontrada."));
     }
 
+    // Quantas vagas foram publicadas depois de um momento (usado pelo aviso "vagas novas").
+    // So conta vagas PUBLICADA: pendentes, recusadas e encerradas nunca entram.
+    @Transactional(readOnly = true)
+    public long contarPublicadasDesde(LocalDateTime momento) {
+        return vagaRepository.findByStatus(StatusVaga.PUBLICADA).stream()
+                .filter(vaga -> publicadaDepois(vaga, momento))
+                .count();
+    }
+
     // ================= Auxiliares da busca =================
+
+    private boolean publicadaDepois(Vaga vaga, LocalDateTime momento) {
+        return vaga.getDataPublicacao() != null && vaga.getDataPublicacao().isAfter(momento);
+    }
 
     // Procura a palavra no cargo, na empresa e na descricao
     private boolean contemTermo(Vaga vaga, String termoNormalizado) {

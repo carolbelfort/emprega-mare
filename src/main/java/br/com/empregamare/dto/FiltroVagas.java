@@ -6,6 +6,10 @@ import br.com.empregamare.enums.Modalidade;
 import br.com.empregamare.enums.Regiao;
 import br.com.empregamare.enums.TipoContratacao;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+
 // Os filtros da busca de vagas (pagina /vagas), juntos num objeto so.
 // Filtro vazio (null ou false) = "nao importa".
 // Tambem sera usado pelo questionario "Encontre uma oportunidade para você".
@@ -18,6 +22,7 @@ public class FiltroVagas {
     private final Modalidade modalidade;
     private final TipoContratacao tipoContratacao;
     private final boolean semExperiencia;         // true = so vagas que nao pedem experiencia
+    private LocalDateTime novasDesde;             // so vagas publicadas depois deste momento (aviso de vagas novas)
 
     public FiltroVagas(String termo, Regiao regiao, AreaProfissional area, Escolaridade escolaridade,
                        Modalidade modalidade, TipoContratacao tipoContratacao, boolean semExperiencia) {
@@ -34,8 +39,9 @@ public class FiltroVagas {
     // Tudo chega como texto. Se o texto nao for uma opcao valida
     // (ex.: alguem digitou ?regiao=XYZ), o filtro e ignorado, em vez de dar erro na pagina.
     public static FiltroVagas doEndereco(String q, String regiao, String area, String escolaridade,
-                                         String modalidade, String contratacao, String experiencia) {
-        return new FiltroVagas(
+                                         String modalidade, String contratacao, String experiencia,
+                                         String novas) {
+        FiltroVagas filtro = new FiltroVagas(
                 q,
                 converter(Regiao.class, regiao),
                 converter(AreaProfissional.class, area),
@@ -43,6 +49,27 @@ public class FiltroVagas {
                 converter(Modalidade.class, modalidade),
                 converter(TipoContratacao.class, contratacao),
                 "nao".equals(experiencia));
+        filtro.novasDesde = converterMomento(novas);
+        return filtro;
+    }
+
+    // O aviso "vagas novas" manda o momento da ultima visita como um numero:
+    // milissegundos desde 1/1/1970 (e assim que o JavaScript conta o tempo).
+    // Aqui esse numero vira data e hora no fuso do servidor, o mesmo usado em dataPublicacao.
+    // Texto que nao e numero (ou numero negativo) vira null = filtro ignorado.
+    public static LocalDateTime converterMomento(String milissegundos) {
+        if (milissegundos == null || milissegundos.isBlank()) {
+            return null;
+        }
+        try {
+            long valor = Long.parseLong(milissegundos.trim());
+            if (valor <= 0) {
+                return null;
+            }
+            return LocalDateTime.ofInstant(Instant.ofEpochMilli(valor), ZoneId.systemDefault());
+        } catch (NumberFormatException | java.time.DateTimeException valorInvalido) {
+            return null;
+        }
     }
 
     // Transforma o texto "MARE" no enum Regiao.MARE.
@@ -62,7 +89,7 @@ public class FiltroVagas {
     // true se a pessoa usou pelo menos um filtro (mostra o botao "Limpar filtros")
     public boolean temFiltro() {
         return (termo != null && !termo.isEmpty()) || regiao != null || area != null
-                || quantidadeFiltrosExtras() > 0;
+                || novasDesde != null || quantidadeFiltrosExtras() > 0;
     }
 
     // Quantos filtros de "Mais filtros" estao em uso. Se for mais que zero, essa parte ja abre aberta.
@@ -82,4 +109,5 @@ public class FiltroVagas {
     public Modalidade getModalidade() { return modalidade; }
     public TipoContratacao getTipoContratacao() { return tipoContratacao; }
     public boolean isSemExperiencia() { return semExperiencia; }
+    public LocalDateTime getNovasDesde() { return novasDesde; }
 }

@@ -16,9 +16,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 @Controller
 @RequestMapping("/vagas")
@@ -43,9 +46,12 @@ public class VagaController {
                          @RequestParam(name = "contratacao", required = false) String contratacao,
                          @RequestParam(name = "experiencia", required = false) String experiencia,
                          @RequestParam(name = "de", required = false) String de,
+                         @RequestParam(name = "novas", required = false) String novas,
                          Model model) {
 
-        FiltroVagas filtro = FiltroVagas.doEndereco(q, regiao, area, escolaridade, modalidade, contratacao, experiencia);
+        // "novas" vem do aviso "vagas novas desde a sua última visita" (ex.: /vagas?novas=1765900000000)
+        FiltroVagas filtro = FiltroVagas.doEndereco(q, regiao, area, escolaridade, modalidade, contratacao,
+                experiencia, novas);
 
         // Busca as vagas publicadas que combinam com os filtros
         List<Vaga> vagas = vagaService.buscarPublicadas(filtro);
@@ -67,6 +73,18 @@ public class VagaController {
 
         // Procura o arquivo templates/vagas/lista.html
         return "vagas/lista";
+    }
+
+    // Aviso "vagas novas": /vagas/novidades?desde=1765900000000
+    // O JavaScript (novidades.js) pergunta quantas vagas foram publicadas desde a ultima visita da pessoa.
+    // @ResponseBody = a resposta nao e uma pagina, e so um dado: {"quantidade": 3}
+    // Nenhum dado da pessoa e guardado no servidor: o momento da visita fica no celular dela.
+    @GetMapping("/novidades")
+    @ResponseBody
+    public Map<String, Long> novidades(@RequestParam(name = "desde", required = false) String desde) {
+        LocalDateTime momento = FiltroVagas.converterMomento(desde);
+        long quantidade = (momento == null) ? 0 : vagaService.contarPublicadasDesde(momento);
+        return Map.of("quantidade", quantidade);
     }
 
     // Questionario "Encontre uma oportunidade para você": /vagas/encontrar

@@ -312,6 +312,15 @@ public class Vaga {
         return getLocalCurto();
     }
 
+    // Momento da publicacao em milissegundos desde 1/1/1970 (o jeito que o JavaScript conta o tempo).
+    // Vai no cartao da vaga (data-publicada) para o novidades.js saber se a vaga e "Nova" para a pessoa.
+    public Long getPublicadaEmMillis() {
+        if (dataPublicacao == null) {
+            return null;
+        }
+        return dataPublicacao.atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli();
+    }
+
     // true se o link pode virar botao (so http:// ou https://, nunca "javascript:...")
     public boolean isLinkSeguro() {
         if (vazio(linkCandidatura)) {

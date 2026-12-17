@@ -97,10 +97,22 @@
         </div>
     </section>
 
+    <!-- Aviso de vagas novas (preenchido pelo novidades.js).
+         Nao aparece quando a pessoa ja esta vendo so as vagas novas. -->
+    <th:block th:if="${filtro.novasDesde == null}">
+        <div th:replace="~{fragments/novidades :: aviso}"></div>
+    </th:block>
+
     <!-- 2. Resultados -->
     <section class="secao" aria-labelledby="titulo-resultados">
         <div class="container">
-            <h2 id="titulo-resultados" class="secao__titulo" th:text="${doQuestionario} ? 'Vagas para você' : 'Resultados'">Resultados</h2>
+            <h2 id="titulo-resultados" class="secao__titulo" th:text="${filtro.novasDesde != null} ? 'Vagas novas para você' : (${doQuestionario} ? 'Vagas para você' : 'Resultados')">Resultados</h2>
+
+            <!-- So aparece quando a pessoa clicou em "Ver vagas novas" no aviso -->
+            <p class="resultados__questionario" th:if="${filtro.novasDesde != null}">
+                Estas são as vagas publicadas desde a sua última visita.
+                <a th:href="@{/vagas}">Ver todas as vagas</a>
+            </p>
 
             <!-- So aparece quando a pessoa chegou pelo questionario -->
             <p class="resultados__questionario" th:if="${doQuestionario}">
