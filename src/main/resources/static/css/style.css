@@ -2016,3 +2016,39 @@ html.alto-contraste .aviso-novidades__caixa,
 html.alto-contraste .etiqueta--nova {
   border: 2px solid #FFFFFF !important;
 }
+
+/* ---------- 38. Compartilhar a vaga ----------
+   Fica dentro da caixa "Como se candidatar", separado por uma linha. */
+.compartilhar {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--cor-borda-suave);
+}
+
+.compartilhar__titulo {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.compartilhar__texto {
+  margin: 0 0 0.75rem;
+  color: var(--cor-texto-suave);
+}
+
+.compartilhar__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Os botoes dividem a largura da caixa; quando nao cabem lado a lado, vao para a linha de baixo */
+.compartilhar__botoes .botao {
+  flex: 1 1 auto;
+}
+
+/* Verde escuro (#067647) no branco: contraste de 5,7:1 */
+.compartilhar__status:not(:empty) {
+  margin: 0.75rem 0 0;
+  color: var(--cor-sucesso);
+  font-weight: 700;
+}

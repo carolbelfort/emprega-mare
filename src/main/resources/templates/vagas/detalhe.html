@@ -106,6 +106,31 @@
                         <p class="candidatura__nota" th:unless="${vaga.origem.name() == 'API'}">Você vai sair do Emprega Maré e abrir o site ou o contato da empresa.</p>
                         <p class="candidatura__nota" th:if="${vaga.origem.name() == 'API'}">Você vai sair do Emprega Maré e abrir a vaga no site Adzuna, que leva até a empresa.</p>
                     </th:block>
+
+                    <!-- 5. Compartilhar a vaga (pedido da Mayara).
+                         - WhatsApp: um link comum, funciona em qualquer celular, mesmo sem JavaScript.
+                         - "Mais opções" e "Copiar link": comecam escondidos (hidden); o compartilhar.js
+                           so mostra o que o aparelho da pessoa consegue fazer. -->
+                    <div class="compartilhar">
+                        <h3 class="compartilhar__titulo">Conhece alguém que pode se interessar?</h3>
+                        <p class="compartilhar__texto">Compartilhe esta vaga.</p>
+                        <div class="compartilhar__botoes">
+                            <a class="botao botao--whatsapp" th:href="${linkWhatsapp}" rel="noopener">
+                                Enviar pelo WhatsApp<span class="somente-leitor"> (abre o WhatsApp)</span>
+                            </a>
+                            <!-- Abre a janela de compartilhar do proprio celular (Instagram, Telegram, SMS, e-mail...) -->
+                            <button type="button" class="botao botao--contorno" id="compartilhar-mais" hidden
+                                    th:data-titulo="${vaga.titulo}" th:data-texto="${textoCompartilhar}" th:data-link="${linkVaga}">
+                                Mais opções
+                            </button>
+                            <button type="button" class="botao botao--contorno" id="compartilhar-copiar" hidden
+                                    th:data-link="${linkVaga}">
+                                Copiar link
+                            </button>
+                        </div>
+                        <!-- Mensagem "Link copiado!": role="status" faz o leitor de tela ler -->
+                        <p class="compartilhar__status" id="compartilhar-status" role="status"></p>
+                    </div>
                 </section>
             </div>
 
@@ -115,6 +140,9 @@
 </main>
 
 <footer th:replace="~{fragments/footer :: rodape}"></footer>
+
+<!-- Botoes "Mais opções" e "Copiar link" da parte "Compartilhe esta vaga" -->
+<script th:src="@{/js/compartilhar.js}" defer></script>
 
 </body>
 </html>

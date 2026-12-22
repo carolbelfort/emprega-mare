@@ -18,7 +18,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
@@ -111,8 +114,38 @@ public class VagaController {
         // true = vaga encerrada: a pagina mostra um aviso e esconde o botao de candidatura
         model.addAttribute("encerrada", vaga.getStatus() == StatusVaga.ENCERRADA);
 
+        // ---------- Compartilhar a vaga ----------
+        // Endereco completo desta pagina, ex.: https://emprega-mare-production.up.railway.app/vagas/7
+        String linkVaga = ServletUriComponentsBuilder.fromCurrentRequestUri()
+                .replaceQuery(null).build().toUriString();
+        String resumo = resumoParaCompartilhar(vaga);
+        String texto = resumo + ". Veja os detalhes e como se candidatar no Emprega Maré.";
+        model.addAttribute("linkVaga", linkVaga);
+        model.addAttribute("textoCompartilhar", texto);
+        // Botao do WhatsApp: https://wa.me/?text=... abre o WhatsApp com a mensagem pronta
+        // e a pessoa escolhe para quem mandar. O texto precisa ir "codificado" (espaco vira %20 etc.).
+        model.addAttribute("linkWhatsapp", "https://wa.me/?text="
+                + URLEncoder.encode(texto + " " + linkVaga, StandardCharsets.UTF_8).replace("+", "%20"));
+        // Previa do link no WhatsApp (titulo e descricao que aparecem no balao da conversa)
+        model.addAttribute("ogDescricao", resumo + ". Vaga gratuita no Emprega Maré: veja os detalhes e como se candidatar.");
+        model.addAttribute("ogUrl", linkVaga);
+
         // Procura o arquivo templates/vagas/detalhe.html
         return "vagas/detalhe";
+    }
+
+    // "Vaga: Auxiliar de limpeza – Mareca (Nova Holanda)"
+    // Empresa e local so entram se foram informados (nada de "Empresa não informada" na mensagem).
+    private static String resumoParaCompartilhar(Vaga vaga) {
+        StringBuilder resumo = new StringBuilder("Vaga: ").append(vaga.getTitulo());
+        if (vaga.getNomeEmpresa() != null && !vaga.getNomeEmpresa().isBlank()) {
+            resumo.append(" – ").append(vaga.getNomeEmpresa());
+        }
+        String local = vaga.getLocalCurto();
+        if (!"Local não informado".equals(local)) {
+            resumo.append(" (").append(local).append(")");
+        }
+        return resumo.toString();
     }
 
     // Tira a opcao NAO_INFORMADO da lista de um enum.
